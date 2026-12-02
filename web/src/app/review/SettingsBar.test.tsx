@@ -38,7 +38,7 @@ describe('SettingsBar', () => {
 
   it('drr_input_has_bounds', () => {
     setup()
-    expect(drrInput()).toHaveAttribute('min', '1')
+    expect(drrInput()).toHaveAttribute('min', '0.1')
     expect(drrInput()).toHaveAttribute('max', '100')
     expect(drrInput()).toHaveAttribute('step', '0.1')
   })
@@ -48,6 +48,12 @@ describe('SettingsBar', () => {
     const before = useSessionStore.getState().settings
     fireEvent.change(drrInput(), { target: { value: v } })
     expect(useSessionStore.getState().settings).toBe(before)
+  })
+
+  it('sub_one_drr_is_stored', () => {
+    setup()
+    fireEvent.change(drrInput(), { target: { value: '0.5' } })
+    expect(useSessionStore.getState().settings.unclassifiedDrr).toBe(0.5)
   })
 
   it('valid_drr_is_stored', () => {

@@ -70,6 +70,7 @@ const overrideSchema = z.object({
   confirmed: z.boolean().optional(),
 })
 
+// Non-strict on purpose: unknown fields are stripped, not rejected.
 const contentSchema = z
   .object({
     savedAt: str,
@@ -83,10 +84,13 @@ const contentSchema = z
     }),
     scope: z.object({ datacenters: z.array(str), clusters: z.array(str) }),
   })
-  .refine((f) => {
-    const idx = new Set(f.rows.map((r) => r.rowIndex))
-    return f.overrides.every(([i]) => idx.has(i))
-  })
+  // Parser invariant: rowIndex === position; overrides unique and pointing at a real row.
+  .refine(
+    (f) =>
+      f.rows.every((r, i) => r.rowIndex === i) &&
+      new Set(f.overrides.map(([i]) => i)).size === f.overrides.length &&
+      f.overrides.every(([i]) => i >= 0 && i < f.rows.length),
+  )
 
 export function serializeSession(
   s: Omit<SessionFileV1, 'app' | 'schemaVersion' | 'savedAt'>,

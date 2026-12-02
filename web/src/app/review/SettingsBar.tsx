@@ -54,7 +54,7 @@ export function SettingsBar({ datacenters, clusters }: SettingsBarProps) {
         {t('settings.unclassified_drr')}
         <input
           type="number"
-          min={1}
+          min={0.1}
           max={100}
           step={0.1}
           value={draft ?? String(settings.unclassifiedDrr)}
@@ -62,7 +62,7 @@ export function SettingsBar({ datacenters, clusters }: SettingsBarProps) {
           onChange={(e) => {
             setDraft(e.target.value)
             const n = e.target.valueAsNumber
-            if (Number.isFinite(n) && n >= 1 && n <= 100) setSettings({ unclassifiedDrr: n })
+            if (Number.isFinite(n) && n > 0 && n <= 100) setSettings({ unclassifiedDrr: n })
           }}
           className={`w-24 ${field}`}
         />
