@@ -7,6 +7,7 @@ it is derived from customer samples and holds only hashed VM names.
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import tempfile
@@ -17,7 +18,10 @@ import pandas as pd
 from store_predict.config import DRR_CSV_PATH
 from store_predict.pipeline.calculation import calculate
 from store_predict.pipeline.classification import RuleRegistry, build_default_rules
+from store_predict.pipeline.health_checks import run_health_checks
 from store_predict.pipeline.ingestion import ingest_file, ingest_two_files
+from store_predict.pipeline.layout_engine import generate_all_proposals
+from store_predict.pipeline.layout_models import PlacementConstraints
 from store_predict.pipeline.zip_extraction import extract_liveoptics_from_zip
 from store_predict.services.drr_table import DRRTable
 
@@ -29,6 +33,53 @@ PERF_KEYS = ("peak_iops", "avg_iops", "peak_throughput_mbs", "iops_8k_equivalent
 
 def _text(row: pd.Series, col: str) -> str:
     return str(row[col]) if col in row.index and pd.notna(row[col]) else ""
+
+
+def _recommend_strategy(proposals: list) -> str:
+    """Copied from store_predict.ui.pages.layout_page._recommend_strategy (NiceGUI page, not importable)."""
+    if not proposals:
+        return "uniform"
+    all_categories: set[str] = set()
+    for proposal in proposals:
+        for ds in proposal.datastores:
+            all_categories.update(ds.workload_types)
+    if len(all_categories) <= 1:
+        return "consolidation"
+    for proposal in proposals:
+        if proposal.strategy_name == "performance" and proposal.metrics.isolation_score > 0.5:
+            return "performance"
+    return "uniform"
+
+
+def _health(df: pd.DataFrame, cats: list[str]) -> dict:
+    result = run_health_checks(df.assign(workload_category=cats))
+    return {
+        "total_vms_checked": result.total_vms_checked,
+        "findings": [
+            {
+                "check_id": f.check_id,
+                "severity": str(f.severity),
+                "affected_count": f.affected_count,
+                "cluster_h": hashlib.sha256(f.cluster.encode("utf-8")).hexdigest()[:12] if f.cluster else "",
+            }
+            for f in result.findings
+        ],
+    }
+
+
+def _layout(summary) -> tuple[list[dict], str]:
+    proposals = generate_all_proposals(summary, PlacementConstraints())
+    layout = [
+        {
+            "strategy": p.strategy_name,
+            "ds_count": len(p.datastores),
+            "vm_counts": [ds.vm_count for ds in p.datastores],
+            "used_mib": [ds.used_capacity_mib for ds in p.datastores],
+            "metrics": dataclasses.asdict(p.metrics),
+        }
+        for p in proposals
+    ]
+    return layout, _recommend_strategy(proposals)
 
 
 def build_case(name: str, paths: list[Path], base: Path | None = None) -> dict:
@@ -78,6 +129,7 @@ def build_case(name: str, paths: list[Path], base: Path | None = None) -> dict:
         vm["prov"] = calc.provisioned_mib
         vm["inuse"] = calc.in_use_mib
         vm["req"] = calc.required_mib
+    layout, recommended = _layout(summary)
     return {
         "case": name,
         "inputs": [p.relative_to(base).as_posix() if base else p.name for p in paths],
@@ -93,6 +145,9 @@ def build_case(name: str, paths: list[Path], base: Path | None = None) -> dict:
                 for g in summary.workload_groups
             ],
         },
+        "health": _health(df, [v["cat"] for v in vms]),
+        "layout": layout,
+        "recommended": recommended,
     }
 
 
