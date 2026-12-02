@@ -53,6 +53,12 @@ describe('mergeDualSources', () => {
     expect(m.map((r) => r.rowIndex)).toEqual([0, 1])
   })
 
+  it('liveoptics_only_zero_in_use_is_zero', () => {
+    // Python gives NaN here; calculate() coerces NaN to 0.0.
+    const m = mergeDualSources([], [row({ vmName: 'lo', inUseMib: 0 })])
+    expect(m[0]?.inUseMib).toBe(0)
+  })
+
   it('performance_taken_from_liveoptics', () => {
     const m = mergeDualSources(
       [row({ vmName: 'a', provisionedMib: 100, inUseMib: 10 })],

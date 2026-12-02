@@ -17,6 +17,7 @@ const group = (rows: VmRow[]): Map<string, VmRow[]> => {
 export function mergeDualSources(rv: VmRow[], lo: VmRow[]): VmRow[] {
   const rg = group(rv)
   const lg = group(lo)
+  // Default `<` compares UTF-16 code units; pandas sorts by code point. Differs only for astral-plane names.
   const keys = [...new Set([...rg.keys(), ...lg.keys()])].sort((a, b) =>
     a < b ? -1 : a > b ? 1 : 0,
   )
@@ -25,6 +26,8 @@ export function mergeDualSources(rv: VmRow[], lo: VmRow[]): VmRow[] {
     for (const r of rg.get(k) ?? [undefined]) {
       for (const l of lg.get(k) ?? [undefined]) {
         const base = (r ?? l) as VmRow
+        // LO-only VM with in-use 0: Python yields NaN (falls back to the absent RVTools value) and every
+        // Python consumer (_safe_float in calculation) coerces it to 0, so we emit 0 directly.
         const preferLo = l !== undefined && l.inUseMib > 0
         out.push({
           rowIndex: out.length,
@@ -39,6 +42,7 @@ export function mergeDualSources(rv: VmRow[], lo: VmRow[]): VmRow[] {
           isTemplate: base.isTemplate,
           isPoweredOn: base.isPoweredOn,
           sourceFormat: 'merged',
+          // Python has NaN for LO-only rows; downstream treats it as empty.
           vmDescription: r?.vmDescription ?? '',
           vmFolder: '',
           hwVersion: r?.hwVersion ?? 0,
