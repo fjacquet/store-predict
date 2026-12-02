@@ -131,6 +131,10 @@ Browser-only TypeScript rewrite in `web/` (Python code under `src/` is untouched
 - `web/golden/` — Python-produced golden outputs, gitignored; `.venv/bin/python scripts/export_golden.py` (local only, needs `samples/`).
 - Parity suite `web/src/__tests__/parity.test.ts` compares TS vs golden; it skips when `samples/` is absent.
 - Commands: `cd web && npm run dev | npm run typecheck | npm run test:run`; lint with `npx @biomejs/biome check .`.
+- `web/src/store/sessionStore.ts` — Zustand store: rows, overrides, settings, scope, view; `loadRows`/`restoreSession` replace everything (P2-1).
+- `web/src/hooks/useSizingView.ts` — the only `useMemo`: derives verdicts, in-scope rows, summary and KPIs from store inputs.
+- `web/src/worker/` — `parser.worker.ts` (the only SheetJS importer) and pure `handleParse.ts`; `useIngest` posts files to it.
+- `web/src/engines/session/sessionFile.ts` — `serializeSession`/`parseSession` (zod); UI in `web/src/app/SessionButtons.tsx`.
 - Full gate: `cd web && npm run typecheck && npx @biomejs/biome check . && npm run test:coverage && npm run build`.
 
 ## Conventions
