@@ -5,5 +5,5 @@ export function download(bytes: BlobPart, filename: string, mime: string): void 
   a.href = url
   a.download = filename
   a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 0)
+  setTimeout(() => URL.revokeObjectURL(url), 1000) // older Safari cancels the download if revoked sooner
 }

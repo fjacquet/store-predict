@@ -17,7 +17,7 @@ describe('download', () => {
       download('hi', 'a.txt', 'text/plain')
       expect(clicked).toEqual(['a.txt'])
       expect(revoked).toEqual([])
-      await new Promise((r) => setTimeout(r, 5))
+      await new Promise((r) => setTimeout(r, 1100))
       expect(revoked).toEqual(['blob:x'])
     } finally {
       HTMLAnchorElement.prototype.click = origClick

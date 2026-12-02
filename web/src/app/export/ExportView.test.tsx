@@ -120,6 +120,7 @@ describe('ExportView', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Remove logo' }))
     expect(screen.queryByAltText('Logo preview')).toBeNull()
     expect(revoked).toContain('blob:logo')
+    expect(screen.getByLabelText(/Company logo/)).toHaveFocus()
   })
 
   it('invalid_logo_shows_alert_without_preview', async () => {
@@ -132,7 +133,11 @@ describe('ExportView', () => {
         screen.getByLabelText(/Company logo/),
         new File(['<svg/>'], 'logo.svg', { type: 'image/svg+xml' }),
       )
-    expect(await screen.findByRole('alert')).toHaveTextContent('PNG or JPEG')
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('PNG or JPEG')
+    const input = screen.getByLabelText(/Company logo/)
+    expect(input).toHaveAttribute('aria-invalid', 'true')
+    expect(input.getAttribute('aria-describedby')).toBe(alert.id)
     expect(screen.queryByAltText('Logo preview')).toBeNull()
   })
 })

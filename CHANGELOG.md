@@ -29,6 +29,7 @@ All notable changes to StorePredict are documented here.
 - PowerPoint deck (`pptxgenjs-plus`, built in a Web Worker): same slides, order, conditions and Midnight Executive look as v11, localized in the chosen deck language; exec summary adds Unclassified @ DRR and Reviewed % cards. The v11 Sankey picture is dropped: the charts slide uses native, editable charts only.
 - Excel workbook (SheetJS, built in the same worker): Summary, VM Detail, Layout and related sheets in the deck language, with a formula-injection guard on customer text.
 - Export screen: deck language selector, optional logo, PPTX and XLSX downloads. The logo is not persisted in the session file.
+- The XLSX has no header styling or frozen panes (SheetJS Community Edition cannot write cell styles). jszip is dual-licensed MIT/GPL-3.0 and is used under MIT (ruling P4-R2). Export file names use the local date.
 - Integration test builds both files through the worker dispatcher and checks them against the sizing view.
 
 #### Intentional divergences from v11

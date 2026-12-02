@@ -33,6 +33,12 @@ export interface ExportVm {
   reviewed: boolean
 }
 
+/** Local calendar date, so the file name matches the user's clock. */
+function localIsoDate(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
 export interface ExportModel {
   projectName: string
   generatedAt: string
@@ -150,7 +156,7 @@ export function buildExportModel(input: {
   }
   return {
     projectName: input.projectName,
-    generatedAt: input.now.toISOString().slice(0, 10),
+    generatedAt: localIsoDate(input.now),
     locale: input.locale,
     storageModel: input.settings.storageModel,
     unclassifiedDrr: input.settings.unclassifiedDrr,

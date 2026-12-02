@@ -85,5 +85,5 @@ export function useExport() {
     }
   }
 
-  return { exportAs, busy, error }
+  return { exportAs, busy, error, summary: view.summary, health, recommended: layout.recommended }
 }

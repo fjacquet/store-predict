@@ -42,7 +42,7 @@ describe('SessionButtons', () => {
       render(<SessionButtons />)
       fireEvent.click(screen.getByRole('button', { name: /save session/i }))
       expect(revoked).toBe(0) // deferred past the click
-      await new Promise((r) => setTimeout(r, 5))
+      await new Promise((r) => setTimeout(r, 1100))
       expect(revoked).toBe(1)
       expect(name).toMatch(/^storepredict-acme-\d{8}\.json$/)
       expect(JSON.parse(await (blob as Blob).text()).projectName).toBe('Acme')

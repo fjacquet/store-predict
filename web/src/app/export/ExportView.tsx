@@ -1,9 +1,8 @@
-import { type ChangeEvent, useEffect, useState } from 'react'
+import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LogoError, validateLogo } from '@/engines/export/logo'
 import type { ExportLocale, ExportModel } from '@/engines/export/model'
 import { useExport } from '@/hooks/useExport'
-import { useHealthView, useLayoutView, useSizingView } from '@/hooks/useSizingView'
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '@/i18n'
 import { useSessionStore } from '@/store/sessionStore'
 
@@ -26,11 +25,8 @@ export function ExportView() {
   const setView = useSessionStore((s) => s.setView)
   const projectName = useSessionStore((s) => s.projectName)
   const setProjectName = useSessionStore((s) => s.setProjectName)
-  const constraints = useSessionStore((s) => s.layoutConstraints)
-  const { summary } = useSizingView()
-  const health = useHealthView(summary)
-  const { recommended } = useLayoutView(summary, constraints)
-  const { exportAs, busy, error } = useExport()
+  const { exportAs, busy, error, summary, health, recommended } = useExport()
+  const fileInput = useRef<HTMLInputElement>(null)
   const [locale, setLocale] = useState<ExportLocale>(
     (i18n.resolvedLanguage as SupportedLanguage | undefined) ?? 'en',
   )
@@ -110,17 +106,35 @@ export function ExportView() {
       <div className="flex flex-col gap-2 text-sm">
         <label className="flex flex-col gap-1">
           {t('screen.logo')}
-          <input type="file" accept=".png,.jpg,.jpeg" onChange={onLogo} />
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".png,.jpg,.jpeg"
+            onChange={onLogo}
+            aria-describedby={logoError ? 'logo-error' : undefined}
+            aria-invalid={logoError ? true : undefined}
+          />
         </label>
         {logo && (
           <div className="flex items-center gap-3">
             <img src={logo.url} alt={t('screen.logo_preview')} className="max-h-12" />
-            <button type="button" className="underline" onClick={() => setLogo(null)}>
+            <button
+              type="button"
+              className="underline"
+              onClick={() => {
+                setLogo(null)
+                fileInput.current?.focus() // the button unmounts: keep keyboard focus
+              }}
+            >
               {t('screen.logo_remove')}
             </button>
           </div>
         )}
-        {logoError && <p role="alert">{logoError}</p>}
+        {logoError && (
+          <p id="logo-error" role="alert">
+            {logoError}
+          </p>
+        )}
       </div>
       <div className="flex gap-2">
         <button
