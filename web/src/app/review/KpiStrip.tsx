@@ -16,17 +16,21 @@ function Card({
   value,
   sub,
   gold,
+  hint,
   children,
 }: {
   label: string
   value: string
   sub: string
   gold?: boolean
+  hint?: string
   children?: React.ReactNode
 }) {
   return (
     <div className={gold ? GOLD_CARD : CARD}>
-      <div className="text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
+      <div title={hint} className="text-[10px] uppercase tracking-wider text-slate-400">
+        {label}
+      </div>
       <div className={`font-mono text-xl font-bold ${gold ? 'text-accent-500' : 'text-white'}`}>
         {value}
       </div>
@@ -67,6 +71,7 @@ export function KpiStrip({ kpis }: KpiStripProps) {
       />
       <Card
         label={t('kpi.reviewed')}
+        hint={t('kpi.reviewed_hint')}
         value={formatPct(kpis.reviewedPct, loc)}
         sub={t('kpi.of_capacity')}
       >

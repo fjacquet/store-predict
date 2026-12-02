@@ -16,6 +16,9 @@ export function displayCategory(
   return best.category
 }
 
+// Reviewed semantics (P2-R7): ignoring IS a review decision, but ignored VMs are out of scope for
+// every KPI (absent from the summary: neither numerator nor denominator). Confirming an
+// unclassified VM keeps it Unclassified: confirmation is not classification.
 export function isReviewed(o: VmOverride | undefined): boolean {
   return !!(o?.confirmed || o?.workloads?.length || o?.drr !== undefined || o?.ignored)
 }

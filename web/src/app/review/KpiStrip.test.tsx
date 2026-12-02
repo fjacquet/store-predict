@@ -58,4 +58,9 @@ describe('KpiStrip', () => {
     render(<KpiStrip kpis={{ ...kpis, unclassifiedMib: 0, unclassifiedRequiredMib: 0 }} />)
     expect(screen.getByText('—')).toBeInTheDocument()
   })
+
+  it('reviewed_label_explains_semantics', () => {
+    render(<KpiStrip kpis={kpis} />)
+    expect(screen.getByText('Reviewed')).toHaveAttribute('title', expect.stringMatching(/ignored/i))
+  })
 })
