@@ -191,7 +191,7 @@ export function parseLiveopticsXlsx(wb: ParsedWorkbook): VmRow[] {
 /** `csv` must already be decoded (UTF-8 / Latin-1 is the caller's job). */
 export function parseLiveopticsCsv(csv: string): VmRow[] {
   // raw: true -> no per-cell type inference (leading zeros, date-like names stay text).
-  const wb = XLSX.read(csv.replace(/^﻿/, ''), { type: 'string', raw: true, dense: true })
+  const wb = XLSX.read(csv.replace(/^\uFEFF/, ''), { type: 'string', raw: true, dense: true })
   const name = wb.SheetNames[0]
   const ws = name ? wb.Sheets[name] : undefined
   if (!name || !ws) throw new IngestionError('Failed to read CSV file.')

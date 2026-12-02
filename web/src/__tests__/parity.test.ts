@@ -1,11 +1,9 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { basename, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { parseLiveopticsCsv, parseLiveopticsXlsx } from '@/engines/parser/liveoptics'
-import { parseXlsx } from '@/engines/parser/parseXlsx'
-import { parseRvtools } from '@/engines/parser/rvtools'
+import { ingest } from '@/engines/parser/ingest'
 import type { VmRow } from '@/types'
 
 interface GoldenVm {
@@ -34,15 +32,11 @@ const loadCase = (n: string) => {
 const available = (n: string) =>
   existsSync(goldenPath(n)) && loadCase(n).inputs.every((p) => existsSync(p))
 
-// Temporary until Task 6 provides ingest().
-const ingestRows = (rows: VmRow[]): VmRow[] =>
-  rows.filter((r) => !r.isTemplate).map((r, i) => ({ ...r, rowIndex: i }))
-
 const sha = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 12)
 
-const check = (n: string, parse: (p: string) => VmRow[]) => {
+const check = (n: string) => {
   const { golden, inputs } = loadCase(n)
-  const rows = ingestRows(parse(inputs[0] as string))
+  const rows = ingest(inputs.map((p) => ({ name: basename(p), bytes: readFileSync(p) })))
   expect(rows.length).toBe(golden.vms.length)
   for (const g of golden.vms) {
     const r = rows[g.i] as VmRow
@@ -51,17 +45,8 @@ const check = (n: string, parse: (p: string) => VmRow[]) => {
     expect(Math.abs(r.inUseMib - g.inuse), `inuse@${g.i}`).toBeLessThan(1e-6)
   }
 }
-const xlsx = (p: string) => parseXlsx(readFileSync(p))
 
 describe('parity with Python oracle', () => {
-  it.skipIf(!available('rvtools'))('rvtools', () => check('rvtools', (p) => parseRvtools(xlsx(p))))
-  it.skipIf(!available('liveoptics'))('liveoptics', () =>
-    check('liveoptics', (p) => parseLiveopticsXlsx(xlsx(p))),
-  )
-  it.skipIf(!available('swigva'))('swigva', () =>
-    check('swigva', (p) => parseLiveopticsXlsx(xlsx(p))),
-  )
-  it.skipIf(!available('liveoptics_csv'))('liveoptics_csv', () =>
-    check('liveoptics_csv', (p) => parseLiveopticsCsv(readFileSync(p, 'utf8'))),
-  )
+  for (const n of ['rvtools', 'liveoptics', 'swigva', 'liveoptics_csv', 'ciges_zip'])
+    it.skipIf(!available(n))(n, () => check(n))
 })
