@@ -134,6 +134,8 @@ Browser-only TypeScript rewrite in `web/` (Python code under `src/` is untouched
 - `web/src/store/sessionStore.ts` — Zustand store: rows, overrides, settings, scope, view; `loadRows`/`restoreSession` replace everything (P2-1).
 - `web/src/hooks/useSizingView.ts` — the only `useMemo`: derives verdicts, in-scope rows, summary and KPIs from store inputs.
 - `web/src/worker/` — `parser.worker.ts` (the only SheetJS importer) and pure `handleParse.ts`; `useIngest` posts files to it.
+- `web/src/engines/health/` — health checks (`healthChecks.ts`) and localized concerns CSV (`concernsCsv.ts`); UI in `web/src/app/concerns/`.
+- `web/src/engines/layout/` — datastore placement (`layout.ts`), IOPS defaults, strategy recommendation and constraint validation (`models.ts`); UI in `web/src/app/layout/`.
 - `web/src/engines/session/sessionFile.ts` — `serializeSession`/`parseSession` (zod); UI in `web/src/app/SessionButtons.tsx`.
 - Full gate: `cd web && npm run typecheck && npx @biomejs/biome check . && npm run test:coverage && npm run build`.
 

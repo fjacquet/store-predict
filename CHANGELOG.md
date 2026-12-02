@@ -18,6 +18,12 @@ All notable changes to StorePredict are documented here.
 - Rulings: P2-1 a new ingest or session restore replaces rows and clears overrides; P2-2 per-file size cap of 100 MiB, checked before posting to the worker; P2-3 displayed category is that of the override workload with the lowest DRR (ties: first); P2-4 CSP keeps `connect-src 'self'` and drops `unsafe-inline` from `script-src` (theme FOUC script is `web/public/theme-init.js`); P2-R5 the workload picker applies only on Apply; P2-R6 the unclassified DRR accepts any value above 0; P2-R7 "Reviewed" means confirmed or edited (ignoring counts as a review decision), ignored VMs are excluded from every KPI (numerator and denominator), and confirming an unclassified VM keeps it Unclassified.
 - Review safety and polish: an in-app dialog and a `beforeunload` warning protect review edits from a new upload or restore; the unclassified card shows the DRR actually used (the setting is disabled outside PowerStore); the table scroller is a labelled, keyboard-focusable region.
 
+#### Plan 3: concerns and layout
+
+- Concerns screen (severity counts, findings with remediation, localized CSV export) and Layout screen (constraints panel, three-strategy comparison with a recommended badge, per-strategy datastore detail).
+- Health and layout engines ported from Python with parity tests against golden outputs.
+- Rulings: P3-R2 the default-IOPS lookup mirrors a v11 bug (every VM gets 50 IOPS when there is no performance data); fix pending user decision. P3-R3 concerns CSV uses localized headers, an extra sample-VMs column and remediation last. The strategy comparison omits v11's total-IOPS-placed and max-IOPS-single-DS rows.
+
 #### Intentional divergences from v11
 
 - LiveOptics VM Performance duplicate VM names: first row wins (v11 duplicated the VM, inflating capacity).
