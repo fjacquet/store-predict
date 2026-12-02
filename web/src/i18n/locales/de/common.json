@@ -31,5 +31,6 @@
   "loading": "Wird geladen...",
   "session": {
     "save": "Sitzung speichern"
-  }
+  },
+  "export_failed": "Export fehlgeschlagen"
 }

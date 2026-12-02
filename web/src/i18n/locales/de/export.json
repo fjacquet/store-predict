@@ -28,7 +28,7 @@
     "total_cpus": "Gesamt vCPUs",
     "avg_cpus": "Durchschn. vCPUs / VM",
     "total_memory": "Gesamtspeicher",
-    "avg_memory": "Durchschn. Speicher / VM",
+    "avg_memory": "Durchschn. Arbeitsspeicher / VM",
     "avg_storage": "Durchschn. Speicher / VM",
     "total_avg_iops": "Gesamt durchschn. IOPS",
     "peak_throughput": "Spitzendurchsatz",

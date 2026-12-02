@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Post-build bundle gates (run `npm run build` first; not a prebuild hook).
-//   1. Privacy/size: no initial (non-worker) JS chunk may contain SheetJS — it
-//      must live only in the lazily loaded parser worker chunk.
+//   1. Privacy/size: no initial (non-worker) JS chunk may contain SheetJS or
+//      pptxgenjs-plus — they must live only in the parser/export worker chunks.
+//      Markers verified against a real build: the export worker chunk holds
+//      "PptxGenJS" (x3) and "pptxgenjs" (x8) strings; no main chunk has either.
 //   2. The chunk carrying ECharts must stay <= 300 KiB gzipped (guards against
 //      an un-tree-shaken `import * as echarts`). No-op until a chart is bundled.
 // Worker chunks are detected by Vite's `*.worker-<hash>.js` naming.
@@ -26,9 +28,13 @@ const initial = readdirSync(ASSETS_DIR)
 let exitCode = 0
 
 for (const { file, text } of initial) {
-  if (text.includes('SheetJS')) {
-    console.error(`BUNDLE VIOLATION: SheetJS found in initial chunk ${file} (must be worker-only).`)
-    exitCode = 1
+  for (const marker of ['SheetJS', 'PptxGenJS', 'pptxgenjs']) {
+    if (text.includes(marker)) {
+      console.error(
+        `BUNDLE VIOLATION: ${marker} found in initial chunk ${file} (must be worker-only).`,
+      )
+      exitCode = 1
+    }
   }
 }
 

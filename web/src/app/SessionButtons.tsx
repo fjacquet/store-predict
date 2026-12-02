@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { download } from '@/download'
 import { serializeSession, sessionFileName } from '@/engines/session/sessionFile'
 import { useSessionStore } from '@/store/sessionStore'
 
@@ -22,12 +23,7 @@ export function SessionButtons() {
       },
       now,
     )
-    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = sessionFileName(s.projectName, now)
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 0) // let the browser start the download first
+    download(text, sessionFileName(s.projectName, now), 'application/json')
   }
 
   return (
