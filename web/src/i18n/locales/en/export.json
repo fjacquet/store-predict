@@ -34,7 +34,8 @@
     "total_avg_iops": "Total Average IOPS",
     "peak_throughput": "Peak Throughput",
     "largest_vm": "Largest VM",
-    "hottest_vm": "Hottest VM Peak IOPS"
+    "hottest_vm": "Hottest VM Peak IOPS",
+    "total_iops_8k": "Total 8K Equivalent IOPS"
   },
   "model": {
     "powerstore": "Dell PowerStore",
@@ -63,7 +64,8 @@
     "yes": "Yes",
     "no": "No",
     "avg_iops": "Avg IOPS",
-    "peak_mbs": "Peak MB/s"
+    "peak_mbs": "Peak MB/s",
+    "iops_8k": "8K Eq. IOPS"
   },
   "provenance": {
     "rule": "Rule",
@@ -83,7 +85,11 @@
     "detail": "Detail",
     "cluster": "Cluster",
     "remediation": "Remediation",
-    "none": "No findings."
+    "none": "No findings.",
+    "category": "Category",
+    "category_data_quality": "Data Quality",
+    "category_sizing_risk": "Sizing Risk",
+    "category_best_practice": "VMware Best Practice"
   },
   "strategy": {
     "consolidation": "Consolidation",

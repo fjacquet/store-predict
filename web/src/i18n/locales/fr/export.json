@@ -34,7 +34,8 @@
     "total_avg_iops": "IOPS moyennes totales",
     "peak_throughput": "Débit de pointe",
     "largest_vm": "VM la plus grande",
-    "hottest_vm": "IOPS de pointe max"
+    "hottest_vm": "IOPS de pointe max",
+    "total_iops_8k": "Total IOPS équivalent 8K"
   },
   "model": {
     "powerstore": "Dell PowerStore",
@@ -63,7 +64,8 @@
     "yes": "Oui",
     "no": "Non",
     "avg_iops": "IOPS moyennes",
-    "peak_mbs": "Débit de pointe (Mo/s)"
+    "peak_mbs": "Débit de pointe (Mo/s)",
+    "iops_8k": "IOPS éq. 8K"
   },
   "provenance": {
     "rule": "Règle",
@@ -83,7 +85,11 @@
     "detail": "Détail",
     "cluster": "Cluster",
     "remediation": "Remédiation",
-    "none": "Aucun problème détecté."
+    "none": "Aucun problème détecté.",
+    "category": "Catégorie",
+    "category_data_quality": "Qualité des données",
+    "category_sizing_risk": "Risque de dimensionnement",
+    "category_best_practice": "Bonne pratique VMware"
   },
   "strategy": {
     "consolidation": "Consolidation",

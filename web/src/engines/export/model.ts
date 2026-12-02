@@ -13,6 +13,7 @@ export type ExportLocale = 'en' | 'fr' | 'de' | 'it'
 export type ExportStrings = Record<string, string>
 
 export interface ExportVm {
+  rowIndex: number
   name: string
   os: string
   cluster: string
@@ -28,6 +29,7 @@ export interface ExportVm {
   peakIops: number | null
   avgIops: number | null
   peakThroughputMbs: number | null
+  iops8kEquivalent: number | null
   reviewed: boolean
 }
 
@@ -99,6 +101,7 @@ export function buildExportModel(input: {
       if (!v) throw new Error(`buildExportModel: no verdict for VM row ${s.vm.rowIndex}`)
       const o = overrides.get(s.vm.rowIndex)
       return {
+        rowIndex: s.vm.rowIndex,
         name: s.vm.vmName,
         os: s.vm.osName,
         cluster: s.vm.cluster,
@@ -114,6 +117,7 @@ export function buildExportModel(input: {
         peakIops: s.vm.peakIops,
         avgIops: s.vm.avgIops,
         peakThroughputMbs: s.vm.peakThroughputMbs,
+        iops8kEquivalent: s.vm.iops8kEquivalent,
         reviewed: isReviewed(o),
       }
     })

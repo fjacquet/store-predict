@@ -26,6 +26,8 @@ function addSheet(wb: XLSX.WorkBook, name: string, aoa: Cell[][], widths: number
   XLSX.utils.book_append_sheet(wb, ws, sheetName(name))
 }
 
+const prefix = (checkId: string): string => checkId.split('.')[0] ?? checkId
+
 const STRATEGIES: Strategy[] = ['consolidation', 'performance', 'uniform']
 
 // [metric key, extractor, kind]; 'tib' columns are MiB converted to TiB (Python layout sheet unit).
@@ -85,6 +87,14 @@ export function buildXlsx(model: ExportModel, strings: ExportStrings): ArrayBuff
       kv('kpi.total_avg_iops', '', num(s.totalAvgIops, F_INT)),
       kv('kpi.hottest_vm', '', text(`${s.maxVmPeakIopsName} (${Math.round(s.maxVmPeakIops)})`)),
       kv('kpi.peak_throughput', 'MB/s', num(s.peakThroughputMbs, F_NUM)),
+      kv(
+        'kpi.total_iops_8k',
+        '',
+        num(
+          model.vms.reduce((a, v) => a + (v.iops8kEquivalent ?? 0), 0),
+          F_INT,
+        ),
+      ),
     )
   addSheet(wb, t('sheet.summary'), summary, [34, 40])
 
@@ -134,7 +144,7 @@ export function buildXlsx(model: ExportModel, strings: ExportStrings): ArrayBuff
       'table.provisioned_gib',
       'table.in_use_gib',
       'table.required_gib',
-      ...(perf ? ['table.peak_iops', 'table.avg_iops', 'table.peak_mbs'] : []),
+      ...(perf ? ['table.peak_iops', 'table.avg_iops', 'table.peak_mbs', 'table.iops_8k'] : []),
       'table.reviewed',
     ]
     const rows: Cell[][] = [head.map((h) => label(t(h)))]
@@ -153,7 +163,12 @@ export function buildXlsx(model: ExportModel, strings: ExportStrings): ArrayBuff
         num(v.inUseMib / GIB, F_NUM),
         num(v.requiredMib / GIB, F_NUM),
         ...(perf
-          ? [num(v.peakIops, F_INT), num(v.avgIops, F_INT), num(v.peakThroughputMbs, F_NUM)]
+          ? [
+              num(v.peakIops, F_INT),
+              num(v.avgIops, F_INT),
+              num(v.peakThroughputMbs, F_NUM),
+              num(v.iops8kEquivalent, F_INT),
+            ]
           : []),
         label(t(v.reviewed ? 'table.yes' : 'table.no')),
       ])
@@ -161,7 +176,7 @@ export function buildXlsx(model: ExportModel, strings: ExportStrings): ArrayBuff
       wb,
       t('sheet.vm_detail'),
       rows,
-      [30, 24, 14, 16, 22, 22, 14, 20, 8, 16, 14, 16, 12, 12, 12, 10],
+      [30, 24, 14, 16, 22, 22, 14, 20, 8, 16, 14, 16, 12, 12, 12, 12, 10],
     )
   }
 
@@ -188,6 +203,7 @@ export function buildXlsx(model: ExportModel, strings: ExportStrings): ArrayBuff
         }),
       ])
     }
+    const byRow = new Map(model.vms.map((v) => [v.rowIndex, v]))
     for (const st of present) {
       rows.push(
         [],
@@ -202,7 +218,7 @@ export function buildXlsx(model: ExportModel, strings: ExportStrings): ArrayBuff
           t('ds.workloads'),
         ].map(label),
       )
-      for (const ds of byStrategy.get(st)?.datastores ?? [])
+      for (const ds of byStrategy.get(st)?.datastores ?? []) {
         rows.push([
           text(ds.name),
           num(ds.rawCapacityMib / TIB, F_NUM),
@@ -212,6 +228,21 @@ export function buildXlsx(model: ExportModel, strings: ExportStrings): ArrayBuff
           num(ds.totalIops, F_INT),
           text([...ds.workloadTypes].sort().join(', ')),
         ])
+        // Python writes each assigned VM under its datastore (name, provisioned TiB, required TiB, category).
+        for (const ri of ds.vmRowIndexes) {
+          const v = byRow.get(ri)
+          if (v)
+            rows.push([
+              label(`  ${guardFormula(v.name)}`),
+              num(v.provisionedMib / TIB, F_NUM),
+              num(v.requiredMib / TIB, F_NUM),
+              undefined,
+              undefined,
+              undefined,
+              text(v.category),
+            ])
+        }
+      }
     }
     addSheet(wb, t('sheet.layout'), rows, [34, 26, 26, 26, 12, 12, 30])
   }
@@ -221,22 +252,30 @@ export function buildXlsx(model: ExportModel, strings: ExportStrings): ArrayBuff
       [
         t('findings.finding'),
         t('findings.severity'),
+        t('findings.category'),
         t('findings.affected_vms'),
         t('findings.detail'),
         t('findings.cluster'),
         t('findings.remediation'),
       ].map(label),
     ]
-    for (const f of model.health.findings)
+    const sev = { critical: 0, warning: 1, info: 2 } as const
+    const sorted = [...model.health.findings].sort(
+      (a, b) =>
+        sev[a.severity] - sev[b.severity] ||
+        (a.checkId < b.checkId ? -1 : a.checkId > b.checkId ? 1 : 0),
+    )
+    for (const f of sorted)
       rows.push([
         text(f.title),
         label(t(`severity.${f.severity}`)),
+        label(strings[`findings.category_${prefix(f.checkId)}`] ?? prefix(f.checkId)),
         num(f.affectedCount, F_INT),
         text(f.detail),
         text(f.cluster),
         text(f.remediation),
       ])
-    addSheet(wb, t('sheet.findings'), rows, [34, 12, 12, 60, 18, 60])
+    addSheet(wb, t('sheet.findings'), rows, [34, 12, 22, 12, 60, 18, 60])
   }
 
   return XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer
