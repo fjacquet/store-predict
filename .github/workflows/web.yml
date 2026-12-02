@@ -28,3 +28,4 @@ jobs:
       - run: npx @biomejs/biome check .
       - run: npm run test:run
       - run: npm run build
+      - run: npm run check:bundle-size

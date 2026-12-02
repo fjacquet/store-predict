@@ -6,5 +6,9 @@
   "supported_formats": "Unterstützte Formate: RVTools (.xlsx), LiveOptics (.xlsx, .csv)",
   "processing": "Datei wird verarbeitet, bitte warten...",
   "loaded": "{{count}} VM(s) geladen",
-  "format_conflict": "Beide Dateien haben dasselbe Format. Bitte eine RVTools- und eine LiveOptics-Datei hochladen."
+  "format_conflict": "Beide Dateien haben dasselbe Format. Bitte eine RVTools- und eine LiveOptics-Datei hochladen.",
+  "file_too_large": "Die Datei ist größer als {{limit}} MiB.",
+  "too_many_files": "Höchstens zwei Datendateien hochladen (eine RVTools- und eine LiveOptics-Datei).",
+  "unsupported": "Dieser Dateityp wird noch nicht unterstützt.",
+  "read_failed": "Die Datei konnte nicht gelesen werden."
 }

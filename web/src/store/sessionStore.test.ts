@@ -1,0 +1,45 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import type { VmRow } from '@/types'
+import { useSessionStore } from './sessionStore'
+
+const row = (rowIndex: number): VmRow => ({ rowIndex }) as VmRow
+const s = () => useSessionStore.getState()
+
+describe('sessionStore', () => {
+  beforeEach(() => s().reset())
+
+  it('load_rows_clears_overrides_and_scope', () => {
+    s().loadRows([row(0)], ['a.xlsx'])
+    s().setOverride(0, { confirmed: true })
+    s().setScope({ datacenters: ['dc'], clusters: ['c'] })
+    s().loadRows([row(0), row(1)], ['b.xlsx'])
+    expect(s().overrides.size).toBe(0)
+    expect(s().scope).toEqual({ datacenters: [], clusters: [] })
+    expect(s().view).toBe('review')
+    expect(s().rows).toHaveLength(2)
+    expect(s().sourceNames).toEqual(['b.xlsx'])
+  })
+
+  it('apply_to_many_merges', () => {
+    s().setOverride(1, { ignored: true })
+    s().applyToMany([1, 2], { confirmed: true })
+    expect(s().overrides.get(1)).toEqual({ ignored: true, confirmed: true })
+    expect(s().overrides.get(2)).toEqual({ confirmed: true })
+  })
+
+  it('set_override_drr_undefined_removes', () => {
+    s().setOverride(1, { drr: 3, confirmed: true })
+    s().setOverride(1, { drr: undefined })
+    expect(s().overrides.get(1)).toEqual({ confirmed: true })
+    expect('drr' in (s().overrides.get(1) ?? {})).toBe(false)
+  })
+
+  it('set_settings_and_name_and_view', () => {
+    s().setSettings({ unclassifiedDrr: 2 })
+    s().setProjectName('P')
+    s().setView('review')
+    expect(s().settings.unclassifiedDrr).toBe(2)
+    expect(s().projectName).toBe('P')
+    expect(s().view).toBe('review')
+  })
+})
