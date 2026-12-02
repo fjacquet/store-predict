@@ -24,7 +24,7 @@ function resolve(
   s: SizingSettings,
   table: DrrTable,
 ): number {
-  if (o?.drr !== undefined && o.drr > 0) return o.drr
+  if (o?.drr !== undefined && Number.isFinite(o.drr) && o.drr > 0) return o.drr
   if (s.storageModel === 'powervault') return 1
   if (s.storageModel === 'powerflex') return 2
   if (o?.workloads?.length) return Math.min(...o.workloads.map((w) => table.ratio(w)))

@@ -57,6 +57,15 @@ describe('effectiveDrr', () => {
     expect(effectiveDrr(v, undefined, { ...s, unclassifiedDrr: 2.5 }, table)).toBe(2.5)
     expect(s.unclassifiedDrr).toBe(5)
   })
+  it('override_workloads_beat_unclassified_drr', () => {
+    const v: Verdict = {
+      category: 'Unknown (Reducible)',
+      subcategory: 'Unknown (Reducible)',
+      ruleName: 'd',
+      provenance: 'unclassified',
+    }
+    expect(effectiveDrr(v, { workloads: [db2] }, { ...s, unclassifiedDrr: 2.5 }, table)).toBe(1.5)
+  })
   it('os_fallback_uses_table', () => {
     const v: Verdict = {
       category: 'Virtual Machines',
@@ -68,6 +77,9 @@ describe('effectiveDrr', () => {
   })
   it('zero_manual_drr_is_unset', () => {
     expect(effectiveDrr(vOra, { drr: 0 }, s, table)).toBe(5)
+  })
+  it('infinite_manual_drr_is_unset', () => {
+    expect(effectiveDrr(vOra, { drr: Number.POSITIVE_INFINITY }, s, table)).toBe(5)
   })
   it('non-positive result falls back to 5', () => {
     expect(
