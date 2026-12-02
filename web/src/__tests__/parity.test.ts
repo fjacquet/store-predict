@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import rulesJson from '@/data/rules.json'
 import { classifyAll } from '@/engines/classify/classify'
 import { loadRules } from '@/engines/classify/rules'
+import { runHealthChecks } from '@/engines/health/healthChecks'
 import { ingest } from '@/engines/parser/ingest'
 import { calculate } from '@/engines/sizing/calculate'
 import { parseDrrCsv } from '@/engines/sizing/drrTable'
@@ -43,6 +44,15 @@ interface Golden {
   inputs: string[]
   vms: GoldenVm[]
   summary: GoldenSummary
+  health?: {
+    total_vms_checked: number
+    findings: Array<{
+      check_id: string
+      severity: string
+      affected_count: number
+      cluster_h: string
+    }>
+  }
 }
 
 const root = resolve(__dirname, '../..')
@@ -95,6 +105,23 @@ const check = (n: string) => {
     near(x?.provisionedMib ?? Number.NaN, prov, `gprov${i}`)
     near(x?.requiredMib ?? Number.NaN, req, `greq${i}`)
   })
+  if (golden.health) {
+    const cats = new Map(golden.vms.map((g) => [g.i, g.cat]))
+    const h = runHealthChecks(
+      rows,
+      (ri) => cats.get(ri) ?? '',
+      (ri) => rows[ri]?.peakIops ?? 0,
+    )
+    expect(h.totalVmsChecked, 'health total').toBe(golden.health.total_vms_checked)
+    expect(h.findings.length, 'health n').toBe(golden.health.findings.length)
+    golden.health.findings.forEach((g, i) => {
+      const f = h.findings[i]
+      expect(f?.checkId, `hid${i}`).toBe(g.check_id)
+      expect(f?.severity, `hsev${i}`).toBe(g.severity)
+      expect(f?.affectedCount, `hcnt${i}`).toBe(g.affected_count)
+      expect(f?.cluster ? sha(f.cluster) : '', `hcl${i}`).toBe(g.cluster_h)
+    })
+  }
 }
 
 describe('parity with Python oracle', () => {
