@@ -18,5 +18,11 @@
     "unsupported_version": "Cette version de fichier de session n'est pas prise en charge.",
     "invalid_content": "Ce fichier de session est corrompu ou son contenu est invalide.",
     "single_file": "Chargez un fichier de session seul, sans autres fichiers."
+  },
+  "replace": {
+    "title": "Remplacer l'analyse en cours ?",
+    "body": "Vos modifications de revue (workloads, DRR, confirmations, VM ignorées) seront perdues. Enregistrez d'abord la session pour les conserver.",
+    "confirm": "Remplacer",
+    "cancel": "Annuler"
   }
 }

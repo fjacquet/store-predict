@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useUnloadGuard } from '@/hooks/useUnloadGuard'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { SessionButtons } from './SessionButtons'
@@ -24,6 +25,7 @@ interface AppShellProps {
 
 export function AppShell({ view, onNavigate, projectName, children }: AppShellProps) {
   const { t } = useTranslation('common')
+  useUnloadGuard()
 
   return (
     <>

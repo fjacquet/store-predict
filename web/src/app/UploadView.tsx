@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { ConfirmReplaceDialog } from '@/app/ConfirmReplaceDialog'
 import { UploadZone } from '@/components/UploadZone'
 import { useIngest } from '@/hooks/useIngest'
 import { useSessionStore } from '@/store/sessionStore'
@@ -7,7 +8,7 @@ export function UploadView() {
   const { t } = useTranslation('upload')
   const projectName = useSessionStore((s) => s.projectName)
   const setProjectName = useSessionStore((s) => s.setProjectName)
-  const { ingestFiles, busy, error } = useIngest()
+  const { ingestFiles, busy, error, pending, confirmReplace, cancelReplace } = useIngest()
 
   return (
     <section className="mx-auto flex max-w-2xl flex-col gap-4">
@@ -31,6 +32,9 @@ export function UploadView() {
         >
           {error}
         </p>
+      )}
+      {pending && (
+        <ConfirmReplaceDialog onConfirm={() => void confirmReplace()} onCancel={cancelReplace} />
       )}
     </section>
   )

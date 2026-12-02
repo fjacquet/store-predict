@@ -18,5 +18,11 @@
     "unsupported_version": "Diese Version der Sitzungsdatei wird nicht unterstützt.",
     "invalid_content": "Diese Sitzungsdatei ist beschädigt oder hat einen ungültigen Inhalt.",
     "single_file": "Laden Sie eine Sitzungsdatei einzeln, ohne weitere Dateien."
+  },
+  "replace": {
+    "title": "Aktuelle Analyse ersetzen?",
+    "body": "Ihre Änderungen (Workloads, DRR, Bestätigungen, ignorierte VMs) gehen verloren. Speichern Sie zuvor die Sitzung, um sie zu behalten.",
+    "confirm": "Ersetzen",
+    "cancel": "Abbrechen"
   }
 }

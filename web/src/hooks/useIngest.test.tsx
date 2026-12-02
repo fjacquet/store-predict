@@ -20,6 +20,8 @@ describe('useIngest session routing', () => {
   it('invalid_session_shows_error_and_keeps_state', async () => {
     const { result } = renderHook(() => useIngest())
     await act(() => result.current.ingestFiles([json('{nope')]))
+    expect(result.current.pending).toBe(true)
+    await act(() => result.current.confirmReplace())
     expect(result.current.error).toBe('This file is not valid JSON.')
     expect(s().rows).toHaveLength(1)
     expect(s().sourceNames).toEqual(['old.xlsx'])
@@ -50,6 +52,8 @@ describe('useIngest session routing', () => {
     full.overrides = [[1, { ignored: true }]]
     const { result } = renderHook(() => useIngest())
     await act(() => result.current.ingestFiles([json(JSON.stringify(full))]))
+    expect(s().rows).toHaveLength(1) // held back until the user confirms
+    await act(() => result.current.confirmReplace())
     expect(result.current.error).toBeNull()
     expect(s().rows).toHaveLength(2)
     expect(s().overrides.get(1)).toEqual({ ignored: true })

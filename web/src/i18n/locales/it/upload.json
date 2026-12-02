@@ -18,5 +18,11 @@
     "unsupported_version": "Questa versione del file di sessione non è supportata.",
     "invalid_content": "Questo file di sessione è danneggiato o ha un contenuto non valido.",
     "single_file": "Carica un file di sessione da solo, senza altri file."
+  },
+  "replace": {
+    "title": "Sostituire l'analisi corrente?",
+    "body": "Le modifiche di revisione (workload, DRR, conferme, VM ignorate) andranno perse. Salva prima la sessione per conservarle.",
+    "confirm": "Sostituisci",
+    "cancel": "Annulla"
   }
 }

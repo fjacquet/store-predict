@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import i18n from '../i18n'
+import { useSessionStore } from '../store/sessionStore'
 import { AppShell } from './AppShell'
 
 const noop = () => {}
@@ -59,5 +60,27 @@ describe('AppShell', () => {
     expect(link).toHaveAttribute('href', 'https://fjacquet.github.io/presizion/')
     expect(link).toHaveAttribute('target', '_blank')
     expect(link.getAttribute('rel')).toMatch(/noopener/)
+  })
+
+  it('beforeunload_guard_only_while_review_edits_exist', () => {
+    const fire = () => {
+      const e = new Event('beforeunload', { cancelable: true })
+      window.dispatchEvent(e)
+      return e.defaultPrevented
+    }
+    useSessionStore.getState().reset()
+    render(
+      <AppShell view="upload" onNavigate={noop} projectName="">
+        <p>body</p>
+      </AppShell>,
+    )
+    expect(fire()).toBe(false)
+    act(() => {
+      useSessionStore.getState().loadRows([], ['a.xlsx'])
+      useSessionStore.getState().setOverride(0, { confirmed: true })
+    })
+    expect(fire()).toBe(true)
+    act(() => useSessionStore.getState().reset())
+    expect(fire()).toBe(false)
   })
 })

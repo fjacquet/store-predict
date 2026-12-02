@@ -36,8 +36,9 @@ export function useIngest() {
   const restoreSession = useSessionStore((s) => s.restoreSession)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState<File[] | null>(null)
 
-  async function ingestFiles(files: File[]): Promise<void> {
+  async function ingestFiles(files: File[], confirmed = false): Promise<void> {
     setError(null)
     if (files.some((f) => !ACCEPT_RE.test(f.name))) {
       setError(t('unsupported_type'))
@@ -54,6 +55,11 @@ export function useIngest() {
     }
     if (files.some((f) => f.size > MAX_FILE_BYTES)) {
       setError(t('file_too_large', { limit: MAX_FILE_BYTES / 1024 / 1024 }))
+      return
+    }
+    // Review edits would be discarded: ask first (the dialog re-enters with confirmed = true).
+    if (!confirmed && useSessionStore.getState().overrides.size > 0) {
+      setPending(files)
       return
     }
     setBusy(true)
@@ -80,5 +86,18 @@ export function useIngest() {
     }
   }
 
-  return { ingestFiles, busy, error }
+  const confirmReplace = async (): Promise<void> => {
+    const files = pending
+    setPending(null)
+    if (files) await ingestFiles(files, true)
+  }
+
+  return {
+    ingestFiles,
+    busy,
+    error,
+    pending: pending !== null,
+    confirmReplace,
+    cancelReplace: () => setPending(null),
+  }
 }

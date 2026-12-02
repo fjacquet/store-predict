@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { serializeSession } from '@/engines/session/sessionFile'
 import i18n from '@/i18n'
 import { useSessionStore } from '@/store/sessionStore'
 import { UploadView } from './UploadView'
@@ -89,5 +90,57 @@ describe('UploadView', () => {
       i18n.t('unsupported_type', { ns: 'upload' }),
     )
     expect(created).toBe(0)
+  })
+
+  describe('replacing a reviewed analysis', () => {
+    const session = () =>
+      new File(
+        [
+          serializeSession(
+            {
+              projectName: 'New',
+              sourceNames: ['n.xlsx'],
+              rows: [],
+              overrides: [],
+              settings: { storageModel: 'powerstore', unclassifiedDrr: 5 },
+              scope: { datacenters: [], clusters: [] },
+            },
+            new Date(),
+          ),
+        ],
+        's.json',
+      )
+    const reviewed = () => {
+      const st = useSessionStore.getState()
+      st.loadRows([], ['old.xlsx'])
+      st.setOverride(0, { confirmed: true })
+      st.setView('upload')
+    }
+
+    it('cancel_keeps_state_confirm_replaces', async () => {
+      reviewed()
+      render(<UploadView />)
+      await userEvent.upload(input(), session())
+      const dialog = await screen.findByRole('dialog', { name: /replace/i })
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect(useSessionStore.getState().overrides.size).toBe(1)
+      expect(useSessionStore.getState().sourceNames).toEqual(['old.xlsx'])
+
+      await userEvent.upload(input(), session())
+      await userEvent.click(
+        within(await screen.findByRole('dialog')).getByRole('button', { name: 'Replace' }),
+      )
+      await waitFor(() => expect(useSessionStore.getState().sourceNames).toEqual(['n.xlsx']))
+      expect(useSessionStore.getState().overrides.size).toBe(0)
+    })
+
+    it('no_dialog_without_overrides', async () => {
+      useSessionStore.getState().loadRows([], ['old.xlsx'])
+      render(<UploadView />)
+      await userEvent.upload(input(), session())
+      await waitFor(() => expect(useSessionStore.getState().sourceNames).toEqual(['n.xlsx']))
+      expect(screen.queryByRole('dialog')).toBeNull()
+    })
   })
 })
