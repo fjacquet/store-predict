@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { ExportModel } from '@/engines/export/model'
+import { model as fullModel } from '@/engines/export/pptx/model.test-util'
 import { handleExport } from './handleExport'
 
-// Stub builders ignore the model content; only name + date feed the filename.
-const model = { projectName: 'Acme Corp', generatedAt: '2026-12-02T10:00:00Z' } as ExportModel
+const model = { ...fullModel(), projectName: 'Acme Corp', generatedAt: '2026-12-02T10:00:00Z' }
 
 describe('handleExport', () => {
   it.each(['pptx', 'xlsx'] as const)('%s_returns_ok_with_bytes_and_filename', async (kind) => {

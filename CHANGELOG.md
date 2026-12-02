@@ -24,6 +24,10 @@ All notable changes to StorePredict are documented here.
 - Health and layout engines ported from Python with parity tests against golden outputs.
 - Rulings: P3-R2 the default-IOPS lookup mirrors a v11 bug (every VM gets 50 IOPS when there is no performance data); fix pending user decision. P3-R4 the Layout screen shows a visible note when the data has no performance figures (every VM assumed at 50 IOPS, performance strategy and IOPS headroom indicative only). P3-R3 concerns CSV uses localized headers, an extra sample-VMs column and remediation last. The strategy comparison omits v11's total-IOPS-placed and max-IOPS-single-DS rows.
 
+#### Plan 4: exports
+
+- PowerPoint deck (`pptxgenjs-plus`, built in a Web Worker): same slides, order, conditions and Midnight Executive look as v11, localized in the chosen deck language; exec summary adds Unclassified @ DRR and Reviewed % cards. The v11 Sankey picture is dropped: the charts slide uses native, editable charts only.
+
 #### Intentional divergences from v11
 
 - LiveOptics VM Performance duplicate VM names: first row wins (v11 duplicated the VM, inflating capacity).

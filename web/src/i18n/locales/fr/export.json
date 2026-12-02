@@ -9,7 +9,8 @@
     "health": "Résumé des contrôles de santé",
     "layout": "Recommandations de disposition des datastores",
     "appendix": "Annexe",
-    "footer_generated": "Généré le"
+    "footer_generated": "Généré le",
+    "charts": "Graphiques"
   },
   "kpi": {
     "total_vms": "Total VMs",
@@ -128,5 +129,27 @@
     "error": "L'export a échoué.",
     "empty": "Aucune donnée à exporter.",
     "local_only": "Les fichiers sont générés dans votre navigateur ; rien n'est envoyé."
+  },
+  "metric": {
+    "ds_count": "Nombre de datastores",
+    "raw_capacity": "Capacité brute",
+    "usable_capacity": "Capacité utilisable",
+    "used_capacity": "Capacité utilisée",
+    "avg_utilization": "Utilisation moy.",
+    "min_utilization": "Utilisation min.",
+    "max_utilization": "Utilisation max.",
+    "avg_vm_density": "VMs/datastore moy.",
+    "max_vm_density": "VMs/datastore max.",
+    "iops_headroom": "Marge IOPS",
+    "isolation_score": "Score d'isolation",
+    "snapshot_rating": "Granularité des snapshots",
+    "oversized_vms": "VMs surdimensionnées",
+    "total_iops": "IOPS placées",
+    "max_iops_ds": "IOPS max. par datastore"
+  },
+  "rating": {
+    "fine": "Fine",
+    "medium": "Moyenne",
+    "coarse": "Grossière"
   }
 }

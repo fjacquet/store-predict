@@ -9,7 +9,8 @@
     "health": "Health Check Summary",
     "layout": "Datastore Layout Recommendations",
     "appendix": "Appendix",
-    "footer_generated": "Generated"
+    "footer_generated": "Generated",
+    "charts": "Charts"
   },
   "kpi": {
     "total_vms": "Total VMs",
@@ -128,5 +129,27 @@
     "error": "Export failed.",
     "empty": "No data to export.",
     "local_only": "Files are generated in your browser; nothing is uploaded."
+  },
+  "metric": {
+    "ds_count": "Datastore count",
+    "raw_capacity": "Raw capacity",
+    "usable_capacity": "Usable capacity",
+    "used_capacity": "Used capacity",
+    "avg_utilization": "Avg utilization",
+    "min_utilization": "Min utilization",
+    "max_utilization": "Max utilization",
+    "avg_vm_density": "Avg VMs/datastore",
+    "max_vm_density": "Max VMs/datastore",
+    "iops_headroom": "IOPS headroom",
+    "isolation_score": "Isolation score",
+    "snapshot_rating": "Snapshot granularity",
+    "oversized_vms": "Oversized VMs",
+    "total_iops": "IOPS placed",
+    "max_iops_ds": "Max IOPS per datastore"
+  },
+  "rating": {
+    "fine": "Fine",
+    "medium": "Medium",
+    "coarse": "Coarse"
   }
 }

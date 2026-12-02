@@ -9,7 +9,8 @@
     "health": "Systemzustand – Zusammenfassung",
     "layout": "Empfehlungen zur Datastore-Aufteilung",
     "appendix": "Anhang",
-    "footer_generated": "Erstellt am"
+    "footer_generated": "Erstellt am",
+    "charts": "Diagramme"
   },
   "kpi": {
     "total_vms": "Gesamt VMs",
@@ -128,5 +129,27 @@
     "error": "Der Export ist fehlgeschlagen.",
     "empty": "Keine Daten zum Exportieren.",
     "local_only": "Die Dateien werden in Ihrem Browser erzeugt; es wird nichts hochgeladen."
+  },
+  "metric": {
+    "ds_count": "Anzahl Datastores",
+    "raw_capacity": "Rohkapazität",
+    "usable_capacity": "Nutzbare Kapazität",
+    "used_capacity": "Belegte Kapazität",
+    "avg_utilization": "Ø Auslastung",
+    "min_utilization": "Min. Auslastung",
+    "max_utilization": "Max. Auslastung",
+    "avg_vm_density": "Ø VMs/Datastore",
+    "max_vm_density": "Max. VMs/Datastore",
+    "iops_headroom": "IOPS-Reserve",
+    "isolation_score": "Isolationswert",
+    "snapshot_rating": "Snapshot-Granularität",
+    "oversized_vms": "Überdimensionierte VMs",
+    "total_iops": "Platzierte IOPS",
+    "max_iops_ds": "Max. IOPS pro Datastore"
+  },
+  "rating": {
+    "fine": "Fein",
+    "medium": "Mittel",
+    "coarse": "Grob"
   }
 }
