@@ -5,8 +5,30 @@ on:
 permissions:
   contents: read
 jobs:
-  ci:
-    uses: fjacquet/ci/.github/workflows/python-ci.yml@v1
-    with: { python-version: "3.13" }
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm run check:supply-chain
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx @biomejs/biome check .
+      - run: npm run test:coverage
+      - run: npm run build
+      - run: npm run check:bundle-size
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+      - run: pip install -r docs/requirements.txt
+      - run: mkdocs build --strict
