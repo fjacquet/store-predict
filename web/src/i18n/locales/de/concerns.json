@@ -3,6 +3,7 @@
   "no_data": "Noch keine Daten hochgeladen.",
   "go_upload": "Zum Upload",
   "none": "Keine Hinweise — die Umgebung wirkt gesund.",
+  "no_scope": "Keine VMs im Umfang — nichts zu prüfen.",
   "download": "CSV herunterladen",
   "checked": "{{count}} VM(s) geprüft",
   "cluster": "Cluster: {{name}}",

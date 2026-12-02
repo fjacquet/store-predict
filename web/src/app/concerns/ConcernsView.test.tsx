@@ -34,10 +34,20 @@ describe('ConcernsView', () => {
     expect(screen.queryByRole('button', { name: /download csv/i })).toBeNull()
   })
 
+  it('shows_no_scope_message_when_every_vm_is_ignored', () => {
+    act(() => {
+      useSessionStore.getState().loadRows([vm(0)], ['a.xlsx'])
+      useSessionStore.getState().setOverride(0, { ignored: true })
+    })
+    render(<ConcernsView />)
+    expect(screen.getByText(/no VMs in scope/i)).toBeInTheDocument()
+    expect(screen.queryByText(/looks healthy/i)).toBeNull()
+  })
+
   it('renders_counts_groups_and_csv_button', () => {
     act(() => useSessionStore.getState().loadRows([vm(0), vm(1)], ['a.xlsx']))
     render(<ConcernsView />)
-    // missing_os (warning) + small_cluster_ha (warning) + missing...: at least warning group
+    // vm() has no OS, so the missing_os warning is present
     const warning = screen.getByRole('region', { name: 'Warning' })
     expect(within(warning).getAllByRole('listitem').length).toBeGreaterThan(0)
     expect(within(warning).getByText(/VMs Missing OS Information/)).toBeInTheDocument()

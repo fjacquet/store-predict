@@ -3,6 +3,7 @@
   "no_data": "No data uploaded yet.",
   "go_upload": "Go to upload",
   "none": "No concerns found — environment looks healthy.",
+  "no_scope": "No VMs in scope — nothing to check.",
   "download": "Download CSV",
   "checked": "{{count}} VM(s) checked",
   "cluster": "Cluster: {{name}}",

@@ -64,10 +64,29 @@ describe('concernsCsv', () => {
     expect(csv).toContain(",'=x; b,")
   })
 
+  it('quotes_embedded_newlines_and_neutralises_then_quotes_formula_with_comma', async () => {
+    await i18n.changeLanguage('en')
+    const csv = concernsCsv(
+      result([finding('best_practice.no_cluster', { cluster: 'a\nb', affectedVms: ['=a,b'] })]),
+      i18n.t,
+    )
+    expect(csv).toContain('"a\nb"')
+    expect(csv).toContain('"\'=a,b"')
+  })
+
+  it('full_row_matches', async () => {
+    await i18n.changeLanguage('en')
+    const csv = concernsCsv(result([finding('best_practice.no_cluster')]), i18n.t)
+    const row = csv.split('\r\n')[1]
+    expect(row).toBe(
+      `Warning,best_practice.no_cluster,${i18n.t('concerns:health.no_cluster.title')},${i18n.t('concerns:health.no_cluster.detail', { count: 3 })},3,,a; b,${i18n.t('concerns:remediation.no_cluster')}`,
+    )
+  })
+
   it('header_is_localized', async () => {
     await i18n.changeLanguage('fr')
     const csv = concernsCsv(result([]), i18n.t)
-    expect(csv.startsWith('﻿Gravité,Contrôle,Titre,')).toBe(true)
+    expect(csv.startsWith('\uFEFFGravité,Contrôle,Titre,')).toBe(true)
     await i18n.changeLanguage('en')
   })
 

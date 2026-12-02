@@ -44,7 +44,7 @@ export function concernsCsv(result: HealthResult, t: TFn): string {
       f.affectedVms.join('; '),
       t(f.remediationKey),
     ])
-  return `﻿${rows.map((r) => r.map(safeCsvCell).join(',')).join('\r\n')}\r\n`
+  return `\uFEFF${rows.map((r) => r.map(safeCsvCell).join(',')).join('\r\n')}\r\n`
 }
 
 export const concernsFileName = (project: string, date: Date): string =>

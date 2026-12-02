@@ -40,7 +40,9 @@ export function ConcernsView() {
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 0) // let the browser start the download first
   }
-  const by = (s: Severity) => health.findings.filter((f) => f.severity === s)
+  const groups = SEVERITIES.map(
+    (s) => [s, health.findings.filter((f) => f.severity === s)] as const,
+  )
 
   return (
     <section className="flex flex-col gap-4">
@@ -58,26 +60,27 @@ export function ConcernsView() {
         </button>
       </div>
       <div className="grid grid-cols-3 gap-2 rounded-xl bg-linear-to-br from-primary-900 via-primary-950 to-surface-900 p-3">
-        {SEVERITIES.map((s) => (
+        {groups.map(([s, items]) => (
           <div key={s} className={CARD}>
             <div className="text-[10px] uppercase tracking-wider text-slate-400">
               {t(`severity.${s}`)}
             </div>
             <div data-testid={`count-${s}`} className={`font-mono text-xl font-bold ${ACCENT[s]}`}>
-              {by(s).length}
+              {items.length}
             </div>
           </div>
         ))}
       </div>
-      {health.findings.length === 0 && <p>{t('none')}</p>}
-      {SEVERITIES.map((s) =>
-        by(s).length === 0 ? null : (
+      {!health.hasData && <p>{t('no_scope')}</p>}
+      {health.hasData && health.findings.length === 0 && <p>{t('none')}</p>}
+      {groups.map(([s, items]) =>
+        items.length === 0 ? null : (
           <section key={s} aria-labelledby={`sev-${s}`} className="flex flex-col gap-2">
             <h3 id={`sev-${s}`} className={`font-semibold ${ACCENT[s]}`}>
               {t(`severity.${s}`)}
             </h3>
             <ul className="flex flex-col gap-2">
-              {by(s).map((f) => (
+              {items.map((f) => (
                 <li
                   key={`${f.checkId}|${f.cluster}`}
                   className="rounded border border-slate-200 p-3 dark:border-surface-700"

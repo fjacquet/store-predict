@@ -3,6 +3,7 @@
   "no_data": "Aucune donnée importée.",
   "go_upload": "Aller à l'import",
   "none": "Aucun point d'attention — l'environnement semble sain.",
+  "no_scope": "Aucune VM dans le périmètre — rien à vérifier.",
   "download": "Télécharger le CSV",
   "checked": "{{count}} VM(s) vérifiée(s)",
   "cluster": "Cluster : {{name}}",

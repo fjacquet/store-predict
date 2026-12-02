@@ -3,6 +3,7 @@
   "no_data": "Nessun dato caricato.",
   "go_upload": "Vai al caricamento",
   "none": "Nessuna criticità — l'ambiente appare sano.",
+  "no_scope": "Nessuna VM nell'ambito — niente da verificare.",
   "download": "Scarica CSV",
   "checked": "{{count}} VM verificate",
   "cluster": "Cluster: {{name}}",
