@@ -26,10 +26,12 @@ class Builder {
   readonly name: string
   readonly raw: number
   readonly usable: number
-  constructor(name: string, raw: number, usable: number) {
+  readonly oversized: boolean
+  constructor(name: string, raw: number, usable: number, oversized = false) {
     this.name = name
     this.raw = raw
     this.usable = usable
+    this.oversized = oversized
   }
   canFit(vm: VmRec, maxVms: number, budget: number): boolean {
     return (
@@ -46,6 +48,7 @@ class Builder {
   freeze(): DatastoreRec {
     return {
       name: this.name,
+      oversized: this.oversized,
       rawCapacityMib: this.raw,
       usableCapacityMib: this.usable,
       vmRowIndexes: this.assigned.map((v) => v.rowIndex),
@@ -69,6 +72,7 @@ function overBins(vms: VmRec[], prefix: string, c: PlacementConstraints): Builde
       `${prefix}_${pad(i + 1)}`,
       ratio > 0 ? vm.requiredMib / ratio : vm.requiredMib,
       vm.requiredMib,
+      true,
     )
     b.add(vm)
     return b
@@ -98,7 +102,7 @@ function bfdPlace(
     let best: Builder | null = null
     let bestRemaining = Number.POSITIVE_INFINITY
     for (const b of bins) {
-      if (b.name.includes('_OVER_')) continue
+      if (b.oversized) continue
       if (b.canFit(vm, maxVms, budget)) {
         const remaining = b.usable - b.used
         if (remaining < bestRemaining) {
@@ -157,9 +161,7 @@ export function computeMetrics(ds: DatastoreRec[]): LayoutMetrics {
     iopsHeadroomPct: maxIops < 100_000 ? (1 - maxIops / 100_000) * 100 : 0,
     isolationScore: ds.filter((d) => d.workloadTypes.length <= 1).length / n,
     snapshotGranularityRating: avgDensity <= 3 ? 'fine' : avgDensity <= 10 ? 'medium' : 'coarse',
-    oversizedVmCount: ds
-      .filter((d) => d.name.includes('_OVER_'))
-      .reduce((t, d) => t + d.vmCount, 0),
+    oversizedVmCount: ds.filter((d) => d.oversized).reduce((t, d) => t + d.vmCount, 0),
   }
 }
 
@@ -257,12 +259,15 @@ function uniform(vms: VmRec[], c: PlacementConstraints): LayoutProposal {
   return proposal('uniform', bins)
 }
 
+export const hasPerformanceData = (summary: SizingSummary): boolean =>
+  summary.vms.some((s) => (s.vm.peakIops ?? 0) > 0)
+
 export function generateAllProposals(
   summary: SizingSummary,
   iops: ReadonlyMap<string, number>,
   c: PlacementConstraints = DEFAULT_CONSTRAINTS,
 ): LayoutProposal[] {
-  const hasPerf = summary.vms.some((s) => (s.vm.peakIops ?? 0) > 0)
+  const hasPerf = hasPerformanceData(summary)
   // Python looks the default up by workload_category alone (never "Cat/Sub"), so rows in
   // IOPS.csv do not match and the 50 fallback applies; mirrored for golden parity.
   const vms: VmRec[] = summary.vms.map((s) => ({

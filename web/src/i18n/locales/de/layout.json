@@ -53,5 +53,13 @@
     "workloads": "Workload-Typen",
     "expand": "VMs von {{name}} anzeigen",
     "collapse": "VMs von {{name}} ausblenden"
-  }
+  },
+  "no_perf": "Keine Leistungsdaten: Jede VM wird mit 50 IOPS angenommen — Performance-Strategie und IOPS-Reserve sind nur Richtwerte.",
+  "hint": {
+    "max_vms": "Ganzzahl von 1 bis 500",
+    "iops_budget": "Zahl größer als 0",
+    "snapshot": "Zahl von 0 bis unter 100",
+    "growth": "Zahl von 0 bis unter 100"
+  },
+  "invalid": "Ungültig: {{hint}}"
 }

@@ -21,6 +21,7 @@ export const usableCapacityMib = (c: PlacementConstraints): number =>
 
 export interface DatastoreRec {
   name: string
+  oversized: boolean
   rawCapacityMib: number
   usableCapacityMib: number
   vmRowIndexes: number[]

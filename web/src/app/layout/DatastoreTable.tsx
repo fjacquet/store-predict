@@ -8,7 +8,7 @@ import type { VmRow } from '@/types'
 // Style C shading: utilisation colour steps (green / orange / red).
 const barColor = (p: number) => (p < 70 ? 'bg-util-low' : p < 90 ? 'bg-util-mid' : 'bg-util-high')
 
-function Row({ ds, rows }: { ds: DatastoreRec; rows: VmRow[] }) {
+function Row({ ds, rows, nf }: { ds: DatastoreRec; rows: VmRow[]; nf: Intl.NumberFormat }) {
   const { t, i18n } = useTranslation('layout')
   const lng = i18n.language
   const [open, setOpen] = useState(false)
@@ -42,14 +42,12 @@ function Row({ ds, rows }: { ds: DatastoreRec; rows: VmRow[] }) {
             <span className="tabular-nums">{formatPct(ds.utilizationPct, lng)}</span>
           </div>
         </td>
-        <td className="p-2 text-right tabular-nums">
-          {new Intl.NumberFormat(lng).format(ds.totalIops)}
-        </td>
+        <td className="p-2 text-right tabular-nums">{nf.format(ds.totalIops)}</td>
         <td className="p-2">{ds.workloadTypes.join(', ')}</td>
       </tr>
       {open && (
         <tr>
-          <td colSpan={6} className="px-8 pb-2 text-xs text-slate-500">
+          <td colSpan={6} className="px-8 pb-2 text-xs text-slate-600 dark:text-slate-400">
             <ul className="columns-2 sm:columns-3">
               {ds.vmRowIndexes.map((i) => (
                 <li key={i}>{rows[i]?.vmName}</li>
@@ -64,13 +62,16 @@ function Row({ ds, rows }: { ds: DatastoreRec; rows: VmRow[] }) {
 
 export function DatastoreTable({
   proposals,
+  recommended,
   rows,
 }: {
   proposals: LayoutProposal[]
+  recommended: Strategy
   rows: VmRow[]
 }) {
-  const { t } = useTranslation('layout')
-  const [sel, setSel] = useState<Strategy>('consolidation')
+  const { t, i18n } = useTranslation('layout')
+  const nf = new Intl.NumberFormat(i18n.language)
+  const [sel, setSel] = useState<Strategy>(recommended)
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
     if (!d) return
@@ -124,7 +125,7 @@ export function DatastoreTable({
             </thead>
             <tbody>
               {cur?.datastores.map((ds) => (
-                <Row key={ds.name} ds={ds} rows={rows} />
+                <Row key={ds.name} ds={ds} rows={rows} nf={nf} />
               ))}
             </tbody>
           </table>

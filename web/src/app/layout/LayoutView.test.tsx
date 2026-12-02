@@ -98,4 +98,23 @@ describe('LayoutView', () => {
     await userEvent.type(vms, '1{Enter}')
     expect(within(panel()).getAllByRole('row')).toHaveLength(3)
   })
+
+  it('shows_no_performance_data_note_only_without_peak_iops', () => {
+    load([vm(0, 1024)])
+    const { unmount } = render(<LayoutView />)
+    expect(screen.getByRole('note')).toHaveTextContent(/every VM assumed at 50 IOPS/)
+    unmount()
+    act(() => useSessionStore.getState().reset())
+    load([{ ...vm(0, 1024), peakIops: 20 } as VmRow])
+    render(<LayoutView />)
+    expect(screen.queryByRole('note')).toBeNull()
+  })
+
+  it('datastore_detail_defaults_to_recommended_strategy', () => {
+    load([vm(0, 1024), vm(1, 2048)])
+    render(<LayoutView />)
+    const rec = screen.getAllByRole('columnheader').find((h) => h.dataset.recommended === 'true')
+    const tab = screen.getByRole('tab', { selected: true })
+    expect(rec?.textContent).toContain(tab.textContent)
+  })
 })

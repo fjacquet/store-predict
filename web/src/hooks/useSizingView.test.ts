@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { useSessionStore } from '@/store/sessionStore'
 import type { VmRow } from '@/types'
-import { useSizingView } from './useSizingView'
+import { useHealthView, useLayoutView, useSizingView } from './useSizingView'
 
 const vm = (rowIndex: number, provisionedMib: number, cluster: string): VmRow =>
   ({
@@ -63,8 +63,61 @@ describe('useSizingView', () => {
   })
 })
 
-describe('useSizingView health', () => {
+const useBoth = () => {
+  const view = useSizingView()
+  const constraints = useSessionStore((s) => s.layoutConstraints)
+  return {
+    view,
+    health: useHealthView(view.summary),
+    layout: useLayoutView(view.summary, constraints),
+  }
+}
+
+describe('useSizingView health and layout split', () => {
   beforeEach(() => useSessionStore.getState().reset())
+
+  it('sizing_view_has_no_health_or_layout_keys', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0, 100, 'a')], []))
+    const { result } = renderHook(() => useSizingView())
+    expect(Object.keys(result.current)).not.toContain('health')
+    expect(Object.keys(result.current)).not.toContain('proposals')
+    expect(Object.keys(result.current)).not.toContain('recommended')
+  })
+
+  it('verdicts_identity_reused_across_mounts_with_same_rows', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0, 100, 'a')], []))
+    const a = renderHook(() => useSizingView())
+    const b = renderHook(() => useSizingView())
+    expect(b.result.current.verdicts).toBe(a.result.current.verdicts)
+    a.unmount()
+    const c = renderHook(() => useSizingView())
+    expect(c.result.current.verdicts).toBe(b.result.current.verdicts)
+  })
+
+  it('layout_result_is_stable_across_rerender_and_follows_constraints', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0, 100, 'a'), vm(1, 300, 'b')], []))
+    const { result, rerender } = renderHook(() => useBoth())
+    const first = result.current.layout
+    rerender()
+    expect(result.current.layout).toBe(first)
+    expect(first.proposals.map((p) => p.strategy)).toEqual([
+      'consolidation',
+      'performance',
+      'uniform',
+    ])
+    expect(first.recommended).toBe('consolidation')
+    expect(first.hasPerformanceData).toBe(false)
+    act(() => useSessionStore.getState().setLayoutConstraints({ maxVmsPerDs: 1 }))
+    expect(result.current.layout.proposals[0]?.metrics.totalDsCount).toBe(2)
+  })
+
+  it('has_performance_data_when_any_vm_has_peak_iops', () => {
+    act(() =>
+      useSessionStore.getState().loadRows([{ ...vm(0, 100, 'a'), peakIops: 10 } as VmRow], []),
+    )
+    const { result } = renderHook(() => useBoth())
+    expect(result.current.layout.hasPerformanceData).toBe(true)
+  })
 
   it('health_reacts_to_override_and_ignores_ignored_rows', () => {
     const odd = (i: number) => ({
@@ -75,7 +128,7 @@ describe('useSizingView health', () => {
       isTemplate: false,
     })
     act(() => useSessionStore.getState().loadRows([odd(0), odd(1), odd(2)], []))
-    const { result } = renderHook(() => useSizingView())
+    const { result } = renderHook(() => useBoth())
     const has = () =>
       result.current.health.findings.some((f) => f.checkId === 'sizing_risk.high_unknown_ratio')
     expect(has()).toBe(true)
@@ -90,19 +143,5 @@ describe('useSizingView health', () => {
       for (const i of [0, 1, 2]) useSessionStore.getState().setOverride(i, { ignored: true })
     })
     expect(result.current.health.hasData).toBe(false)
-  })
-
-  it('proposals_follow_constraints_and_recommended_is_a_strategy', () => {
-    act(() => useSessionStore.getState().loadRows([vm(0, 100, 'a'), vm(1, 300, 'b')], []))
-    const { result } = renderHook(() => useSizingView())
-    expect(result.current.proposals.map((p) => p.strategy)).toEqual([
-      'consolidation',
-      'performance',
-      'uniform',
-    ])
-    expect(result.current.recommended).toBe('consolidation')
-    expect(result.current.proposals[0]?.datastores[0]?.vmCount).toBe(2)
-    act(() => useSessionStore.getState().setLayoutConstraints({ maxVmsPerDs: 1 }))
-    expect(result.current.proposals[0]?.metrics.totalDsCount).toBe(2)
   })
 })

@@ -53,5 +53,13 @@
     "workloads": "Types de charge",
     "expand": "Afficher les VMs de {{name}}",
     "collapse": "Masquer les VMs de {{name}}"
-  }
+  },
+  "no_perf": "Aucune donnée de performance : chaque VM est supposée à 50 IOPS — la stratégie performance et la marge d'IOPS sont indicatives uniquement.",
+  "hint": {
+    "max_vms": "Entier de 1 à 500",
+    "iops_budget": "Nombre supérieur à 0",
+    "snapshot": "Nombre de 0 à moins de 100",
+    "growth": "Nombre de 0 à moins de 100"
+  },
+  "invalid": "Invalide : {{hint}}"
 }

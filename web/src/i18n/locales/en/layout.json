@@ -53,5 +53,13 @@
     "workloads": "Workload types",
     "expand": "Show VMs of {{name}}",
     "collapse": "Hide VMs of {{name}}"
-  }
+  },
+  "no_perf": "No performance data: every VM assumed at 50 IOPS — performance strategy and IOPS headroom are indicative only.",
+  "hint": {
+    "max_vms": "Whole number from 1 to 500",
+    "iops_budget": "Number greater than 0",
+    "snapshot": "Number from 0 to under 100",
+    "growth": "Number from 0 to under 100"
+  },
+  "invalid": "Invalid: {{hint}}"
 }

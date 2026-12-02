@@ -97,5 +97,7 @@
     "tools_not_installed": "Installez VMware Tools sur ces VMs avant la migration -- sans Tools, les snapshots quiescés et les commandes de l'OS invité sont indisponibles.",
     "tools_not_running": "Démarrez le service VMware Tools sur ces VMs -- Tools est installé mais inactif, ce qui désactive les snapshots quiescés et les commandes dans l'invité.",
     "small_cluster_ha": "Ajoutez au moins un hôte ESXi à ce cluster pour obtenir N+1 HA ; un cluster de 2 hôtes perd 50 % de capacité en cas de panne d'un hôte."
-  }
+  },
+  "none_checked": "Aucune VM active vérifiée — rien à évaluer.",
+  "no_cluster_label": "(Sans cluster)"
 }
