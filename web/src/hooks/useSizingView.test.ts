@@ -41,4 +41,24 @@ describe('useSizingView', () => {
     expect(result.current.inScope).toEqual([])
     expect(result.current.kpis.vmCount).toBe(0)
   })
+
+  it('verdicts_identity_stable_across_override_settings_scope_changes', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0, 100, 'a'), vm(1, 300, 'b')], []))
+    const { result } = renderHook(() => useSizingView())
+    const verdicts = result.current.verdicts
+    const summary = result.current.summary
+    act(() => useSessionStore.getState().setOverride(0, { confirmed: true }))
+    expect(result.current.summary).not.toBe(summary)
+    expect(result.current.verdicts).toBe(verdicts)
+    act(() => useSessionStore.getState().setSettings({ unclassifiedDrr: 3 }))
+    act(() => useSessionStore.getState().setScope({ datacenters: [], clusters: ['a'] }))
+    expect(result.current.verdicts).toBe(verdicts)
+  })
+
+  it('max_provisioned_counts_in_scope_rows_only', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0, 100, 'a'), vm(1, 300, 'b')], []))
+    act(() => useSessionStore.getState().setScope({ datacenters: [], clusters: ['a'] }))
+    const { result } = renderHook(() => useSizingView())
+    expect(result.current.maxProvisionedMib).toBe(100)
+  })
 })

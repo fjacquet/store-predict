@@ -9,16 +9,16 @@ import type { VmRow } from '@/types'
 const NO_ROWS: VmRow[] = []
 const uniq = (xs: string[]): string[] => [...new Set(xs)].sort()
 
-// The only useMemo in src/: classification + sizing are derived from store inputs, never stored.
+// The only useMemos in src/: classification + sizing are derived from store inputs, never stored.
 export function useSizingView() {
   const rows = useSessionStore((s) => s.rows) ?? NO_ROWS
   const overrides = useSessionStore((s) => s.overrides)
   const settings = useSessionStore((s) => s.settings)
   const scope = useSessionStore((s) => s.scope)
 
+  // Verdicts depend on rows only: an override/settings/scope change must not re-classify.
+  const verdicts = useMemo(() => classifyAll(RULES, rows, []), [rows])
   return useMemo(() => {
-    // Company prefixes: none until the settings screen lands.
-    const verdicts = classifyAll(RULES, rows, [])
     const inScope = rows
       .filter(
         (r) =>
@@ -34,7 +34,9 @@ export function useSizingView() {
       kpis: reviewKpis(summary, verdicts, overrides),
       datacenters: uniq(rows.map((r) => r.datacenter)),
       clusters: uniq(rows.map((r) => r.cluster)),
-      maxProvisionedMib: rows.reduce((m, r) => Math.max(m, r.provisionedMib), 0),
+      maxProvisionedMib: inScope.reduce((m, r) => Math.max(m, r.provisionedMib), 0),
     }
-  }, [rows, overrides, settings, scope])
+  }, [rows, verdicts, overrides, settings, scope])
 }
+
+export type SizingView = ReturnType<typeof useSizingView>

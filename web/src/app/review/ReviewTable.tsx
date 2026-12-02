@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { DRR_TABLE } from '@/data/reference'
 import type { Workload } from '@/engines/sizing/drrTable'
 import { displayCategory, isReviewed } from '@/engines/sizing/review'
-import { useSizingView } from '@/hooks/useSizingView'
+import type { SizingView } from '@/hooks/useSizingView'
 import { useTheme } from '@/hooks/useTheme'
 import { useSessionStore } from '@/store/sessionStore'
 import { COLS, ReviewRow, ROW_HEIGHT, type RowProv, rowProv } from './ReviewRow'
@@ -17,9 +17,8 @@ type Reviewed = 'all' | 'reviewed' | 'unreviewed'
 const btn =
   'rounded border border-surface-200 px-2 py-1 text-sm dark:border-surface-700 aria-pressed:bg-primary-600 aria-pressed:text-white'
 
-export function ReviewTable() {
+export function ReviewTable({ view }: { view: SizingView }) {
   const { t } = useTranslation('review')
-  const view = useSizingView()
   const { resolved } = useTheme()
   const overrides = useSessionStore((s) => s.overrides)
   const setOverride = useSessionStore((s) => s.setOverride)

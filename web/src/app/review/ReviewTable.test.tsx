@@ -1,6 +1,7 @@
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { useSizingView } from '@/hooks/useSizingView'
 import { useSessionStore } from '@/store/sessionStore'
 import type { VmRow } from '@/types'
 import { ReviewTable } from './ReviewTable'
@@ -20,6 +21,9 @@ const mk = (i: number, extra: Partial<VmRow> = {}): VmRow =>
     peakIops: null,
     ...extra,
   }) as VmRow
+function Table() {
+  return <ReviewTable view={useSizingView()} />
+}
 const load = (rows: VmRow[]) => act(() => useSessionStore.getState().loadRows(rows, ['a.xlsx']))
 const ov = (i: number) => useSessionStore.getState().overrides.get(i)
 
@@ -41,7 +45,7 @@ describe('ReviewTable', () => {
 
   it('virtualizes_10000_rows_largest_first', () => {
     load(Array.from({ length: 10000 }, (_, i) => mk(i)))
-    render(<ReviewTable />)
+    render(<Table />)
     const rows = screen.getAllByRole('row')
     expect(rows.length).toBeLessThanOrEqual(60)
     expect(rows.length).toBeGreaterThan(2)
@@ -51,7 +55,7 @@ describe('ReviewTable', () => {
   it('drr_input_validation', async () => {
     const user = userEvent.setup()
     load([mk(0)])
-    render(<ReviewTable />)
+    render(<Table />)
     const input = screen.getByRole('textbox', { name: /DRR/ })
     for (const bad of ['0', '-1', 'abc', '1e9']) {
       await user.clear(input)
@@ -100,7 +104,7 @@ describe('ReviewTable', () => {
   it('bulk_picker_applies_multi_select_to_all_selected', async () => {
     const user = userEvent.setup()
     load([mk(0), mk(1), mk(2)])
-    render(<ReviewTable />)
+    render(<Table />)
     await user.click(screen.getByRole('checkbox', { name: /select vm1/i }))
     await user.click(screen.getByRole('checkbox', { name: /select vm2/i }))
     await user.click(screen.getByRole('button', { name: /^set workloads/i }))
@@ -118,7 +122,7 @@ describe('ReviewTable', () => {
   it('apply_empty_picker_leaves_no_manual_override', async () => {
     const user = userEvent.setup()
     load([mk(0)])
-    render(<ReviewTable />)
+    render(<Table />)
     await user.click(screen.getByRole('button', { name: /workload.*vm0/i }))
     await user.click(screen.getByRole('button', { name: 'Apply' }))
     expect(ov(0)).toBeUndefined()
@@ -127,7 +131,7 @@ describe('ReviewTable', () => {
   it('picker_close_returns_focus_to_opener', async () => {
     const user = userEvent.setup()
     load([mk(0)])
-    render(<ReviewTable />)
+    render(<Table />)
     const opener = screen.getByRole('button', { name: /workload.*vm0/i })
     await user.click(opener)
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
@@ -137,7 +141,7 @@ describe('ReviewTable', () => {
   it('aria_rowcount_and_rowindex', async () => {
     const user = userEvent.setup()
     load([mk(0), mk(1), mk(2)])
-    render(<ReviewTable />)
+    render(<Table />)
     expect(screen.getByRole('table')).toHaveAttribute('aria-rowcount', '4')
     const first = screen.getByText('vm2').closest('tr') as HTMLElement
     expect(first).toHaveAttribute('aria-rowindex', '2')
@@ -148,7 +152,7 @@ describe('ReviewTable', () => {
   it('workload_picker_sets_override', async () => {
     const user = userEvent.setup()
     load([mk(0)])
-    render(<ReviewTable />)
+    render(<Table />)
     await user.click(screen.getByRole('button', { name: /workload.*vm0/i }))
     await user.click(screen.getByRole('checkbox', { name: /DB2/ }))
     await user.click(screen.getByRole('button', { name: 'Apply' }))
@@ -158,18 +162,18 @@ describe('ReviewTable', () => {
 
   it('iops_column_only_when_data', () => {
     load([mk(0)])
-    const { unmount } = render(<ReviewTable />)
+    const { unmount } = render(<Table />)
     expect(screen.queryByRole('columnheader', { name: /iops/i })).toBeNull()
     unmount()
     load([mk(0, { peakIops: 100 })])
-    render(<ReviewTable />)
+    render(<Table />)
     expect(screen.getByRole('columnheader', { name: /iops/i })).toBeInTheDocument()
   })
 
   it('search_filters_rows', async () => {
     const user = userEvent.setup()
     load([mk(0), mk(1)])
-    render(<ReviewTable />)
+    render(<Table />)
     await user.type(screen.getByRole('searchbox'), 'vm1')
     expect(screen.queryByText('vm0')).toBeNull()
     expect(screen.getByText('vm1')).toBeInTheDocument()

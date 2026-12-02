@@ -28,7 +28,7 @@ export function ReviewView() {
       <SettingsBar datacenters={view.datacenters} clusters={view.clusters} />
       <KpiStrip kpis={view.kpis} unclassifiedDrr={unclassifiedDrr} />
       <WorkloadChart groups={view.summary.groups} />
-      <ReviewTable />
+      <ReviewTable view={view} />
     </section>
   )
 }
