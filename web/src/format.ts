@@ -10,6 +10,6 @@ export const formatTiB = (mib: number, locale: string): string =>
 /** DRR -> "3.4:1" (locale decimal separator). */
 export const formatRatio = (drr: number, locale: string): string => `${oneDecimal(drr, locale)}:1`
 
-/** Fraction 0..1 -> whole-number percent, e.g. 0.456 -> "46%". */
+/** Percent 0..100 -> whole-number percent, e.g. 45.6 -> "46%". */
 export const formatPct = (p: number, locale: string): string =>
-  new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(p)
+  new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(p / 100)

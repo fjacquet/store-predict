@@ -10,8 +10,8 @@ describe('format', () => {
     expect(formatRatio(3.4, 'en')).toBe('3.4:1')
     expect(formatRatio(3.4, 'fr')).toBe('3,4:1')
   })
-  it('formats a 0..1 fraction as a whole percent', () => {
-    expect(formatPct(0.456, 'en')).toBe('46%')
-    expect(formatPct(0.456, 'fr')).toMatch(/^46\s+%$/)
+  it('formats a 0..100 value as a whole percent', () => {
+    expect(formatPct(45.6, 'en')).toBe('46%')
+    expect(formatPct(45.6, 'fr')).toMatch(/^46\s+%$/)
   })
 })
