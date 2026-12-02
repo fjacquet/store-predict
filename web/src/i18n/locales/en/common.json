@@ -28,5 +28,8 @@
     "de": "DE",
     "it": "IT"
   },
-  "loading": "Loading..."
+  "loading": "Loading...",
+  "session": {
+    "save": "Save session"
+  }
 }

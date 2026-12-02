@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { useSessionStore } from '@/store/sessionStore'
@@ -66,5 +66,14 @@ describe('SettingsBar', () => {
     })
     await userEvent.deselectOptions(screen.getByLabelText(/datacenter/i), ['DC2'])
     expect(useSessionStore.getState().scope.datacenters).toEqual([])
+  })
+})
+
+describe('SettingsBar external sync', () => {
+  it('drr_input_follows_store_changes_when_not_focused', () => {
+    useSessionStore.getState().reset()
+    setup()
+    act(() => useSessionStore.getState().setSettings({ unclassifiedDrr: 2.5 }))
+    expect(drrInput().value).toBe('2.5')
   })
 })

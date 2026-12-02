@@ -230,7 +230,9 @@ export function ReviewTable() {
       {picking ? (
         <WorkloadPicker
           initial={seed(picking)}
-          onApply={(workloads) => applyToMany(picking, { workloads })}
+          onApply={(workloads) =>
+            applyToMany(picking, { workloads: workloads.length ? workloads : undefined })
+          }
           onClose={closePicker}
         />
       ) : null}

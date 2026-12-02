@@ -11,5 +11,12 @@
   "too_many_files": "Upload at most two data files (one RVTools and one LiveOptics).",
   "unsupported": "This file type is not supported yet.",
   "read_failed": "Could not read the file.",
-  "unsupported_type": "Unsupported file type. Use .xlsx, .csv, .zip or .json."
+  "unsupported_type": "Unsupported file type. Use .xlsx, .csv, .zip or .json.",
+  "session": {
+    "invalid_json": "This file is not valid JSON.",
+    "not_store_predict": "This JSON file is not a StorePredict session.",
+    "unsupported_version": "This session file version is not supported.",
+    "invalid_content": "This session file is corrupted or has invalid content.",
+    "single_file": "Load a session file on its own, without other files."
+  }
 }

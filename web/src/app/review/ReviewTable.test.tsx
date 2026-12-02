@@ -115,6 +115,15 @@ describe('ReviewTable', () => {
     expect(within(row).getByRole('textbox')).toHaveAttribute('placeholder', '1.5:1')
   })
 
+  it('apply_empty_picker_leaves_no_manual_override', async () => {
+    const user = userEvent.setup()
+    load([mk(0)])
+    render(<ReviewTable />)
+    await user.click(screen.getByRole('button', { name: /workload.*vm0/i }))
+    await user.click(screen.getByRole('button', { name: 'Apply' }))
+    expect(ov(0)).toBeUndefined()
+  })
+
   it('picker_close_returns_focus_to_opener', async () => {
     const user = userEvent.setup()
     load([mk(0)])

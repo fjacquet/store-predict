@@ -11,5 +11,12 @@
   "too_many_files": "Téléversez au maximum deux fichiers de données (un RVTools et un LiveOptics).",
   "unsupported": "Ce type de fichier n'est pas encore pris en charge.",
   "read_failed": "Impossible de lire le fichier.",
-  "unsupported_type": "Type de fichier non pris en charge. Utilisez .xlsx, .csv, .zip ou .json."
+  "unsupported_type": "Type de fichier non pris en charge. Utilisez .xlsx, .csv, .zip ou .json.",
+  "session": {
+    "invalid_json": "Ce fichier n'est pas un JSON valide.",
+    "not_store_predict": "Ce fichier JSON n'est pas une session StorePredict.",
+    "unsupported_version": "Cette version de fichier de session n'est pas prise en charge.",
+    "invalid_content": "Ce fichier de session est corrompu ou son contenu est invalide.",
+    "single_file": "Chargez un fichier de session seul, sans autres fichiers."
+  }
 }

@@ -43,3 +43,15 @@ describe('sessionStore', () => {
     expect(s().view).toBe('review')
   })
 })
+
+describe('sessionStore workload clearing', () => {
+  beforeEach(() => s().reset())
+
+  it('empty_workloads_removes_key_and_empty_override', () => {
+    s().setOverride(0, { workloads: [] })
+    expect(s().overrides.has(0)).toBe(false)
+    s().applyToMany([1], { workloads: [{ category: 'a', subcategory: 'b' }], confirmed: true })
+    s().applyToMany([1], { workloads: [] })
+    expect(s().overrides.get(1)).toEqual({ confirmed: true })
+  })
+})

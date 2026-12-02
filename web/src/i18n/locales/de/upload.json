@@ -11,5 +11,12 @@
   "too_many_files": "Höchstens zwei Datendateien hochladen (eine RVTools- und eine LiveOptics-Datei).",
   "unsupported": "Dieser Dateityp wird noch nicht unterstützt.",
   "read_failed": "Die Datei konnte nicht gelesen werden.",
-  "unsupported_type": "Nicht unterstützter Dateityp. Verwenden Sie .xlsx, .csv, .zip oder .json."
+  "unsupported_type": "Nicht unterstützter Dateityp. Verwenden Sie .xlsx, .csv, .zip oder .json.",
+  "session": {
+    "invalid_json": "Diese Datei ist kein gültiges JSON.",
+    "not_store_predict": "Diese JSON-Datei ist keine StorePredict-Sitzung.",
+    "unsupported_version": "Diese Version der Sitzungsdatei wird nicht unterstützt.",
+    "invalid_content": "Diese Sitzungsdatei ist beschädigt oder hat einen ungültigen Inhalt.",
+    "single_file": "Laden Sie eine Sitzungsdatei einzeln, ohne weitere Dateien."
+  }
 }

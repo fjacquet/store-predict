@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ThemeToggle } from '../components/ThemeToggle'
+import { SessionButtons } from './SessionButtons'
 import { VIEWS, type View } from './view'
 
 const PRESIZION_URL = 'https://fjacquet.github.io/presizion/'
@@ -30,6 +31,7 @@ export function AppShell({ view, onNavigate, projectName, children }: AppShellPr
         <h1 className="text-lg font-semibold">{t('app.title')}</h1>
         {projectName && <span className="text-sm text-ice">{projectName}</span>}
         <div className="ml-auto flex items-center gap-2">
+          <SessionButtons />
           <ThemeToggle />
           <LanguageToggle />
         </div>

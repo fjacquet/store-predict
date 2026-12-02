@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { parseSession, SessionFileError } from '@/engines/session/sessionFile'
 import { useSessionStore } from '@/store/sessionStore'
 import type { ParseRequest, ParseResponse } from '@/worker/handleParse'
 
@@ -32,6 +33,7 @@ function parseInWorker(files: ParseRequest['files']): Promise<ParseResponse> {
 export function useIngest() {
   const { t } = useTranslation('upload')
   const loadRows = useSessionStore((s) => s.loadRows)
+  const restoreSession = useSessionStore((s) => s.restoreSession)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -41,8 +43,9 @@ export function useIngest() {
       setError(t('unsupported_type'))
       return
     }
-    if (files.some((f) => f.name.toLowerCase().endsWith('.json'))) {
-      setError(t('unsupported')) // session restore arrives with parseSession
+    const isSession = files.some((f) => f.name.toLowerCase().endsWith('.json'))
+    if (isSession && files.length > 1) {
+      setError(t('session.single_file'))
       return
     }
     if (files.length > 2) {
@@ -55,6 +58,11 @@ export function useIngest() {
     }
     setBusy(true)
     try {
+      if (isSession) {
+        // parseSession throws before the store is touched, so a bad file leaves state as-is.
+        restoreSession(parseSession(await (files[0] as File).text()))
+        return
+      }
       const payload = await Promise.all(
         files.map(async (f) => ({ name: f.name, bytes: await f.arrayBuffer() })),
       )
@@ -65,8 +73,8 @@ export function useIngest() {
           files.map((f) => f.name),
         )
       else setError('code' in res ? t('read_failed') : res.message)
-    } catch {
-      setError(t('read_failed'))
+    } catch (e) {
+      setError(e instanceof SessionFileError ? t(`session.${e.code}`) : t('read_failed'))
     } finally {
       setBusy(false)
     }

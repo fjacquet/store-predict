@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import type { View } from '@/app/view'
 import { DRR_TABLE } from '@/data/reference'
+import type { SessionFileV1 } from '@/engines/session/sessionFile'
 import {
   defaultSettings,
   type SizingSettings,
@@ -28,6 +29,7 @@ interface SessionState {
   setScope(scope: Scope): void
   setProjectName(name: string): void
   setView(v: View): void
+  restoreSession(file: SessionFileV1): void
   reset(): void
 }
 
@@ -43,10 +45,17 @@ const initial = () => ({
 })
 
 // A patch with `drr: undefined` removes the key rather than storing undefined.
+// An empty workload list also removes the key (no workloads = no manual classification).
 const merge = (cur: VmOverride | undefined, patch: Partial<VmOverride>): VmOverride => {
   const next = { ...cur, ...patch }
   if (next.drr === undefined) delete next.drr
+  if (!next.workloads?.length) delete next.workloads
   return next
+}
+const put = (m: Map<number, VmOverride>, i: number, patch: Partial<VmOverride>) => {
+  const next = merge(m.get(i), patch)
+  if (Object.keys(next).length) m.set(i, next)
+  else m.delete(i)
 }
 
 export const useSessionStore = create<SessionState>()((set) => ({
@@ -55,16 +64,31 @@ export const useSessionStore = create<SessionState>()((set) => ({
   loadRows: (rows, sourceNames) =>
     set({ rows, sourceNames, overrides: new Map(), scope: emptyScope(), view: 'review' }),
   setOverride: (i, patch) =>
-    set((s) => ({ overrides: new Map(s.overrides).set(i, merge(s.overrides.get(i), patch)) })),
+    set((s) => {
+      const overrides = new Map(s.overrides)
+      put(overrides, i, patch)
+      return { overrides }
+    }),
   applyToMany: (idx, patch) =>
     set((s) => {
       const overrides = new Map(s.overrides)
-      for (const i of idx) overrides.set(i, merge(overrides.get(i), patch))
+      for (const i of idx) put(overrides, i, patch)
       return { overrides }
     }),
   setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
   setScope: (scope) => set({ scope }),
   setProjectName: (projectName) => set({ projectName }),
   setView: (view) => set({ view }),
+  // P2-1: one atomic set; the file was validated by parseSession beforehand.
+  restoreSession: (f) =>
+    set({
+      rows: f.rows,
+      sourceNames: f.sourceNames,
+      projectName: f.projectName,
+      overrides: new Map(f.overrides),
+      settings: f.settings,
+      scope: f.scope,
+      view: 'review',
+    }),
   reset: () => set(initial()),
 }))

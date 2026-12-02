@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { StorageModel } from '@/engines/sizing/effectiveDrr'
 import { useSessionStore } from '@/store/sessionStore'
@@ -18,6 +19,9 @@ export function SettingsBar({ datacenters, clusters }: SettingsBarProps) {
   const scope = useSessionStore((s) => s.scope)
   const setSettings = useSessionStore((s) => s.setSettings)
   const setScope = useSessionStore((s) => s.setScope)
+
+  // Draft only while editing; otherwise show the store value so a session restore resyncs.
+  const [draft, setDraft] = useState<string | null>(null)
 
   const pick = (e: React.ChangeEvent<HTMLSelectElement>): string[] =>
     [...e.target.selectedOptions].map((o) => o.value)
@@ -53,8 +57,10 @@ export function SettingsBar({ datacenters, clusters }: SettingsBarProps) {
           min={1}
           max={100}
           step={0.1}
-          defaultValue={settings.unclassifiedDrr}
+          value={draft ?? String(settings.unclassifiedDrr)}
+          onBlur={() => setDraft(null)}
           onChange={(e) => {
+            setDraft(e.target.value)
             const n = e.target.valueAsNumber
             if (Number.isFinite(n) && n >= 1 && n <= 100) setSettings({ unclassifiedDrr: n })
           }}
