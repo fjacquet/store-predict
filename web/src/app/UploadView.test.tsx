@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { DEFAULT_CONSTRAINTS } from '@/engines/layout/models'
 import { serializeSession } from '@/engines/session/sessionFile'
 import i18n from '@/i18n'
 import { useSessionStore } from '@/store/sessionStore'
@@ -104,6 +105,7 @@ describe('UploadView', () => {
               overrides: [],
               settings: { storageModel: 'powerstore', unclassifiedDrr: 5 },
               scope: { datacenters: [], clusters: [] },
+              layoutConstraints: DEFAULT_CONSTRAINTS,
             },
             new Date(),
           ),

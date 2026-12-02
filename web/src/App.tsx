@@ -11,6 +11,9 @@ const ReviewView = lazy(() =>
 const ConcernsView = lazy(() =>
   import('./app/concerns/ConcernsView').then((m) => ({ default: m.ConcernsView })),
 )
+const LayoutView = lazy(() =>
+  import('./app/layout/LayoutView').then((m) => ({ default: m.LayoutView })),
+)
 
 export default function App() {
   const { t } = useTranslation('common')
@@ -28,6 +31,11 @@ export default function App() {
       {view === 'concerns' ? (
         <Suspense fallback={<p role="status">{t('loading')}</p>}>
           <ConcernsView />
+        </Suspense>
+      ) : null}
+      {view === 'layout' ? (
+        <Suspense fallback={<p role="status">{t('loading')}</p>}>
+          <LayoutView />
         </Suspense>
       ) : null}
     </AppShell>

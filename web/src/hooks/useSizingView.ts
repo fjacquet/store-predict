@@ -1,7 +1,9 @@
 import { useMemo } from 'react'
-import { DRR_TABLE, RULES } from '@/data/reference'
+import { DRR_TABLE, IOPS_DEFAULTS, RULES } from '@/data/reference'
 import { classifyAll } from '@/engines/classify/classify'
 import { runHealthChecks } from '@/engines/health/healthChecks'
+import { generateAllProposals } from '@/engines/layout/layout'
+import { recommendStrategy } from '@/engines/layout/recommend'
 import { calculate } from '@/engines/sizing/calculate'
 import { reviewKpis } from '@/engines/sizing/review'
 import { useSessionStore } from '@/store/sessionStore'
@@ -16,6 +18,7 @@ export function useSizingView() {
   const overrides = useSessionStore((s) => s.overrides)
   const settings = useSessionStore((s) => s.settings)
   const scope = useSessionStore((s) => s.scope)
+  const constraints = useSessionStore((s) => s.layoutConstraints)
 
   // Verdicts depend on rows only: an override/settings/scope change must not re-classify.
   const verdicts = useMemo(() => classifyAll(RULES, rows, []), [rows])
@@ -34,8 +37,11 @@ export function useSizingView() {
       summary.vms.map((s) => s.vm),
       (i) => cat.get(i) ?? '',
     )
+    const proposals = generateAllProposals(summary, IOPS_DEFAULTS, constraints)
     return {
       health,
+      proposals,
+      recommended: recommendStrategy(proposals),
       verdicts,
       inScope,
       summary,
@@ -44,7 +50,7 @@ export function useSizingView() {
       clusters: uniq(rows.map((r) => r.cluster)),
       maxProvisionedMib: inScope.reduce((m, r) => Math.max(m, r.provisionedMib), 0),
     }
-  }, [rows, verdicts, overrides, settings, scope])
+  }, [rows, verdicts, overrides, settings, scope, constraints])
 }
 
 export type SizingView = ReturnType<typeof useSizingView>

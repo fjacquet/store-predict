@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { VmRow } from '@/types'
+import { DEFAULT_CONSTRAINTS } from '../layout/models'
 import {
   parseSession,
   SessionFileError,
@@ -45,6 +46,7 @@ const base = () => ({
   ] as SessionFileV1['overrides'],
   settings: { storageModel: 'powerflex' as const, unclassifiedDrr: 2.5 },
   scope: { datacenters: ['DC'], clusters: [] },
+  layoutConstraints: { ...DEFAULT_CONSTRAINTS, maxVmsPerDs: 10 },
 })
 const file = (): SessionFileV1 => JSON.parse(serializeSession(base(), new Date('2026-12-02')))
 // biome-ignore lint/suspicious/noExplicitAny: test mutation of arbitrary JSON
@@ -68,6 +70,21 @@ describe('sessionFile', () => {
     const out = parseSession(serializeSession(base(), new Date('2026-12-02T10:00:00Z')))
     expect(out).toMatchObject({ app: 'store-predict', schemaVersion: 1, ...base() })
     expect(out.savedAt).toBe('2026-12-02T10:00:00.000Z')
+  })
+  it('layout_constraints_absent_restores_defaults', () => {
+    const text = withFile((f) => {
+      delete f.layoutConstraints
+    })
+    expect(parseSession(text).layoutConstraints).toEqual(DEFAULT_CONSTRAINTS)
+  })
+  it('layout_constraints_invalid_is_invalid_content', () => {
+    expect(
+      code(
+        withFile((f) => {
+          f.layoutConstraints.maxVmsPerDs = 0
+        }),
+      ),
+    ).toBe('invalid_content')
   })
   it('invalid_json', () => expect(code('{nope')).toBe('invalid_json'))
   it('not_store_predict', () => {

@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { DEFAULT_CONSTRAINTS } from '@/engines/layout/models'
 import { parseSession, SessionFileError, serializeSession } from '@/engines/session/sessionFile'
 import { useSessionStore } from '@/store/sessionStore'
 import type { VmRow } from '@/types'
@@ -66,6 +67,7 @@ describe('restoreSession', () => {
             overrides: [],
             settings: { storageModel: 'powerstore', unclassifiedDrr: 5 },
             scope: { datacenters: [], clusters: [] },
+            layoutConstraints: DEFAULT_CONSTRAINTS,
           },
           new Date(),
         ),
@@ -88,6 +90,7 @@ describe('restoreSession', () => {
       overrides: [[0, { ignored: true }]],
       settings: { storageModel: 'powerflex', unclassifiedDrr: 2.5 },
       scope: { datacenters: ['d'], clusters: [] },
+      layoutConstraints: DEFAULT_CONSTRAINTS,
     })
     expect([...s().overrides]).toEqual([[0, { ignored: true }]])
     expect(s().rows).toHaveLength(1)

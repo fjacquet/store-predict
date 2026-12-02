@@ -109,6 +109,7 @@ describe('app integration', () => {
         overrides: [...s.overrides],
         settings: s.settings,
         scope: s.scope,
+        layoutConstraints: s.layoutConstraints,
       },
       new Date(0),
     )

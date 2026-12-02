@@ -18,6 +18,7 @@ export function SessionButtons() {
         overrides: [...s.overrides],
         settings: s.settings,
         scope: s.scope,
+        layoutConstraints: s.layoutConstraints,
       },
       now,
     )

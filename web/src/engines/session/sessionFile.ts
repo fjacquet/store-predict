@@ -1,5 +1,10 @@
 import { z } from 'zod'
 import type { VmRow } from '@/types'
+import {
+  DEFAULT_CONSTRAINTS,
+  type PlacementConstraints,
+  validateConstraints,
+} from '../layout/models'
 import type { SizingSettings, VmOverride } from '../sizing/effectiveDrr'
 
 export const SESSION_SCHEMA_VERSION = 1
@@ -14,6 +19,7 @@ export interface SessionFileV1 {
   overrides: [number, VmOverride][]
   settings: SizingSettings
   scope: { datacenters: string[]; clusters: string[] }
+  layoutConstraints: PlacementConstraints
 }
 
 export type SessionErrorCode =
@@ -83,6 +89,16 @@ const contentSchema = z
       unclassifiedDrr: ratio,
     }),
     scope: z.object({ datacenters: z.array(str), clusters: z.array(str) }),
+    // Optional: sessions saved before Plan 3 have none. Ranges are checked by validateConstraints.
+    layoutConstraints: z
+      .object({
+        maxDsCapacityMib: num,
+        maxVmsPerDs: num,
+        iopsBudgetPerDs: num,
+        snapshotReservePct: num,
+        growthMarginPct: num,
+      })
+      .optional(),
   })
   // Parser invariant: rowIndex === position; overrides unique and pointing at a real row.
   .refine(
@@ -119,7 +135,14 @@ export function parseSession(text: string): SessionFileV1 {
     throw new SessionFileError('unsupported_version')
   const r = contentSchema.safeParse(raw)
   if (!r.success) throw new SessionFileError('invalid_content')
-  return { app: 'store-predict', schemaVersion: 1, ...r.data } as SessionFileV1
+  const lc = r.data.layoutConstraints ?? DEFAULT_CONSTRAINTS
+  if (!validateConstraints(lc)) throw new SessionFileError('invalid_content')
+  return {
+    app: 'store-predict',
+    schemaVersion: 1,
+    ...r.data,
+    layoutConstraints: lc,
+  } as SessionFileV1
 }
 
 /** `<project-slug>-<YYYYMMDD>`: shared stem of every exported file name. */

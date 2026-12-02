@@ -1,5 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { DEFAULT_CONSTRAINTS } from '@/engines/layout/models'
 import { serializeSession } from '@/engines/session/sessionFile'
 import { useSessionStore } from '@/store/sessionStore'
 import type { VmRow } from '@/types'
@@ -44,6 +45,7 @@ describe('useIngest session routing', () => {
         overrides: [],
         settings: { storageModel: 'powerflex', unclassifiedDrr: 2.5 },
         scope: { datacenters: [], clusters: [] },
+        layoutConstraints: DEFAULT_CONSTRAINTS,
       },
       new Date(),
     )

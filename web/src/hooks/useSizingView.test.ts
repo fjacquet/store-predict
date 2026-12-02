@@ -91,4 +91,18 @@ describe('useSizingView health', () => {
     })
     expect(result.current.health.hasData).toBe(false)
   })
+
+  it('proposals_follow_constraints_and_recommended_is_a_strategy', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0, 100, 'a'), vm(1, 300, 'b')], []))
+    const { result } = renderHook(() => useSizingView())
+    expect(result.current.proposals.map((p) => p.strategy)).toEqual([
+      'consolidation',
+      'performance',
+      'uniform',
+    ])
+    expect(result.current.recommended).toBe('consolidation')
+    expect(result.current.proposals[0]?.datastores[0]?.vmCount).toBe(2)
+    act(() => useSessionStore.getState().setLayoutConstraints({ maxVmsPerDs: 1 }))
+    expect(result.current.proposals[0]?.metrics.totalDsCount).toBe(2)
+  })
 })

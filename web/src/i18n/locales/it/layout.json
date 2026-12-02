@@ -1,0 +1,55 @@
+{
+  "title": "Layout",
+  "no_data": "Nessun dato caricato.",
+  "go_upload": "Vai al caricamento",
+  "no_datastores": "Nessun datastore generato per questa strategia.",
+  "settings": "Vincoli",
+  "ds_size": "Capacità max. per datastore",
+  "tib": "{{n}} TiB",
+  "max_vms": "VM max. per datastore (1–500)",
+  "iops_budget": "Budget IOPS per datastore",
+  "snapshot": "Riserva snapshot % (0–<100)",
+  "growth": "Margine di crescita % (0–<100)",
+  "comparison": "Confronto delle strategie",
+  "metric": "Metrica",
+  "recommended": "Consigliata",
+  "detail": "Dettaglio della strategia",
+  "strategy": {
+    "consolidation": "Consolidamento",
+    "performance": "Prestazioni",
+    "uniform": "Uniforme",
+    "consolidation_desc": "Minimizzare il numero di datastore",
+    "performance_desc": "Massimizzare l'isolamento dei carichi",
+    "uniform_desc": "Utilizzo bilanciato"
+  },
+  "metrics": {
+    "ds_count": "Numero di datastore",
+    "raw_capacity": "Capacità grezza",
+    "usable_capacity": "Capacità utilizzabile",
+    "used_capacity": "Capacità usata",
+    "avg_utilization": "Utilizzo medio",
+    "min_utilization": "Utilizzo min.",
+    "max_utilization": "Utilizzo max.",
+    "avg_vm_density": "VM/datastore medie",
+    "max_vm_density": "VM/datastore max.",
+    "iops_headroom": "Margine IOPS",
+    "isolation_score": "Indice di isolamento",
+    "snapshot_rating": "Granularità snapshot",
+    "oversized_vms": "VM sovradimensionate"
+  },
+  "rating": {
+    "fine": "Fine",
+    "medium": "Media",
+    "coarse": "Grossolana"
+  },
+  "ds": {
+    "name": "Datastore",
+    "vms": "VM",
+    "used": "Usato / utilizzabile",
+    "util": "Utilizzo",
+    "iops": "IOPS",
+    "workloads": "Tipi di carico",
+    "expand": "Mostra le VM di {{name}}",
+    "collapse": "Nascondi le VM di {{name}}"
+  }
+}

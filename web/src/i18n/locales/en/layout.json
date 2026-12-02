@@ -1,0 +1,55 @@
+{
+  "title": "Layout",
+  "no_data": "No data uploaded yet.",
+  "go_upload": "Go to upload",
+  "no_datastores": "No datastores generated for this strategy.",
+  "settings": "Constraints",
+  "ds_size": "Max datastore capacity",
+  "tib": "{{n}} TiB",
+  "max_vms": "Max VMs per datastore (1–500)",
+  "iops_budget": "IOPS budget per datastore",
+  "snapshot": "Snapshot reserve % (0–<100)",
+  "growth": "Growth margin % (0–<100)",
+  "comparison": "Strategy comparison",
+  "metric": "Metric",
+  "recommended": "Recommended",
+  "detail": "Strategy detail",
+  "strategy": {
+    "consolidation": "Consolidation",
+    "performance": "Performance",
+    "uniform": "Uniform",
+    "consolidation_desc": "Minimize datastore count",
+    "performance_desc": "Maximize workload isolation",
+    "uniform_desc": "Balanced utilization"
+  },
+  "metrics": {
+    "ds_count": "Datastore count",
+    "raw_capacity": "Raw capacity",
+    "usable_capacity": "Usable capacity",
+    "used_capacity": "Used capacity",
+    "avg_utilization": "Avg utilization",
+    "min_utilization": "Min utilization",
+    "max_utilization": "Max utilization",
+    "avg_vm_density": "Avg VMs/datastore",
+    "max_vm_density": "Max VMs/datastore",
+    "iops_headroom": "IOPS headroom",
+    "isolation_score": "Isolation score",
+    "snapshot_rating": "Snapshot granularity",
+    "oversized_vms": "Oversized VMs"
+  },
+  "rating": {
+    "fine": "Fine",
+    "medium": "Medium",
+    "coarse": "Coarse"
+  },
+  "ds": {
+    "name": "Datastore",
+    "vms": "VMs",
+    "used": "Used / usable",
+    "util": "Utilization",
+    "iops": "IOPS",
+    "workloads": "Workload types",
+    "expand": "Show VMs of {{name}}",
+    "collapse": "Hide VMs of {{name}}"
+  }
+}

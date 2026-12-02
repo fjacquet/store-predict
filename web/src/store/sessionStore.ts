@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import type { View } from '@/app/view'
 import { DRR_TABLE } from '@/data/reference'
+import { DEFAULT_CONSTRAINTS, type PlacementConstraints } from '@/engines/layout/models'
 import type { SessionFileV1 } from '@/engines/session/sessionFile'
 import {
   defaultSettings,
@@ -22,11 +23,13 @@ interface SessionState {
   overrides: Map<number, VmOverride>
   settings: SizingSettings
   scope: Scope // empty array = all
+  layoutConstraints: PlacementConstraints
   loadRows(rows: VmRow[], sourceNames: string[]): void
   setOverride(rowIndex: number, patch: Partial<VmOverride>): void
   applyToMany(rowIndexes: number[], patch: Partial<VmOverride>): void
   setSettings(patch: Partial<SizingSettings>): void
   setScope(scope: Scope): void
+  setLayoutConstraints(patch: Partial<PlacementConstraints>): void
   setProjectName(name: string): void
   setView(v: View): void
   restoreSession(file: SessionFileV1): void
@@ -42,6 +45,7 @@ const initial = () => ({
   overrides: new Map<number, VmOverride>(),
   settings: defaultSettings(DRR_TABLE),
   scope: emptyScope(),
+  layoutConstraints: { ...DEFAULT_CONSTRAINTS },
 })
 
 // A patch with `drr: undefined` removes the key rather than storing undefined.
@@ -77,6 +81,8 @@ export const useSessionStore = create<SessionState>()((set) => ({
     }),
   setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
   setScope: (scope) => set({ scope }),
+  setLayoutConstraints: (patch) =>
+    set((s) => ({ layoutConstraints: { ...s.layoutConstraints, ...patch } })),
   setProjectName: (projectName) => set({ projectName }),
   setView: (view) => set({ view }),
   // P2-1: one atomic set; the file was validated by parseSession beforehand.
@@ -88,6 +94,7 @@ export const useSessionStore = create<SessionState>()((set) => ({
       overrides: new Map(f.overrides),
       settings: f.settings,
       scope: f.scope,
+      layoutConstraints: f.layoutConstraints,
       view: 'review',
     }),
   reset: () => set(initial()),

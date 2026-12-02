@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { DEFAULT_CONSTRAINTS } from '@/engines/layout/models'
 import type { VmRow } from '@/types'
 import { useSessionStore } from './sessionStore'
 
@@ -41,6 +42,20 @@ describe('sessionStore', () => {
     expect(s().settings.unclassifiedDrr).toBe(2)
     expect(s().projectName).toBe('P')
     expect(s().view).toBe('review')
+  })
+})
+
+describe('sessionStore layoutConstraints', () => {
+  beforeEach(() => s().reset())
+
+  it('patch_keeps_loadRows_and_reset_restores_defaults', () => {
+    expect(s().layoutConstraints).toEqual(DEFAULT_CONSTRAINTS)
+    s().setLayoutConstraints({ maxVmsPerDs: 9 })
+    s().loadRows([row(0)], ['a.xlsx'])
+    expect(s().layoutConstraints.maxVmsPerDs).toBe(9)
+    expect(s().layoutConstraints.iopsBudgetPerDs).toBe(DEFAULT_CONSTRAINTS.iopsBudgetPerDs)
+    s().reset()
+    expect(s().layoutConstraints).toEqual(DEFAULT_CONSTRAINTS)
   })
 })
 
