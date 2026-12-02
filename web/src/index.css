@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Class-strategy dark variant: `dark:bg-X` activates when an ancestor has
- * `class="dark"`. The FOUC script in index.html sets this before paint
+ * `class="dark"`. The FOUC script (public/theme-init.js) sets this before paint
  * based on `localStorage` and `prefers-color-scheme`. */
 @custom-variant dark (&:where(.dark, .dark *));
 

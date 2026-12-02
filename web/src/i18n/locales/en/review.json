@@ -1,0 +1,14 @@
+{
+  "title": "Review Classifications",
+  "project_label": "Project: {{name}}",
+  "no_data": "No data uploaded yet.",
+  "new_analysis": "New Analysis",
+  "search_placeholder": "Search VMs...",
+  "filter_label": "Confidence",
+  "filter_all": "All",
+  "distribution_title": "Workload distribution",
+  "total_vms": "Total VMs",
+  "total_provisioned": "Total Provisioned",
+  "avg_drr": "Avg DRR",
+  "required_capacity": "Required Capacity"
+}

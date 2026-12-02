@@ -1,12 +1,13 @@
 // Vitest + RTL bootstrap. Loaded once per worker via `setupFiles` in
 // vitest.config.ts. Side effects only — no exports.
 import '@testing-library/jest-dom/vitest'
+import '../i18n' // initialise i18next once for every test file
 
 // Node 22+ exposes a bare `localStorage` global that is `undefined` unless
-// `--localstorage-file` is passed. Vitest 4's jsdom integration omits
+// `--localstorage-file` is passed. Vitest's jsdom integration omits
 // `localStorage`/`sessionStorage` from its `populateGlobal` key list, so
 // `window.localStorage` and bare `localStorage` are both undefined under
-// Node 26 + Vitest 4 + jsdom 29. Reach into jsdom's own window (vitest
+// current Node + Vitest + jsdom. Reach into jsdom's own window (vitest
 // stashes it on `globalThis.jsdom`) and forward `localStorage` /
 // `sessionStorage` to the test global.
 interface JSDOMHandle {
@@ -28,5 +29,19 @@ if (jsdomHandle?.window?.localStorage) {
     get() {
       return jsdomHandle.window.sessionStorage
     },
+  })
+}
+
+// jsdom has no matchMedia; useTheme needs a (never-matching) one.
+if (typeof window !== 'undefined' && !window.matchMedia) {
+  window.matchMedia = (query: string): MediaQueryList => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
   })
 }

@@ -8,11 +8,11 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!public", "!**/*.md", "!docs/CONFIGURATION.md", "!src/data/rules.json"]
+    "includes": ["**", "!public", "!**/*.md", "!src/data/rules.json"]
   },
   "overrides": [
     {
-      "includes": ["tests/**/*.tsx", "tests/**/*.ts", "src/**/*.test.ts", "src/**/*.test.tsx"],
+      "includes": ["src/**/*.test.ts", "src/**/*.test.tsx"],
       "linter": {
         "rules": {
           "correctness": {

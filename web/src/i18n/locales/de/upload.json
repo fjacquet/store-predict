@@ -1,0 +1,10 @@
+{
+  "title": "Workload-Daten hochladen",
+  "project_label": "Projektname",
+  "project_placeholder": "z. B. Kunde-DC-Migration-2026",
+  "drop_label": "RVTools- oder LiveOptics-Datei hier ablegen (.xlsx, .csv)",
+  "supported_formats": "Unterstützte Formate: RVTools (.xlsx), LiveOptics (.xlsx, .csv)",
+  "processing": "Datei wird verarbeitet, bitte warten...",
+  "loaded": "{{count}} VM(s) geladen",
+  "format_conflict": "Beide Dateien haben dasselbe Format. Bitte eine RVTools- und eine LiveOptics-Datei hochladen."
+}

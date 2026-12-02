@@ -1,0 +1,10 @@
+{
+  "title": "Téléchargement des données",
+  "project_label": "Nom du projet",
+  "project_placeholder": "ex. : Client-DC-Migration-2026",
+  "drop_label": "Déposez votre fichier RVTools ou LiveOptics ici (.xlsx, .csv)",
+  "supported_formats": "Formats supportés : RVTools (.xlsx), LiveOptics (.xlsx, .csv)",
+  "processing": "Traitement du fichier en cours, veuillez patienter...",
+  "loaded": "{{count}} VM(s) chargées",
+  "format_conflict": "Les deux fichiers ont le même format. Veuillez téléverser un fichier RVTools et un fichier LiveOptics."
+}

@@ -1,0 +1,31 @@
+{
+  "app": {
+    "title": "StorePredict"
+  },
+  "project": {
+    "label": "Project"
+  },
+  "nav": {
+    "label": "Steps",
+    "upload": "Upload",
+    "review": "Review",
+    "concerns": "Concerns",
+    "layout": "Layout",
+    "compute": "Compute Sizing",
+    "export": "Export",
+    "comingSoon": "Coming in v12"
+  },
+  "theme": {
+    "label": "Theme",
+    "auto": "Auto",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "lang": {
+    "label": "Language",
+    "fr": "FR",
+    "en": "EN",
+    "de": "DE",
+    "it": "IT"
+  }
+}

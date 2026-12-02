@@ -1,0 +1,14 @@
+{
+  "title": "Révision des classifications",
+  "project_label": "Projet : {{name}}",
+  "no_data": "Aucune donnée chargée.",
+  "new_analysis": "Nouvelle analyse",
+  "search_placeholder": "Rechercher des VMs...",
+  "filter_label": "Confiance",
+  "filter_all": "Tout",
+  "distribution_title": "Répartition des charges",
+  "total_vms": "Total VMs",
+  "total_provisioned": "Total provisionné",
+  "avg_drr": "DRR moyen",
+  "required_capacity": "Capacité requise"
+}

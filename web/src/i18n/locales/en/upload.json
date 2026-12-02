@@ -1,0 +1,10 @@
+{
+  "title": "Upload Workload Data",
+  "project_label": "Project Name",
+  "project_placeholder": "e.g., Customer-DC-Migration-2026",
+  "drop_label": "Drop RVTools or LiveOptics file here (.xlsx, .csv)",
+  "supported_formats": "Supported formats: RVTools (.xlsx), LiveOptics (.xlsx, .csv)",
+  "processing": "Processing file, please wait...",
+  "loaded": "Loaded {{count}} VM(s)",
+  "format_conflict": "Both files have the same format. Upload one RVTools and one LiveOptics file."
+}

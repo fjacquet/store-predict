@@ -1,3 +1,12 @@
+import { useState } from 'react'
+import { AppShell } from './app/AppShell'
+import type { View } from './app/view'
+
 export default function App() {
-  return <h1>StorePredict</h1>
+  const [view, setView] = useState<View>('upload')
+  return (
+    <AppShell view={view} onNavigate={setView} projectName="">
+      {null}
+    </AppShell>
+  )
 }

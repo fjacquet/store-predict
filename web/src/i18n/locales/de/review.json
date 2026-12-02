@@ -1,0 +1,14 @@
+{
+  "title": "Klassifizierungen überprüfen",
+  "project_label": "Projekt: {{name}}",
+  "no_data": "Keine Daten hochgeladen.",
+  "new_analysis": "Neue Analyse",
+  "search_placeholder": "VMs suchen...",
+  "filter_label": "Konfidenz",
+  "filter_all": "Alle",
+  "distribution_title": "Workload-Verteilung",
+  "total_vms": "VMs gesamt",
+  "total_provisioned": "Gesamt bereitgestellt",
+  "avg_drr": "Ø DRR",
+  "required_capacity": "Erforderliche Kapazität"
+}
