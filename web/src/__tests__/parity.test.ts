@@ -7,6 +7,9 @@ import rulesJson from '@/data/rules.json'
 import { classifyAll } from '@/engines/classify/classify'
 import { loadRules } from '@/engines/classify/rules'
 import { ingest } from '@/engines/parser/ingest'
+import { calculate } from '@/engines/sizing/calculate'
+import { parseDrrCsv } from '@/engines/sizing/drrTable'
+import { defaultSettings } from '@/engines/sizing/effectiveDrr'
 import type { VmRow } from '@/types'
 
 interface GoldenVm {
@@ -18,6 +21,16 @@ interface GoldenVm {
   sub: string
   rule: string
   conf: string
+  drr: number
+  req: number
+}
+interface GoldenSummary {
+  total_vms: number
+  total_provisioned_mib: number
+  total_in_use_mib: number
+  total_required_mib: number
+  weighted_avg_drr: number
+  groups: Array<[string, number, number, number, number]>
 }
 const PROV: Record<string, string> = {
   rule_match: 'rule',
@@ -25,9 +38,11 @@ const PROV: Record<string, string> = {
   default: 'unclassified',
 }
 const rules = loadRules(rulesJson)
+const table = parseDrrCsv(readFileSync(resolve(__dirname, '../data/DRR.csv'), 'utf8'))
 interface Golden {
   inputs: string[]
   vms: GoldenVm[]
+  summary: GoldenSummary
 }
 
 const root = resolve(__dirname, '../..')
@@ -63,6 +78,28 @@ const check = (n: string) => {
     expect(v?.subcategory, `sub@${g.i}`).toBe(g.sub)
     expect(v?.provenance, `conf@${g.i}`).toBe(PROV[g.conf])
   }
+  const sum = calculate(rows, verdicts, new Map(), defaultSettings(table), table)
+  for (const g of golden.vms) {
+    const z = sum.vms[g.i]
+    expect(Math.abs((z?.drr ?? Number.NaN) - g.drr), `drr@${g.i}`).toBeLessThan(1e-9)
+    expect(Math.abs((z?.requiredMib ?? Number.NaN) - g.req), `req@${g.i}`).toBeLessThan(1e-9)
+  }
+  const gs = golden.summary
+  const near = (a: number, b: number, m: string) => expect(Math.abs(a - b), m).toBeLessThan(1e-6)
+  expect(sum.totalVms).toBe(gs.total_vms)
+  near(sum.totalProvisionedMib, gs.total_provisioned_mib, 'tprov')
+  near(sum.totalInUseMib, gs.total_in_use_mib, 'tinuse')
+  near(sum.totalRequiredMib, gs.total_required_mib, 'treq')
+  near(sum.weightedAvgDrr, gs.weighted_avg_drr, 'wavg')
+  expect(sum.groups.length).toBe(gs.groups.length)
+  gs.groups.forEach(([cat, drr, n, prov, req], i) => {
+    const x = sum.groups[i]
+    expect(x?.category, `gcat${i}`).toBe(cat)
+    near(x?.drr ?? Number.NaN, drr, `gdrr${i}`)
+    expect(x?.vmCount).toBe(n)
+    near(x?.provisionedMib ?? Number.NaN, prov, `gprov${i}`)
+    near(x?.requiredMib ?? Number.NaN, req, `greq${i}`)
+  })
 }
 
 describe('parity with Python oracle', () => {
