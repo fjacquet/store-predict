@@ -70,3 +70,9 @@ samples/
 sbom*.json
 sbom*.xml
 .superpowers/
+
+# v12 web app
+web/node_modules/
+web/dist/
+web/golden/
+web/coverage/
