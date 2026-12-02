@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { useTranslation } from 'react-i18next'
 import { AppShell } from './app/AppShell'
 import { UploadView } from './app/UploadView'
 import { useSessionStore } from './store/sessionStore'
@@ -9,6 +10,7 @@ const ReviewView = lazy(() =>
 )
 
 export default function App() {
+  const { t } = useTranslation('common')
   const view = useSessionStore((s) => s.view)
   const setView = useSessionStore((s) => s.setView)
   const projectName = useSessionStore((s) => s.projectName)
@@ -16,7 +18,7 @@ export default function App() {
     <AppShell view={view} onNavigate={setView} projectName={projectName}>
       {view === 'upload' ? <UploadView /> : null}
       {view === 'review' ? (
-        <Suspense fallback={null}>
+        <Suspense fallback={<p role="status">{t('loading')}</p>}>
           <ReviewView />
         </Suspense>
       ) : null}

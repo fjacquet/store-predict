@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 export type ThemePreference = 'auto' | 'light' | 'dark'
 export type ResolvedTheme = 'light' | 'dark'
@@ -45,48 +45,57 @@ const computeResolved = (pref: ThemePreference): ResolvedTheme => {
   return osPrefersDark() ? 'dark' : 'light'
 }
 
+interface ThemeState {
+  preference: ThemePreference
+  resolved: ResolvedTheme
+}
+
+// Module-level store: every useTheme() consumer (toggle, charts, shading) shares one state.
+const initialPref = readStoredPreference()
+let state: ThemeState = { preference: initialPref, resolved: computeResolved(initialPref) }
+const listeners = new Set<() => void>()
+
+const commit = (next: ThemeState): void => {
+  if (next.preference === state.preference && next.resolved === state.resolved) return
+  state = next
+  applyClass(next.resolved)
+  for (const l of listeners) l()
+}
+
+const subscribe = (l: () => void): (() => void) => {
+  listeners.add(l)
+  // `auto` follows the OS; harmless no-op update when a fixed preference is set.
+  const mq = window.matchMedia(MEDIA_QUERY)
+  const onOs = () => {
+    if (state.preference === 'auto') commit({ ...state, resolved: computeResolved('auto') })
+  }
+  mq.addEventListener('change', onOs)
+  return () => {
+    listeners.delete(l)
+    mq.removeEventListener('change', onOs)
+  }
+}
+
+const setPreference = (p: ThemePreference): void => {
+  if (!isPreference(p)) return
+  persistPreference(p)
+  commit({ preference: p, resolved: computeResolved(p) })
+}
+
 /**
  * 3-state theme preference (`auto` / `light` / `dark`) backed by
- * `localStorage['storepredict-theme']`. `auto` follows the OS via `matchMedia`
- * with reactive updates; `light` / `dark` override.
- *
- * This hook only drives the dashboard's `<html class="dark">` toggle.
+ * `localStorage['storepredict-theme']`, shared by all consumers.
+ * `auto` follows the OS via `matchMedia`; `light` / `dark` override.
  */
 export function useTheme(): {
   preference: ThemePreference
   resolved: ResolvedTheme
   setPreference(p: ThemePreference): void
 } {
-  const [preference, setPreferenceState] = useState<ThemePreference>(() => readStoredPreference())
-  const [resolved, setResolved] = useState<ResolvedTheme>(() =>
-    computeResolved(readStoredPreference()),
+  const s = useSyncExternalStore(
+    subscribe,
+    () => state,
+    () => state,
   )
-
-  // Apply the class + persist on every preference change.
-  useEffect(() => {
-    const next = computeResolved(preference)
-    setResolved(next)
-    applyClass(next)
-    persistPreference(preference)
-  }, [preference])
-
-  // Subscribe to OS changes — only relevant when preference === 'auto'.
-  useEffect(() => {
-    if (preference !== 'auto') return
-    const mq = window.matchMedia(MEDIA_QUERY)
-    const handler = (e: MediaQueryListEvent) => {
-      const next: ResolvedTheme = e.matches ? 'dark' : 'light'
-      setResolved(next)
-      applyClass(next)
-    }
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [preference])
-
-  const setPreference = useCallback((p: ThemePreference) => {
-    if (!isPreference(p)) return
-    setPreferenceState(p)
-  }, [])
-
-  return { preference, resolved, setPreference }
+  return { ...s, setPreference }
 }

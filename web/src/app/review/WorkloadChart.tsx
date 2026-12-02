@@ -23,7 +23,7 @@ export function workloadOption(groups: WorkloadGroup[], locale: string): ECharts
     },
     yAxis: {
       type: 'category',
-      inverse: true, // first group on top,
+      inverse: true, // first group on top
       data: groups.map((g) => `${g.category} (${formatRatio(g.drr, locale)})`),
     },
     series: [

@@ -24,10 +24,7 @@ export function SettingsBar({ datacenters, clusters }: SettingsBarProps) {
 
   return (
     <div className="flex flex-wrap items-end gap-4">
-      <fieldset
-        aria-label={t('settings.storage_model')}
-        className="flex items-center gap-1 rounded-md border border-slate-200 bg-white p-0.5 text-xs dark:border-surface-700 dark:bg-surface-900"
-      >
+      <fieldset className="flex items-center gap-1 rounded-md border border-slate-200 bg-white p-0.5 text-xs dark:border-surface-700 dark:bg-surface-900">
         <legend className="sr-only">{t('settings.storage_model')}</legend>
         {MODELS.map((m) => {
           const active = settings.storageModel === m
