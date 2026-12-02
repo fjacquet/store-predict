@@ -14,6 +14,9 @@ const ConcernsView = lazy(() =>
 const LayoutView = lazy(() =>
   import('./app/layout/LayoutView').then((m) => ({ default: m.LayoutView })),
 )
+const ExportView = lazy(() =>
+  import('./app/export/ExportView').then((m) => ({ default: m.ExportView })),
+)
 
 export default function App() {
   const { t } = useTranslation('common')
@@ -36,6 +39,11 @@ export default function App() {
       {view === 'layout' ? (
         <Suspense fallback={<p role="status">{t('loading')}</p>}>
           <LayoutView />
+        </Suspense>
+      ) : null}
+      {view === 'export' ? (
+        <Suspense fallback={<p role="status">{t('loading')}</p>}>
+          <ExportView />
         </Suspense>
       ) : null}
     </AppShell>

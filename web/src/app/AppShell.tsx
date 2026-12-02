@@ -7,7 +7,7 @@ import { SessionButtons } from './SessionButtons'
 import { VIEWS, type View } from './view'
 
 const PRESIZION_URL = 'https://fjacquet.github.io/presizion/'
-const BUILT: ReadonlyArray<View> = ['upload', 'review', 'concerns', 'layout']
+const BUILT: ReadonlyArray<View> = ['upload', 'review', 'concerns', 'layout', 'export']
 
 const itemClass = (active: boolean): string =>
   `rounded px-3 py-1.5 text-sm transition-colors ${

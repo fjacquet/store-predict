@@ -128,13 +128,20 @@
     "language": "Lingua del report",
     "project": "Nome del progetto",
     "logo": "Logo aziendale (PNG o JPEG, facoltativo)",
-    "logo_invalid": "Il logo deve essere un'immagine PNG o JPEG.",
     "download_pptx": "Scarica PowerPoint",
     "download_xlsx": "Scarica Excel",
     "generating": "Generazione in corso…",
     "error": "Esportazione non riuscita.",
     "empty": "Nessun dato da esportare.",
-    "local_only": "I file vengono generati nel browser; nulla viene caricato."
+    "local_only": "I file vengono generati nel browser; nulla viene caricato.",
+    "logo_type": "Il logo deve essere un’immagine PNG o JPEG (SVG non accettato).",
+    "logo_size": "Il logo è troppo grande (max 200 KB).",
+    "logo_magic": "Il contenuto del logo non corrisponde all’estensione.",
+    "logo_dimensions": "Dimensioni del logo troppo grandi o illeggibili (max 2000 px per lato).",
+    "logo_remove": "Rimuovi logo",
+    "logo_preview": "Anteprima del logo",
+    "summary": "{{vms}} VM, {{findings}} rilievi, layout consigliato: {{strategy}}",
+    "go_upload": "Vai al caricamento"
   },
   "metric": {
     "ds_count": "Numero di datastore",

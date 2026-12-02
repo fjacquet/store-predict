@@ -128,13 +128,20 @@
     "language": "Report language",
     "project": "Project name",
     "logo": "Company logo (PNG or JPEG, optional)",
-    "logo_invalid": "Logo must be a PNG or JPEG image.",
     "download_pptx": "Download PowerPoint",
     "download_xlsx": "Download Excel",
     "generating": "Generating…",
     "error": "Export failed.",
     "empty": "No data to export.",
-    "local_only": "Files are generated in your browser; nothing is uploaded."
+    "local_only": "Files are generated in your browser; nothing is uploaded.",
+    "logo_type": "Logo must be a PNG or JPEG image (SVG is not accepted).",
+    "logo_size": "Logo is too large (max 200 KB).",
+    "logo_magic": "Logo content does not match its file extension.",
+    "logo_dimensions": "Logo dimensions are too large or unreadable (max 2000 px per side).",
+    "logo_remove": "Remove logo",
+    "logo_preview": "Logo preview",
+    "summary": "{{vms}} VMs, {{findings}} findings, recommended layout: {{strategy}}",
+    "go_upload": "Go to upload"
   },
   "metric": {
     "ds_count": "Datastore count",

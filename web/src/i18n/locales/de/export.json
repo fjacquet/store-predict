@@ -128,13 +128,20 @@
     "language": "Berichtssprache",
     "project": "Projektname",
     "logo": "Firmenlogo (PNG oder JPEG, optional)",
-    "logo_invalid": "Das Logo muss ein PNG- oder JPEG-Bild sein.",
     "download_pptx": "PowerPoint herunterladen",
     "download_xlsx": "Excel herunterladen",
     "generating": "Wird erstellt …",
     "error": "Der Export ist fehlgeschlagen.",
     "empty": "Keine Daten zum Exportieren.",
-    "local_only": "Die Dateien werden in Ihrem Browser erzeugt; es wird nichts hochgeladen."
+    "local_only": "Die Dateien werden in Ihrem Browser erzeugt; es wird nichts hochgeladen.",
+    "logo_type": "Das Logo muss ein PNG- oder JPEG-Bild sein (SVG wird nicht akzeptiert).",
+    "logo_size": "Das Logo ist zu groß (max. 200 KB).",
+    "logo_magic": "Der Logo-Inhalt passt nicht zur Dateiendung.",
+    "logo_dimensions": "Logo-Abmessungen zu groß oder nicht lesbar (max. 2000 px pro Seite).",
+    "logo_remove": "Logo entfernen",
+    "logo_preview": "Logo-Vorschau",
+    "summary": "{{vms}} VMs, {{findings}} Befunde, empfohlenes Layout: {{strategy}}",
+    "go_upload": "Zum Upload"
   },
   "metric": {
     "ds_count": "Anzahl Datastores",

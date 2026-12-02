@@ -128,13 +128,20 @@
     "language": "Langue du rapport",
     "project": "Nom du projet",
     "logo": "Logo de l'entreprise (PNG ou JPEG, facultatif)",
-    "logo_invalid": "Le logo doit être une image PNG ou JPEG.",
     "download_pptx": "Télécharger PowerPoint",
     "download_xlsx": "Télécharger Excel",
     "generating": "Génération en cours…",
     "error": "L'export a échoué.",
     "empty": "Aucune donnée à exporter.",
-    "local_only": "Les fichiers sont générés dans votre navigateur ; rien n'est envoyé."
+    "local_only": "Les fichiers sont générés dans votre navigateur ; rien n'est envoyé.",
+    "logo_type": "Le logo doit être une image PNG ou JPEG (SVG refusé).",
+    "logo_size": "Le logo est trop volumineux (max 200 Ko).",
+    "logo_magic": "Le contenu du logo ne correspond pas à son extension.",
+    "logo_dimensions": "Dimensions du logo trop grandes ou illisibles (max 2000 px par côté).",
+    "logo_remove": "Retirer le logo",
+    "logo_preview": "Aperçu du logo",
+    "summary": "{{vms}} VM, {{findings}} constats, disposition recommandée : {{strategy}}",
+    "go_upload": "Aller à l’import"
   },
   "metric": {
     "ds_count": "Nombre de datastores",

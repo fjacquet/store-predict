@@ -36,7 +36,7 @@ describe('AppShell', () => {
     expect(screen.getByRole('button', { name: 'Hochladen' })).not.toHaveAttribute('aria-current')
   })
 
-  it('navigates on active items and disables unbuilt ones with a tooltip', async () => {
+  it('navigates on active items and reaches every built view', async () => {
     const visited: string[] = []
     render(
       <AppShell view="upload" onNavigate={(v) => visited.push(v)} projectName="">
@@ -49,9 +49,8 @@ describe('AppShell', () => {
     expect(visited).toEqual(['review', 'concerns'])
     await userEvent.click(screen.getByRole('button', { name: 'Layout' }))
     expect(visited).toEqual(['review', 'concerns', 'layout'])
-    const exp = screen.getByRole('button', { name: 'Export' })
-    expect(exp).toBeDisabled()
-    expect(exp).toHaveAttribute('title', 'Coming in v12')
+    await userEvent.click(screen.getByRole('button', { name: 'Export' }))
+    expect(visited).toEqual(['review', 'concerns', 'layout', 'export'])
   })
 
   it('links compute sizing to PreSizion safely', () => {
