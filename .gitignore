@@ -21,6 +21,5 @@ site/
 coverage.xml
 sbom*.json
 sbom*.xml
-.nicegui/
 .coverage
 .coverage.*

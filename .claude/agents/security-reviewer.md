@@ -21,7 +21,8 @@ Review code changes for security issues specific to StorePredict.
 
 4. **OWASP basics**:
    - No command injection via filenames
-   - No XSS in NiceGUI rendered content (VM names displayed in UI)
+   - No XSS in rendered content (VM names displayed in UI)
+   - Privacy model: every network call goes through `fetchGuard`, CSP keeps `connect-src 'self'`, there is no server, and only two localStorage keys exist (theme and i18n language)
    - No arbitrary file reads (validate upload paths)
 
 ## Output Format

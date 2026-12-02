@@ -62,7 +62,7 @@ class Builder {
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')
-// Python sorted(reverse=True) is stable for ties; a (b - a) comparator on a stable JS sort matches.
+// Stable sort: ties keep input order with a (b - a) comparator.
 const byDesc = (f: (v: VmRec) => number) => (a: VmRec, b: VmRec) => f(b) - f(a)
 
 function overBins(vms: VmRec[], prefix: string, c: PlacementConstraints): Builder[] {

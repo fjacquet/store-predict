@@ -4,11 +4,11 @@ Analyze test coverage for StorePredict and identify untested code paths.
 
 ## Target
 
-Project requires >80% coverage on `pipeline/` and `services/` (NFR-2.3).
+Project requires >80% coverage on `src/engines` and `src/privacy` (NFR-2.3).
 
 ## Process
 
-1. Run: `rtk pytest --cov=store_predict --cov-report=term-missing --tb=no -q`
+1. Run: `npm run test:coverage`
 2. Parse the coverage output
 3. Identify files below 80% coverage
 4. For each under-covered file, identify the specific uncovered lines/functions
@@ -17,8 +17,8 @@ Project requires >80% coverage on `pipeline/` and `services/` (NFR-2.3).
 
 | Module | Coverage | Target | Status |
 |--------|----------|--------|--------|
-| pipeline/ingestion.py | 92% | 80% | Pass |
-| services/drr_table.py | 75% | 80% | **FAIL** |
+| src/engines/parser/merge.ts | 92% | 80% | Pass |
+| src/engines/sizing/drrTable.ts | 75% | 80% | **FAIL** |
 
 ### Gaps
 

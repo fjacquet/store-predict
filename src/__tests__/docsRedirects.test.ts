@@ -20,4 +20,8 @@ describe('redirectStubs', () => {
     const stubs = redirectStubs(['assets', 'docs', 'assets/x', '', 'ok'], reserved)
     expect([...stubs.keys()]).toEqual(['ok/index.html'])
   })
+
+  it('unsafe_page_names_skipped', () => {
+    expect(redirectStubs(['x"><b'], reserved).size).toBe(0)
+  })
 })

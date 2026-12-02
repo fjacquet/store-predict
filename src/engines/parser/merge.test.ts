@@ -81,7 +81,7 @@ describe('mergeDualSources', () => {
   })
 
   it('duplicate_name_in_rvtools_follows_python_order', () => {
-    // Hard-coded from merge_dual_sources(rv=[zed,dup(10),dup(20)], lo=[DUP,alpha]) computed once with the removed Python oracle:
+    // Hard-coded from merge_dual_sources(rv=[zed,dup(10),dup(20)], lo=[DUP,alpha]) computed once with the removed Python implementation:
     // keys sorted (alpha, dup, dup, zed); each dup RVTools row is paired with the LO row.
     const m = mergeDualSources(
       [

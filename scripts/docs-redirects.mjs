@@ -30,7 +30,7 @@ export function redirectStubs(pages, reserved) {
   const stubs = new Map()
   for (const raw of pages) {
     const page = raw.replace(/(^|\/)index$/, '') // `adr/index` is the page `adr`
-    if (!page || isReserved(page.split('/')[0], reserved)) continue
+    if (!page || !/^[\w./-]+$/.test(page) || isReserved(page.split('/')[0], reserved)) continue
     stubs.set(`${page}/index.html`, stub(page))
   }
   return stubs
