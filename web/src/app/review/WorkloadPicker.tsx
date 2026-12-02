@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DRR_TABLE } from '@/data/reference'
 import type { Workload } from '@/engines/sizing/drrTable'
 import { formatRatio } from '@/format'
 
 interface Props {
-  value: Workload[]
-  onChange(next: Workload[]): void
+  initial: Workload[]
+  onApply(next: Workload[]): void
   onClose(): void
 }
 
@@ -20,7 +20,8 @@ const byCategory = (): Map<string, typeof DRR_TABLE.entries> => {
 }
 const GROUPS = byCategory()
 
-export function WorkloadPicker({ value, onChange, onClose }: Props) {
+export function WorkloadPicker({ initial, onApply, onClose }: Props) {
+  const [value, setValue] = useState(initial)
   const { t, i18n } = useTranslation('review')
   const ref = useRef<HTMLDialogElement>(null)
 
@@ -38,7 +39,13 @@ export function WorkloadPicker({ value, onChange, onClose }: Props) {
   for (const w of value) if (!lowest || DRR_TABLE.ratio(w) < DRR_TABLE.ratio(lowest)) lowest = w
 
   const toggle = (w: Workload) =>
-    onChange(value.some((v) => same(v, w)) ? value.filter((v) => !same(v, w)) : [...value, w])
+    setValue(value.some((v) => same(v, w)) ? value.filter((v) => !same(v, w)) : [...value, w])
+
+  // Close the native dialog before the parent unmounts it so the browser releases modality/focus.
+  const close = () => {
+    if (ref.current?.open && typeof ref.current.close === 'function') ref.current.close()
+    onClose()
+  }
 
   return (
     <dialog
@@ -47,9 +54,8 @@ export function WorkloadPicker({ value, onChange, onClose }: Props) {
       aria-label={t('picker.title')}
       onCancel={(e) => {
         e.preventDefault()
-        onClose()
+        close()
       }}
-      onKeyDown={(e) => e.key === 'Escape' && onClose()}
       className="m-auto max-h-[80vh] w-[min(36rem,92vw)] overflow-auto rounded-lg border border-surface-200 bg-surface-50 p-4 text-surface-900 backdrop:bg-black/50 dark:border-surface-700 dark:bg-surface-800 dark:text-surface-50"
     >
       <h3 className="mb-2 text-lg font-semibold">{t('picker.title')}</h3>
@@ -76,13 +82,21 @@ export function WorkloadPicker({ value, onChange, onClose }: Props) {
           ))}
         </fieldset>
       ))}
-      <button
-        type="button"
-        onClick={onClose}
-        className="mt-2 rounded bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white"
-      >
-        {t('picker.close')}
-      </button>
+      <div className="mt-2 flex gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            onApply(value)
+            close()
+          }}
+          className="rounded bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white"
+        >
+          {t('picker.apply')}
+        </button>
+        <button type="button" onClick={close} className="rounded border px-3 py-1.5 text-sm">
+          {t('picker.cancel')}
+        </button>
+      </div>
     </dialog>
   )
 }

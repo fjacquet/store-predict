@@ -74,7 +74,8 @@
     "title": "Seleziona i workload",
     "effective": "DRR effettivo {{ratio}} ({{category}})",
     "none": "Nessun workload selezionato",
-    "close": "Fatto"
+    "apply": "Applica",
+    "cancel": "Annulla"
   },
   "go_upload": "Vai al caricamento"
 }

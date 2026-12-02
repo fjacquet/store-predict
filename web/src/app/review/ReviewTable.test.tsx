@@ -82,10 +82,12 @@ describe('ReviewTable', () => {
   it('bulk_ignore_greys_rows_and_drops_kpi', async () => {
     const user = userEvent.setup()
     load([mk(0), mk(1), mk(2)])
-    render(<ReviewTable />)
+    render(<ReviewView />)
+    expect(screen.getByText('6.0 TiB')).toBeInTheDocument()
     await user.click(screen.getByRole('checkbox', { name: /select vm1/i }))
     await user.click(screen.getByRole('checkbox', { name: /select vm2/i }))
     await user.click(screen.getByRole('button', { name: /^ignore selected/i }))
+    expect(screen.queryByText('6.0 TiB')).toBeNull()
     expect(ov(1)?.ignored).toBe(true)
     expect(ov(2)?.ignored).toBe(true)
     expect(ov(0)?.ignored).toBeUndefined()
@@ -95,12 +97,52 @@ describe('ReviewTable', () => {
     expect(ov(1)?.ignored).toBe(false)
   })
 
+  it('bulk_picker_applies_multi_select_to_all_selected', async () => {
+    const user = userEvent.setup()
+    load([mk(0), mk(1), mk(2)])
+    render(<ReviewTable />)
+    await user.click(screen.getByRole('checkbox', { name: /select vm1/i }))
+    await user.click(screen.getByRole('checkbox', { name: /select vm2/i }))
+    await user.click(screen.getByRole('button', { name: /^set workloads/i }))
+    await user.click(screen.getByRole('checkbox', { name: /Oracle \(/ }))
+    await user.click(screen.getByRole('checkbox', { name: /DB2/ }))
+    expect(screen.getByTestId('picker-summary')).toHaveTextContent('1.5:1')
+    await user.click(screen.getByRole('button', { name: 'Apply' }))
+    for (const i of [1, 2])
+      expect(ov(i)?.workloads?.map((w) => w.subcategory)).toEqual(['Oracle', 'DB2'])
+    expect(ov(0)?.workloads).toBeUndefined()
+    const row = screen.getByText('vm1').closest('tr') as HTMLElement
+    expect(within(row).getByRole('textbox')).toHaveAttribute('placeholder', '1.5:1')
+  })
+
+  it('picker_close_returns_focus_to_opener', async () => {
+    const user = userEvent.setup()
+    load([mk(0)])
+    render(<ReviewTable />)
+    const opener = screen.getByRole('button', { name: /workload.*vm0/i })
+    await user.click(opener)
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(opener).toHaveFocus()
+  })
+
+  it('aria_rowcount_and_rowindex', async () => {
+    const user = userEvent.setup()
+    load([mk(0), mk(1), mk(2)])
+    render(<ReviewTable />)
+    expect(screen.getByRole('table')).toHaveAttribute('aria-rowcount', '4')
+    const first = screen.getByText('vm2').closest('tr') as HTMLElement
+    expect(first).toHaveAttribute('aria-rowindex', '2')
+    await user.type(screen.getByRole('searchbox'), 'vm1')
+    expect(screen.getByRole('table')).toHaveAttribute('aria-rowcount', '2')
+  })
+
   it('workload_picker_sets_override', async () => {
     const user = userEvent.setup()
     load([mk(0)])
     render(<ReviewTable />)
     await user.click(screen.getByRole('button', { name: /workload.*vm0/i }))
     await user.click(screen.getByRole('checkbox', { name: /DB2/ }))
+    await user.click(screen.getByRole('button', { name: 'Apply' }))
     expect(ov(0)?.workloads?.[0]?.subcategory).toBe('DB2')
     expect(screen.getByText('Manual', { selector: 'span' })).toBeInTheDocument()
   })

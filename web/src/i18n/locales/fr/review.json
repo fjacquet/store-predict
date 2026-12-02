@@ -74,7 +74,8 @@
     "title": "Choisir les charges",
     "effective": "DRR effectif {{ratio}} ({{category}})",
     "none": "Aucune charge sélectionnée",
-    "close": "Terminé"
+    "apply": "Appliquer",
+    "cancel": "Annuler"
   },
   "go_upload": "Aller au dépôt de fichier"
 }

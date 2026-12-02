@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y/noRedundantRoles: display:flex/block strips native table semantics in browsers, so roles stay explicit
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Verdict } from '@/engines/classify/classify'
@@ -86,9 +87,10 @@ export interface RowProps {
   showIops: boolean
   category: string
   top: number
+  index: number // 0-based position in the filtered list
   onSelect(on: boolean): void
   onPatch(patch: Partial<VmOverride>): void
-  onPick(): void
+  onPick(opener: HTMLElement): void
 }
 
 export function ReviewRow(p: RowProps) {
@@ -102,6 +104,8 @@ export function ReviewRow(p: RowProps) {
     `flex items-center overflow-hidden px-2 ${COLS.find((c) => c[0] === id)?.[1]} ${extra}`
   return (
     <tr
+      role="row"
+      aria-rowindex={p.index + 2}
       data-ignored={ignored}
       className={`absolute flex w-full min-w-[1100px] border-b border-surface-100 text-sm dark:border-surface-800 ${ignored ? 'opacity-40' : ''}`}
       style={{
@@ -110,7 +114,7 @@ export function ReviewRow(p: RowProps) {
         background: rowShade(vm.provisionedMib, p.maxMib, unclassified, p.theme),
       }}
     >
-      <td className={cell('select')}>
+      <td role="cell" className={cell('select')}>
         <input
           type="checkbox"
           checked={p.selected}
@@ -118,7 +122,7 @@ export function ReviewRow(p: RowProps) {
           onChange={(e) => p.onSelect(e.target.checked)}
         />
       </td>
-      <td className={cell('confirm')}>
+      <td role="cell" className={cell('confirm')}>
         <button
           type="button"
           aria-pressed={!!o?.confirmed}
@@ -128,25 +132,29 @@ export function ReviewRow(p: RowProps) {
           {o?.confirmed ? '✓' : '○'}
         </button>
       </td>
-      <td title={vm.vmName} className={cell('vm', 'truncate')}>
+      <td role="cell" title={vm.vmName} className={cell('vm', 'truncate')}>
         {vm.vmName}
       </td>
-      <td title={vm.osName} className={cell('os', 'truncate')}>
+      <td role="cell" title={vm.osName} className={cell('os', 'truncate')}>
         {vm.osName}
       </td>
-      <td className={cell('cluster', 'truncate')}>{vm.cluster}</td>
-      <td className={cell('provisioned', 'tabular-nums')}>{formatTiB(vm.provisionedMib, lng)}</td>
-      <td className={cell('workload')}>
+      <td role="cell" className={cell('cluster', 'truncate')}>
+        {vm.cluster}
+      </td>
+      <td role="cell" className={cell('provisioned', 'tabular-nums')}>
+        {formatTiB(vm.provisionedMib, lng)}
+      </td>
+      <td role="cell" className={cell('workload')}>
         <button
           type="button"
           aria-label={t('table.pick_workload', { name: vm.vmName })}
-          onClick={p.onPick}
+          onClick={(e) => p.onPick(e.currentTarget)}
           className="truncate underline decoration-dotted"
         >
           {p.category}
         </button>
       </td>
-      <td className={cell('source')}>
+      <td role="cell" className={cell('source')}>
         <span
           title={verdict.ruleName}
           className="rounded-full bg-surface-200 px-2 py-0.5 text-xs dark:bg-surface-700"
@@ -154,7 +162,7 @@ export function ReviewRow(p: RowProps) {
           {t(`table.prov.${prov}`)}
         </span>
       </td>
-      <td className={cell('drr')}>
+      <td role="cell" className={cell('drr')}>
         <DrrCell
           value={o?.drr}
           placeholder={sized ? formatRatio(sized.drr, lng) : '—'}
@@ -162,10 +170,10 @@ export function ReviewRow(p: RowProps) {
           onCommit={(drr) => p.onPatch({ drr })}
         />
       </td>
-      <td className={cell('required', 'tabular-nums')}>
+      <td role="cell" className={cell('required', 'tabular-nums')}>
         {sized ? formatTiB(sized.requiredMib, lng) : '—'}
       </td>
-      <td className={cell('ignore')}>
+      <td role="cell" className={cell('ignore')}>
         <input
           type="checkbox"
           checked={ignored}
@@ -174,7 +182,7 @@ export function ReviewRow(p: RowProps) {
         />
       </td>
       {p.showIops ? (
-        <td className={cell('iops', 'tabular-nums')}>
+        <td role="cell" className={cell('iops', 'tabular-nums')}>
           {vm.peakIops === null ? '—' : new Intl.NumberFormat(lng).format(vm.peakIops)}
         </td>
       ) : null}

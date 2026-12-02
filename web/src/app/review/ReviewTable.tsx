@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y/noRedundantRoles: display:flex/block strips native table semantics in browsers, so roles stay explicit
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -10,6 +11,7 @@ import { useSessionStore } from '@/store/sessionStore'
 import { COLS, ReviewRow, ROW_HEIGHT, type RowProv, rowProv } from './ReviewRow'
 import { WorkloadPicker } from './WorkloadPicker'
 
+const NO_SELECTION = new Set<number>()
 const PROVS: RowProv[] = ['rule', 'os_fallback', 'manual', 'unclassified']
 type Reviewed = 'all' | 'reviewed' | 'unreviewed'
 const btn =
@@ -26,8 +28,13 @@ export function ReviewTable() {
   const [search, setSearch] = useState('')
   const [provs, setProvs] = useState<Set<RowProv>>(new Set())
   const [reviewed, setReviewed] = useState<Reviewed>('all')
-  const [selected, setSelected] = useState<Set<number>>(new Set())
+  // Selection is tied to the rows array it was made on: a new ingest drops it.
+  const storeRows = useSessionStore((s) => s.rows)
+  const [selState, setSelState] = useState({ rows: storeRows, set: new Set<number>() })
+  const selected = selState.rows === storeRows ? selState.set : NO_SELECTION
+  const setSelected = (set: Set<number>) => setSelState({ rows: storeRows, set })
   const [picking, setPicking] = useState<number[] | null>(null) // row indexes the picker edits
+  const opener = useRef<HTMLElement | null>(null)
 
   const sizedBy = new Map(view.summary.vms.map((s) => [s.vm.rowIndex, s]))
   const q = search.trim().toLowerCase()
@@ -57,8 +64,24 @@ export function ReviewTable() {
     if (!n.delete(x)) n.add(x)
     return n
   }
-  const pickValue: Workload[] =
-    picking?.length === 1 ? (overrides.get(picking[0] as number)?.workloads ?? []) : []
+  // Seed: the rows' shared workloads; empty when they differ.
+  const key = (ws: Workload[]) =>
+    ws
+      .map((w) => `${w.category}\u0000${w.subcategory}`)
+      .sort()
+      .join('|')
+  const seed = (idx: number[]): Workload[] => {
+    const lists = idx.map((i) => overrides.get(i)?.workloads ?? [])
+    const first = lists[0] ?? []
+    return lists.every((l) => key(l) === key(first)) ? first : []
+  }
+  const closePicker = () => {
+    setPicking(null)
+    const o = opener.current
+    // The opener may have been virtualized away: fall back to the scroller.
+    if (o?.isConnected) o.focus()
+    else scrollRef.current?.focus()
+  }
 
   return (
     <div className="flex flex-col gap-2">
@@ -96,7 +119,14 @@ export function ReviewTable() {
 
       {sel.length > 0 ? (
         <div role="toolbar" className="flex flex-wrap items-center gap-2">
-          <button type="button" className={btn} onClick={() => setPicking(sel)}>
+          <button
+            type="button"
+            className={btn}
+            onClick={(e) => {
+              opener.current = e.currentTarget
+              setPicking(sel)
+            }}
+          >
             {t('table.bulk_workloads', { count: sel.length })}
           </button>
           <button
@@ -121,13 +151,23 @@ export function ReviewTable() {
 
       <div
         ref={scrollRef}
+        tabIndex={-1}
         className="max-h-[60vh] overflow-auto rounded-md border border-surface-200 dark:border-surface-700"
       >
-        <table className="block">
-          <thead className="sticky top-0 z-10 block">
-            <tr className="flex w-full min-w-[1100px] bg-surface-100 text-left text-sm font-semibold dark:bg-surface-800">
+        <table role="table" aria-rowcount={rows.length + 1} className="block">
+          <thead role="rowgroup" className="sticky top-0 z-10 block">
+            <tr
+              role="row"
+              aria-rowindex={1}
+              className="flex w-full min-w-[1100px] bg-surface-100 text-left text-sm font-semibold dark:bg-surface-800"
+            >
               {COLS.filter((c) => c[0] !== 'iops' || showIops).map(([id, cls]) => (
-                <th key={id} scope="col" className={`flex items-center px-2 py-2 ${cls}`}>
+                <th
+                  key={id}
+                  role="columnheader"
+                  scope="col"
+                  className={`flex items-center px-2 py-2 ${cls}`}
+                >
                   {id === 'select' ? (
                     <input
                       type="checkbox"
@@ -140,7 +180,9 @@ export function ReviewTable() {
                       }
                     />
                   ) : id === 'confirm' || id === 'ignore' ? (
-                    <span title={t(`table.col.${id}`)}>{id === 'confirm' ? '✓' : '⊘'}</span>
+                    <span role="img" aria-label={t(`table.col.${id}`)} title={t(`table.col.${id}`)}>
+                      {id === 'confirm' ? '✓' : '⊘'}
+                    </span>
                   ) : (
                     t(`table.col.${id}`)
                   )}
@@ -148,7 +190,11 @@ export function ReviewTable() {
               ))}
             </tr>
           </thead>
-          <tbody className="block" style={{ height: virt.getTotalSize(), position: 'relative' }}>
+          <tbody
+            role="rowgroup"
+            className="block"
+            style={{ height: virt.getTotalSize(), position: 'relative' }}
+          >
             {virt.getVirtualItems().map((item) => {
               const vm = rows[item.index]
               const verdict = vm && view.verdicts.get(vm.rowIndex)
@@ -167,9 +213,13 @@ export function ReviewTable() {
                   showIops={showIops}
                   category={displayCategory(verdict, o, DRR_TABLE)}
                   top={item.start}
+                  index={item.index}
                   onSelect={() => setSelected(toggle(selected, vm.rowIndex))}
                   onPatch={(patch) => setOverride(vm.rowIndex, patch)}
-                  onPick={() => setPicking([vm.rowIndex])}
+                  onPick={(el) => {
+                    opener.current = el
+                    setPicking([vm.rowIndex])
+                  }}
                 />
               )
             })}
@@ -179,9 +229,9 @@ export function ReviewTable() {
 
       {picking ? (
         <WorkloadPicker
-          value={pickValue}
-          onChange={(workloads) => applyToMany(picking, { workloads })}
-          onClose={() => setPicking(null)}
+          initial={seed(picking)}
+          onApply={(workloads) => applyToMany(picking, { workloads })}
+          onClose={closePicker}
         />
       ) : null}
     </div>

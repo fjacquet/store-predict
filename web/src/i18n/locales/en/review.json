@@ -74,7 +74,8 @@
     "title": "Select workloads",
     "effective": "Effective DRR {{ratio}} ({{category}})",
     "none": "No workload selected",
-    "close": "Done"
+    "apply": "Apply",
+    "cancel": "Cancel"
   },
   "go_upload": "Go to Upload"
 }
