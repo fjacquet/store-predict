@@ -9,7 +9,7 @@ export function LayoutView() {
   const { t } = useTranslation('layout')
   const rows = useSessionStore((s) => s.rows)
   const setView = useSessionStore((s) => s.setView)
-  const { proposals, recommended } = useSizingView()
+  const { proposals, recommended, summary } = useSizingView()
 
   if (!rows)
     return (
@@ -25,8 +25,13 @@ export function LayoutView() {
     <section className="flex flex-col gap-6">
       <h2 className="text-xl font-semibold">{t('title')}</h2>
       <ConstraintsPanel />
-      <StrategyComparison proposals={proposals} recommended={recommended} />
-      <DatastoreTable proposals={proposals} rows={rows} />
+      {summary.vms.length === 0 && <p>{t('no_scope')}</p>}
+      {summary.vms.length > 0 && (
+        <>
+          <StrategyComparison proposals={proposals} recommended={recommended} />
+          <DatastoreTable proposals={proposals} rows={rows} />
+        </>
+      )}
     </section>
   )
 }

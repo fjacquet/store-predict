@@ -61,6 +61,7 @@ export function validateConstraints(c: PlacementConstraints): PlacementConstrain
     c.maxDsCapacityMib > 0 &&
     Number.isInteger(c.maxVmsPerDs) &&
     c.maxVmsPerDs >= 1 &&
+    c.maxVmsPerDs <= 500 &&
     Number.isFinite(c.iopsBudgetPerDs) &&
     c.iopsBudgetPerDs > 0 &&
     pct(c.snapshotReservePct) &&

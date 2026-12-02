@@ -100,6 +100,8 @@ describe('layout engine', () => {
   it('validate_constraints_rejects_zero_vms_and_pct_ge_100', () => {
     expect(validateConstraints(DEFAULT_CONSTRAINTS)).toEqual(DEFAULT_CONSTRAINTS)
     expect(validateConstraints({ ...DEFAULT_CONSTRAINTS, maxVmsPerDs: 0 })).toBeNull()
+    expect(validateConstraints({ ...DEFAULT_CONSTRAINTS, maxVmsPerDs: 501 })).toBeNull()
+    expect(validateConstraints({ ...DEFAULT_CONSTRAINTS, maxVmsPerDs: 2.5 })).toBeNull()
     expect(validateConstraints({ ...DEFAULT_CONSTRAINTS, snapshotReservePct: 100 })).toBeNull()
     expect(validateConstraints({ ...DEFAULT_CONSTRAINTS, growthMarginPct: Number.NaN })).toBeNull()
   })

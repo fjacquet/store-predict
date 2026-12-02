@@ -55,7 +55,7 @@ export function StrategyComparison({
                   >
                     {t(`strategy.${p.strategy}`)}
                     {rec && (
-                      <span className="ml-2 rounded-full bg-util-low px-2 py-0.5 text-xs font-normal text-white">
+                      <span className="ml-2 rounded-full bg-primary-900 px-2 py-0.5 text-xs font-normal text-white dark:bg-primary-700">
                         {t('recommended')}
                       </span>
                     )}

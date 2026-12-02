@@ -4,6 +4,7 @@ import type { DatastoreRec, LayoutProposal, Strategy } from '@/engines/layout/mo
 import { formatPct, formatTiB } from '@/format'
 import type { VmRow } from '@/types'
 
+// 70/90 % thresholds are a UI convention (not from v11).
 // Style C shading: utilisation colour steps (green / orange / red).
 const barColor = (p: number) => (p < 70 ? 'bg-util-low' : p < 90 ? 'bg-util-mid' : 'bg-util-high')
 

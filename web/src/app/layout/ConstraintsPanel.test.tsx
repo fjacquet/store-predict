@@ -23,6 +23,12 @@ describe('ConstraintsPanel', () => {
     expect(b).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('shows_current_capacity_as_text', () => {
+    useSessionStore.getState().setLayoutConstraints({ maxDsCapacityMib: 6 * 1024 * 1024 })
+    render(<ConstraintsPanel />)
+    expect(screen.getByText('Current: 6.0 TiB')).toBeInTheDocument()
+  })
+
   it('valid_values_commit_on_blur_and_enter', async () => {
     render(<ConstraintsPanel />)
     const vms = screen.getByLabelText(/max VMs/i)

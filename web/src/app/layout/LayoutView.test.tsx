@@ -34,6 +34,22 @@ describe('LayoutView', () => {
     expect(screen.getByText(/no data/i)).toBeInTheDocument()
   })
 
+  it('no_in_scope_vms_shows_message_not_tables', () => {
+    load([vm(0, 1024)])
+    act(() => useSessionStore.getState().setScope({ datacenters: ['nope'], clusters: [] }))
+    render(<LayoutView />)
+    expect(screen.getByText(/no VMs in scope/i)).toBeInTheDocument()
+    expect(screen.queryByRole('table')).toBeNull()
+  })
+
+  it('recommended_badge_uses_primary_not_status_colour', () => {
+    load([vm(0, 1024), vm(1, 2048)])
+    render(<LayoutView />)
+    const cls = screen.getByText('Recommended').className
+    expect(cls).toContain('bg-primary-900')
+    expect(cls).not.toContain('util-')
+  })
+
   it('comparison_has_one_column_per_strategy_and_badges_the_recommended_one', () => {
     load([vm(0, 1024), vm(1, 2048)])
     render(<LayoutView />)

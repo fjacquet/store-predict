@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PlacementConstraints } from '@/engines/layout/models'
+import { formatTiB } from '@/format'
 import { useSessionStore } from '@/store/sessionStore'
 
 const MIB_PER_TIB = 1024 * 1024
@@ -61,7 +62,7 @@ function NumField({
 }
 
 export function ConstraintsPanel() {
-  const { t } = useTranslation('layout')
+  const { t, i18n } = useTranslation('layout')
   const c = useSessionStore((s) => s.layoutConstraints)
   const set = useSessionStore((s) => s.setLayoutConstraints)
   return (
@@ -82,6 +83,9 @@ export function ConstraintsPanel() {
             </button>
           )
         })}
+        <span className="ml-2 text-sm text-slate-500">
+          {t('current', { value: formatTiB(c.maxDsCapacityMib, i18n.language) })}
+        </span>
       </fieldset>
       <div className="flex flex-wrap gap-4">
         {FIELDS.map((f) => (
