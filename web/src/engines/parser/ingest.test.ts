@@ -47,6 +47,18 @@ describe('extractLiveopticsFromZip', () => {
     expect(
       extractLiveopticsFromZip(zipSync({ 'a.txt': strToU8('x'), 'b.xlsx': book(RV) })).name,
     ).toBe('b.xlsx'))
+  it('zip_skips_appledouble_stubs', () => {
+    const z = zipSync({
+      [`__MACOSX/d/._${LO_NAME}`]: strToU8('stub'),
+      [`d/._${LO_NAME}`]: strToU8('stub'),
+      [`d/${LO_NAME}`]: book(LO),
+    })
+    expect(extractLiveopticsFromZip(z).name).toBe(`d/${LO_NAME}`)
+  })
+  it('zip_pattern_anchored_on_basename', () => {
+    const z = zipSync({ 'plain.xlsx': book(LO), [`x${LO_NAME}`]: book(RV) })
+    expect(extractLiveopticsFromZip(z).name).toBe('plain.xlsx')
+  })
   it('zip_member_with_dotdot_rejected', () =>
     expect(() => extractLiveopticsFromZip(zipSync({ '../evil.xlsx': book(LO) }))).toThrow(
       /Invalid archive member/,
