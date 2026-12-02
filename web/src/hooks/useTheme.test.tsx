@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { useTheme } from './useTheme'
+import { __resetThemeForTests, useTheme } from './useTheme'
 
 const Probe = ({ id }: { id: string }) => <output data-testid={id}>{useTheme().resolved}</output>
 const Setter = () => {
@@ -13,7 +13,17 @@ const Setter = () => {
 }
 
 describe('useTheme (shared)', () => {
-  afterEach(() => act(() => {}))
+  afterEach(() => {
+    localStorage.removeItem('storepredict-theme')
+    document.documentElement.classList.remove('dark')
+    act(() => __resetThemeForTests())
+  })
+
+  it('stored_dark_preference_applies_html_dark_on_load', () => {
+    localStorage.setItem('storepredict-theme', 'dark')
+    __resetThemeForTests()
+    expect(document.documentElement).toHaveClass('dark')
+  })
 
   it('toggle_in_one_consumer_updates_another', () => {
     render(

@@ -36,7 +36,7 @@ const applyClass = (resolved: ResolvedTheme): void => {
 }
 
 const osPrefersDark = (): boolean => {
-  if (typeof window === 'undefined') return false
+  if (typeof window === 'undefined' || !window.matchMedia) return false
   return window.matchMedia(MEDIA_QUERY).matches
 }
 
@@ -51,8 +51,20 @@ interface ThemeState {
 }
 
 // Module-level store: every useTheme() consumer (toggle, charts, shading) shares one state.
-const initialPref = readStoredPreference()
-let state: ThemeState = { preference: initialPref, resolved: computeResolved(initialPref) }
+const load = (): ThemeState => {
+  const preference = readStoredPreference()
+  return { preference, resolved: computeResolved(preference) }
+}
+let state = load()
+// Apply on load; theme-init.js does it pre-paint, but the hook must not depend on it.
+if (typeof document !== 'undefined') applyClass(state.resolved)
+
+/** Test-only: re-read storage and re-apply the class, as a fresh page load would. */
+export function __resetThemeForTests(): void {
+  state = load()
+  if (typeof document !== 'undefined') applyClass(state.resolved)
+  for (const l of listeners) l()
+}
 const listeners = new Set<() => void>()
 
 const commit = (next: ThemeState): void => {
@@ -65,14 +77,14 @@ const commit = (next: ThemeState): void => {
 const subscribe = (l: () => void): (() => void) => {
   listeners.add(l)
   // `auto` follows the OS; harmless no-op update when a fixed preference is set.
-  const mq = window.matchMedia(MEDIA_QUERY)
+  const mq = window.matchMedia?.(MEDIA_QUERY)
   const onOs = () => {
     if (state.preference === 'auto') commit({ ...state, resolved: computeResolved('auto') })
   }
-  mq.addEventListener('change', onOs)
+  mq?.addEventListener('change', onOs)
   return () => {
     listeners.delete(l)
-    mq.removeEventListener('change', onOs)
+    mq?.removeEventListener('change', onOs)
   }
 }
 
