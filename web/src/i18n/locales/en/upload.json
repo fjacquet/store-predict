@@ -2,13 +2,14 @@
   "title": "Upload Workload Data",
   "project_label": "Project Name",
   "project_placeholder": "e.g., Customer-DC-Migration-2026",
-  "drop_label": "Drop RVTools or LiveOptics file here (.xlsx, .csv)",
-  "supported_formats": "Supported formats: RVTools (.xlsx), LiveOptics (.xlsx, .csv)",
+  "drop_label": "Drop RVTools or LiveOptics files here (.xlsx, .csv, .zip) or a saved session (.json)",
+  "supported_formats": "Supported formats: RVTools (.xlsx), LiveOptics (.xlsx, .csv, .zip), saved session (.json)",
   "processing": "Processing file, please wait...",
   "loaded": "Loaded {{count}} VM(s)",
   "format_conflict": "Both files have the same format. Upload one RVTools and one LiveOptics file.",
   "file_too_large": "File is larger than {{limit}} MiB.",
   "too_many_files": "Upload at most two data files (one RVTools and one LiveOptics).",
   "unsupported": "This file type is not supported yet.",
-  "read_failed": "Could not read the file."
+  "read_failed": "Could not read the file.",
+  "unsupported_type": "Unsupported file type. Use .xlsx, .csv, .zip or .json."
 }

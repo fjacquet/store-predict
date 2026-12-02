@@ -1,6 +1,7 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
+import i18n from '@/i18n'
 import { useSessionStore } from '@/store/sessionStore'
 import { UploadView } from './UploadView'
 
@@ -12,6 +13,17 @@ class CountingWorker {
     created++
   }
   postMessage() {}
+  terminate() {}
+}
+
+class FailingWorker {
+  static mode: 'onerror' | 'onmessageerror' = 'onerror'
+  onmessage: unknown = null
+  onerror: (() => void) | null = null
+  onmessageerror: (() => void) | null = null
+  postMessage() {
+    queueMicrotask(() => this[FailingWorker.mode]?.())
+  }
   terminate() {}
 }
 
@@ -54,5 +66,28 @@ describe('UploadView', () => {
     render(<UploadView />)
     await userEvent.type(screen.getByRole('textbox'), 'Acme')
     await waitFor(() => expect(useSessionStore.getState().projectName).toBe('Acme'))
+  })
+
+  it.each(['onerror', 'onmessageerror'] as const)(
+    'worker_%s_shows_read_failed_and_clears_busy',
+    async (mode) => {
+      FailingWorker.mode = mode
+      ;(globalThis as { Worker: unknown }).Worker = FailingWorker
+      render(<UploadView />)
+      await userEvent.upload(input(), file('a.xlsx'))
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        i18n.t('read_failed', { ns: 'upload' }),
+      )
+      expect(input()).toBeEnabled()
+    },
+  )
+
+  it('dropped_unsupported_extension_shows_error', async () => {
+    render(<UploadView />)
+    fireEvent.drop(screen.getByRole('button'), { dataTransfer: { files: [file('notes.txt')] } })
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      i18n.t('unsupported_type', { ns: 'upload' }),
+    )
+    expect(created).toBe(0)
   })
 })

@@ -7,7 +7,6 @@ interface UploadZoneProps {
 }
 
 const ACCEPT = '.xlsx,.csv,.zip,.json'
-const ACCEPT_RE = /\.(xlsx|csv|zip|json)$/i
 
 /** Drag-and-drop zone with click-to-browse. Files never leave the tab; parsing happens downstream. */
 export function UploadZone({ onFiles, disabled }: UploadZoneProps) {
@@ -17,8 +16,8 @@ export function UploadZone({ onFiles, disabled }: UploadZoneProps) {
   const [isDragging, setIsDragging] = useState(false)
 
   const accept = (list: FileList | null) => {
-    const files = [...(list ?? [])].filter((f) => ACCEPT_RE.test(f.name))
-    if (files.length) onFiles(files)
+    const files = [...(list ?? [])]
+    if (files.length) onFiles(files) // extension validation (with an error message) lives in useIngest
   }
 
   return (

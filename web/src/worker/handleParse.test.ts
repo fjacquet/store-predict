@@ -20,13 +20,17 @@ describe('handleParse', () => {
     const res = handleParse({ kind: 'parse', files: [{ name: 'x.xlsx', bytes: rvtools() }] })
     expect(res.kind).toBe('ok')
     if (res.kind === 'ok') expect(res.rows).toHaveLength(1)
-    if (res.kind === 'ok') expect(res.rows).toHaveLength(1)
   })
 
   it('garbage_bytes_error_with_ingestion_message', () => {
     const bytes = new TextEncoder().encode('%PDF-1.4 nope').buffer as ArrayBuffer
     const res = handleParse({ kind: 'parse', files: [{ name: 'x.xlsx', bytes }] })
     expect(res.kind).toBe('error')
-    if (res.kind === 'error') expect(res.message.length).toBeGreaterThan(0)
+    expect(res).toHaveProperty('message')
+  })
+
+  it('non_ingestion_failure_returns_read_failed_code', () => {
+    const res = handleParse({ kind: 'parse', files: undefined as never })
+    expect(res).toEqual({ kind: 'error', code: 'read_failed' })
   })
 })

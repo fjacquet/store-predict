@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useSessionStore } from '@/store/sessionStore'
 import type { ParseRequest, ParseResponse } from '@/worker/handleParse'
 
+const ACCEPT_RE = /\.(xlsx|csv|zip|json)$/i
 export const MAX_FILE_BYTES = 100 * 1024 * 1024 // P2-2
 
 function parseInWorker(files: ParseRequest['files']): Promise<ParseResponse> {
@@ -14,10 +15,12 @@ function parseInWorker(files: ParseRequest['files']): Promise<ParseResponse> {
       worker.terminate()
       resolve(e.data)
     }
-    worker.onerror = () => {
+    const fail = () => {
       worker.terminate()
-      resolve({ kind: 'error', message: 'Could not read the file.' })
+      resolve({ kind: 'error', code: 'read_failed' })
     }
+    worker.onerror = fail
+    worker.onmessageerror = fail
     const req: ParseRequest = { kind: 'parse', files }
     worker.postMessage(
       req,
@@ -34,6 +37,10 @@ export function useIngest() {
 
   async function ingestFiles(files: File[]): Promise<void> {
     setError(null)
+    if (files.some((f) => !ACCEPT_RE.test(f.name))) {
+      setError(t('unsupported_type'))
+      return
+    }
     if (files.some((f) => f.name.toLowerCase().endsWith('.json'))) {
       setError(t('unsupported')) // session restore arrives with parseSession
       return
@@ -57,7 +64,7 @@ export function useIngest() {
           res.rows,
           files.map((f) => f.name),
         )
-      else setError(res.message)
+      else setError('code' in res ? t('read_failed') : res.message)
     } catch {
       setError(t('read_failed'))
     } finally {

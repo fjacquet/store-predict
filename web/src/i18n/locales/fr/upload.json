@@ -2,13 +2,14 @@
   "title": "Téléchargement des données",
   "project_label": "Nom du projet",
   "project_placeholder": "ex. : Client-DC-Migration-2026",
-  "drop_label": "Déposez votre fichier RVTools ou LiveOptics ici (.xlsx, .csv)",
-  "supported_formats": "Formats supportés : RVTools (.xlsx), LiveOptics (.xlsx, .csv)",
+  "drop_label": "Déposez ici des fichiers RVTools ou LiveOptics (.xlsx, .csv, .zip) ou une session enregistrée (.json)",
+  "supported_formats": "Formats pris en charge : RVTools (.xlsx), LiveOptics (.xlsx, .csv, .zip), session enregistrée (.json)",
   "processing": "Traitement du fichier en cours, veuillez patienter...",
   "loaded": "{{count}} VM(s) chargées",
   "format_conflict": "Les deux fichiers ont le même format. Veuillez téléverser un fichier RVTools et un fichier LiveOptics.",
   "file_too_large": "Le fichier dépasse {{limit}} Mio.",
   "too_many_files": "Téléversez au maximum deux fichiers de données (un RVTools et un LiveOptics).",
   "unsupported": "Ce type de fichier n'est pas encore pris en charge.",
-  "read_failed": "Impossible de lire le fichier."
+  "read_failed": "Impossible de lire le fichier.",
+  "unsupported_type": "Type de fichier non pris en charge. Utilisez .xlsx, .csv, .zip ou .json."
 }
