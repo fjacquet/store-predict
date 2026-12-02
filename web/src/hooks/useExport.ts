@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { buildExportStrings } from '@/app/export/exportStrings'
 import { DRR_TABLE } from '@/data/reference'
@@ -14,7 +14,7 @@ const MIME = {
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 }
 
-function buildInWorker(req: ExportRequest, transfer: Transferable[]): Promise<ExportResponse> {
+function buildInWorker(req: ExportRequest): Promise<ExportResponse> {
   const worker = new Worker(new URL('../worker/export.worker.ts', import.meta.url), {
     type: 'module',
   })
@@ -29,7 +29,11 @@ function buildInWorker(req: ExportRequest, transfer: Transferable[]): Promise<Ex
     }
     worker.onerror = fail
     worker.onmessageerror = fail
-    worker.postMessage(req, transfer)
+    try {
+      worker.postMessage(req) // logo is small: cloned, never transferred (would detach the caller's bytes)
+    } catch {
+      fail()
+    }
   })
 }
 
@@ -39,6 +43,7 @@ export function useExport() {
   const health = useHealthView(view.summary)
   const constraints = useSessionStore((s) => s.layoutConstraints)
   const layout = useLayoutView(view.summary, constraints)
+  const inFlight = useRef(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -46,6 +51,8 @@ export function useExport() {
     kind: ExportRequest['kind'],
     opts: { locale: ExportLocale; logo: ExportModel['logo'] },
   ): Promise<void> {
+    if (inFlight.current) return
+    inFlight.current = true
     setError(null)
     setBusy(true)
     try {
@@ -67,15 +74,13 @@ export function useExport() {
         logo: opts.logo,
         translate: (key, o) => String(i18n.getFixedT(opts.locale)(key, o)),
       })
-      const res = await buildInWorker(
-        { kind, model, strings: buildExportStrings(opts.locale) },
-        opts.logo ? [opts.logo.bytes.buffer as ArrayBuffer] : [],
-      )
+      const res = await buildInWorker({ kind, model, strings: buildExportStrings(opts.locale) })
       if (res.kind === 'ok') download(res.bytes, res.filename, MIME[kind])
       else setError(t('export_failed'))
     } catch {
       setError(t('export_failed'))
     } finally {
+      inFlight.current = false
       setBusy(false)
     }
   }
