@@ -2,6 +2,7 @@ import type { VmRow } from '@/types'
 import { type DetectedFormat, decodeCsv, detectFormat } from './detect'
 import { IngestionError } from './errors'
 import { parseLiveopticsCsv, parseLiveopticsXlsx } from './liveoptics'
+import { mergeDualSources } from './merge'
 import { parseXlsx } from './parseXlsx'
 import { parseRvtools } from './rvtools'
 import { extractLiveopticsFromZip } from './zip'
@@ -37,7 +38,12 @@ export function ingest(files: InputFile[]): VmRow[] {
       throw new IngestionError(
         'Both files have the same format. Upload one RVTools and one LiveOptics file.',
       )
-    throw new IngestionError('merge not implemented') // Task 7: mergeDualSources
+    const [a, b] = inputs as [InputFile, InputFile]
+    const [rvf, lof] = fmts[0] === 'rvtools' ? [a, b] : [b, a]
+    rows = mergeDualSources(
+      parse('rvtools', rvf),
+      parse(fmts[0] === 'rvtools' ? (fmts[1] as DetectedFormat) : (fmts[0] as DetectedFormat), lof),
+    )
   }
   return rows.filter((r) => !r.isTemplate).map((r, i) => ({ ...r, rowIndex: i }))
 }

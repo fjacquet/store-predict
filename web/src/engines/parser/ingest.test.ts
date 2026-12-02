@@ -31,7 +31,7 @@ describe('detectFormat', () => {
   it('xlsx_with_vms_is_liveoptics', () =>
     expect(detectFormat('x.xlsx', book(LO))).toBe('liveoptics_xlsx'))
   it('csv_with_vm_name_header_is_liveoptics_csv', () =>
-    expect(detectFormat('x.csv', strToU8('﻿VM Name,VM OS\na,b\n'))).toBe('liveoptics_csv'))
+    expect(detectFormat('x.csv', strToU8('\uFEFFVM Name,VM OS\na,b\n'))).toBe('liveoptics_csv'))
   it('pdf_bytes_rejected', () =>
     expect(() => detectFormat('x.xlsx', strToU8('%PDF-1.4 ....'))).toThrow(IngestionError))
   it('unknown_csv_header_rejected', () =>
@@ -69,13 +69,25 @@ describe('ingest', () => {
         { name: 'b.xlsx', bytes: book(RV) },
       ]),
     ).toThrow(/same format/))
-  it('rvtools_plus_liveoptics_not_yet_merged', () =>
-    expect(() =>
-      ingest([
-        { name: 'a.xlsx', bytes: book(RV) },
-        { name: 'b.xlsx', bytes: book(LO) },
-      ]),
-    ).toThrow('merge not implemented'))
+  it('rvtools_plus_liveoptics_merged_in_either_order_templates_filtered', () => {
+    const rv = book({
+      vInfo: [
+        ['VM', 'Template', 'OS according to the VMware Tools', 'Provisioned MiB', 'In Use MiB'],
+        ['a', false, 'Linux', 1024, 10],
+        ['t', true, 'Linux', 1, 1],
+      ],
+    })
+    const files = [
+      { name: 'r.xlsx', bytes: rv },
+      { name: 'l.xlsx', bytes: book(LO) },
+    ]
+    for (const f of [files, [...files].reverse()]) {
+      const rows = ingest(f)
+      expect(rows.map((r) => [r.vmName, r.rowIndex, r.sourceFormat, r.inUseMib])).toEqual([
+        ['a', 0, 'merged', 10],
+      ])
+    }
+  })
   it('templates_filtered_and_rowindex_contiguous', () => {
     const rv = book({
       vInfo: [

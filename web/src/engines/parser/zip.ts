@@ -8,6 +8,7 @@ const LIVEOPTICS_PATTERN = /LiveOptics_\d+_VMWARE_\d{2}_\d{2}_\d{4}\.xlsx/i
 /** Port of safe_member_name: rejects empty, absolute, `..` and empty components. */
 function assertSafeName(name: string): void {
   const bad = () => new IngestionError(`Invalid archive member name: ${JSON.stringify(name)}`)
+  // Deliberately stricter than Python: applied to every member, not just the selected one.
   if (!name) throw new IngestionError('Invalid archive member name: empty')
   const p = name.replace(/\\/g, '/').replace(/\/+$/, '')
   if (p.startsWith('/') || p.split('/').some((c) => c === '..' || c === '')) throw bad()

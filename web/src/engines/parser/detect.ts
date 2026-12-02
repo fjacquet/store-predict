@@ -20,7 +20,7 @@ export function decodeCsv(bytes: Uint8Array): string {
   } catch {
     text = new TextDecoder('latin1').decode(bytes)
   }
-  return text.replace(/^﻿/, '')
+  return text.replace(/^\uFEFF/, '')
 }
 
 export function detectFormat(name: string, bytes: Uint8Array): DetectedFormat {

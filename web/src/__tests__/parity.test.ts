@@ -47,6 +47,6 @@ const check = (n: string) => {
 }
 
 describe('parity with Python oracle', () => {
-  for (const n of ['rvtools', 'liveoptics', 'swigva', 'liveoptics_csv', 'ciges_zip'])
+  for (const n of ['rvtools', 'liveoptics', 'swigva', 'liveoptics_csv', 'ciges_zip', 'merged'])
     it.skipIf(!available(n))(n, () => check(n))
 })
