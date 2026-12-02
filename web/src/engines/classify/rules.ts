@@ -30,3 +30,23 @@ export function loadRules(json: unknown): CompiledRule[] {
     .map((r) => ({ ...r, vmName: compile(r.vmName), os: compile(r.os), folder: compile(r.folder) }))
     .sort((a, b) => a.priority - b.priority)
 }
+
+export class PrefixPatternError extends Error {
+  readonly index: number
+  constructor(index: number) {
+    super(`Invalid company prefix pattern at index ${index}`)
+    this.name = 'PrefixPatternError'
+    this.index = index
+  }
+}
+
+/** Compile company-prefix patterns once; the error names the index only (pattern may be customer data). */
+export function compilePrefixes(patterns: string[]): RegExp[] {
+  return patterns.map((p, i) => {
+    try {
+      return new RegExp(pyToJsRegexSource(p), 'iu')
+    } catch {
+      throw new PrefixPatternError(i)
+    }
+  })
+}

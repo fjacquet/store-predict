@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import rulesJson from '@/data/rules.json'
-import { classifyVm } from './classify'
-import { loadRules } from './rules'
+import { classifyAll, classifyVm } from './classify'
+import { compilePrefixes, loadRules, PrefixPatternError } from './rules'
 
 const rules = loadRules(rulesJson)
 const WIN = 'Microsoft Windows Server 2019'
@@ -100,5 +100,18 @@ describe('classifyVm', () => {
     }
     // Python: classify('x','','','/DC/SAP Prod') -> 'SAP general (folder)'
     expect(run('x', '', '', '/DC/SAP Prod').ruleName).toBe('SAP general (folder)')
+  })
+})
+
+describe('company prefixes', () => {
+  it('invalid pattern throws once at compile, naming the index', () => {
+    const f = () => compilePrefixes(['ok', '(unclosed'])
+    expect(f).toThrow(PrefixPatternError)
+    expect(f).toThrow(/index 1/)
+  })
+  it('prefix stripped in classifyAll', () => {
+    const v = { ...vm('xDB2', ''), rowIndex: 3 } as Parameters<typeof classifyAll>[1][number]
+    expect(classifyAll(rules, [v]).get(3)?.provenance).toBe('unclassified')
+    expect(classifyAll(rules, [v], compilePrefixes(['^x'])).get(3)?.ruleName).toBe('DB2')
   })
 })

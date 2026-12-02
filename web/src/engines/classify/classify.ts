@@ -50,11 +50,11 @@ function verdict(r: CompiledRule): Verdict {
 export function classifyVm(
   rules: CompiledRule[],
   vm: Pick<VmRow, 'vmName' | 'osName' | 'vmDescription' | 'vmFolder'>,
-  companyPrefixes: string[] = [],
+  companyPrefixes: RegExp[] = [],
 ): Verdict {
   let name = vm.vmName
   for (const p of companyPrefixes) {
-    const s = name.replace(new RegExp(p, 'i'), '')
+    const s = name.replace(p, '')
     if (s !== name) {
       name = s
       break
@@ -75,6 +75,10 @@ export function classifyVm(
 }
 
 /** Verdicts keyed by VmRow.rowIndex, so callers can sort/filter VMs without losing the pairing. */
-export function classifyAll(rules: CompiledRule[], vms: VmRow[]): Map<number, Verdict> {
-  return new Map(vms.map((v) => [v.rowIndex, classifyVm(rules, v)]))
+export function classifyAll(
+  rules: CompiledRule[],
+  vms: VmRow[],
+  companyPrefixes: RegExp[] = [],
+): Map<number, Verdict> {
+  return new Map(vms.map((v) => [v.rowIndex, classifyVm(rules, v, companyPrefixes)]))
 }
