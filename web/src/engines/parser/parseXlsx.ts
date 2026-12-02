@@ -38,34 +38,29 @@ export const parseXlsx = (buffer: ArrayBuffer | Uint8Array): ParsedWorkbook => {
   const sheets = new Map<string, ParsedSheet>()
   for (const name of workbook.SheetNames) {
     const ws = workbook.Sheets[name]
-    if (!ws) continue
-
-    const aoa = XLSX.utils.sheet_to_json<unknown[]>(ws, {
-      header: 1,
-      defval: null,
-      blankrows: false,
-    })
-
-    if (aoa.length === 0) {
-      sheets.set(name, { name, headers: [], rows: [] })
-      continue
-    }
-
-    const headerRow = aoa[0] ?? []
-    const bodyRows = aoa.slice(1)
-    const headers = headerRow.map((h) => (h == null ? '' : String(h).trim()))
-
-    const rows = bodyRows.map((row) => {
-      const obj: Record<string, unknown> = {}
-      headers.forEach((h, i) => {
-        if (h.length === 0) return
-        obj[h] = row[i] ?? null
-      })
-      return obj
-    })
-
-    sheets.set(name, { name, headers, rows })
+    if (ws) sheets.set(name, sheetToParsed(name, ws))
   }
-
   return { sheets }
+}
+
+/** Converts one SheetJS worksheet to a ParsedSheet (shared with the CSV path). */
+export const sheetToParsed = (name: string, ws: XLSX.WorkSheet): ParsedSheet => {
+  const aoa = XLSX.utils.sheet_to_json<unknown[]>(ws, {
+    header: 1,
+    defval: null,
+    blankrows: false,
+  })
+  if (aoa.length === 0) return { name, headers: [], rows: [] }
+
+  const headers = (aoa[0] ?? []).map((h) => (h == null ? '' : String(h).trim()))
+  const rows = aoa.slice(1).map((row) => {
+    const obj: Record<string, unknown> = {}
+    headers.forEach((h, i) => {
+      // Duplicate header: first column wins (pandas keeps the first as `H`).
+      if (h.length === 0 || Object.hasOwn(obj, h)) return
+      obj[h] = row[i] ?? null
+    })
+    return obj
+  })
+  return { name, headers, rows }
 }

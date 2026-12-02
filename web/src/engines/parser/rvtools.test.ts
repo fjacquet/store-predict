@@ -73,6 +73,67 @@ describe('parseRvtools', () => {
     expect(rows.map((r) => r.isTemplate)).toEqual([false, true])
   })
 
+  it('vdisk_sum_fallback_without_total_disk_capacity', () => {
+    const [r] = parseRvtools(
+      build({
+        vInfo: vinfo(['a', 'u1', 'poweredOn', false, 'L', 100, 50]),
+        vDisk: [
+          ['VM', 'VM UUID', 'Capacity MiB'],
+          ['a', 'u1', 5000],
+          ['a', 'u1', 6000],
+        ],
+      }),
+    )
+    expect(r?.provisionedMib).toBe(11000)
+  })
+
+  it('total_disk_capacity_preferred_over_vdisk', () => {
+    const [r] = parseRvtools(
+      build({
+        vInfo: [
+          [...VINFO_H, 'Total disk capacity MiB'],
+          ['a', 'u1', 'poweredOn', false, 'L', 100, 50, 7000],
+        ],
+        vDisk: [
+          ['VM', 'VM UUID', 'Capacity MiB'],
+          ['a', 'u1', 99999],
+        ],
+      }),
+    )
+    expect(r?.provisionedMib).toBe(7000)
+  })
+
+  it('name_join_fallback_without_vm_uuid', () => {
+    const [r] = parseRvtools(
+      build({
+        vInfo: [
+          ['VM', 'OS according to the VMware Tools', 'Provisioned MiB', 'In Use MiB'],
+          ['a', 'L', 100, 50],
+        ],
+        vPartition: [
+          ['VM', 'Capacity MiB', 'Consumed MiB'],
+          ['a', 8000, 300],
+        ],
+      }),
+    )
+    expect(r?.provisionedMib).toBe(8000)
+    expect(r?.inUseMib).toBe(300)
+  })
+
+  it('vpartition_zero_capacity_counts_as_found', () => {
+    const [r] = parseRvtools(
+      build({
+        vInfo: vinfo(['a', 'u1', 'poweredOn', false, 'L', 1000, 900]),
+        vPartition: [
+          ['VM', 'VM UUID', 'Capacity MiB', 'Consumed MiB'],
+          ['a', 'u1', 0, 500],
+        ],
+      }),
+    )
+    expect(r?.provisionedMib).toBe(1000)
+    expect(r?.inUseMib).toBe(500)
+  })
+
   it('missing_vinfo_throws', () => {
     expect(() => parseRvtools(build({ Other: [['x']] }))).toThrow(IngestionError)
     expect(() => parseRvtools(build({ Other: [['x']] }))).toThrow(/vInfo/)

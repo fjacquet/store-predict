@@ -15,17 +15,18 @@ import type { ParsedSheet, ParsedWorkbook } from './parseXlsx'
 type Row = Record<string, unknown>
 type Agg = { byUuid: Map<string, Map<string, number>>; byName: Map<string, Map<string, number>> }
 
-const num = (v: unknown): number => {
+export const num = (v: unknown): number => {
   if (typeof v === 'number') return Number.isNaN(v) ? 0 : v
   if (v == null || (typeof v === 'string' && v.trim() === '')) return 0
   const n = Number(v)
   return Number.isNaN(n) ? 0 : n
 }
-const text = (v: unknown): string => (v == null ? '' : String(v))
-const key = (v: unknown): string => text(v).trim()
+export const text = (v: unknown): string => (v == null ? '' : String(v))
+export const key = (v: unknown): string => text(v).trim()
 
-// pandas infers "True"/"False" strings as bool; empty -> False.
-const toBool = (v: unknown): boolean => {
+// Real RVTools writes boolean cells. Text cells: only "true" counts (pandas astype(bool)
+// would treat any non-empty string as true; kept stricter on purpose).
+export const toBool = (v: unknown): boolean => {
   if (typeof v === 'boolean') return v
   if (typeof v === 'number') return v !== 0
   if (typeof v === 'string') return v.trim().toLowerCase() === 'true'
