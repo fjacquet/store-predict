@@ -158,4 +158,61 @@ describe('runHealthChecks', () => {
     expect(f?.affectedCount).toBe(8)
     expect(f?.affectedVms).toEqual(['vm0', 'vm1', 'vm2', 'vm3', 'vm4'])
   })
+
+  const hwFindings = (v: VmRow[]) =>
+    runHealthChecks(v, cat)
+      .findings.filter((f) => f.checkId.endsWith('hw_version'))
+      .map((f) => [f.checkId, f.cluster, f.affectedCount])
+  it('hw boundaries: 14 old, 16 old, 17 fine', () => {
+    expect(hwFindings(many(3, () => ({ hwVersion: 14 })))).toEqual([
+      ['best_practice.old_hw_version', 'c1', 3],
+    ])
+    expect(hwFindings(many(3, () => ({ hwVersion: 16 })))).toEqual([
+      ['best_practice.old_hw_version', 'c1', 3],
+    ])
+    expect(hwFindings(many(3, () => ({ hwVersion: 17 })))).toEqual([])
+  })
+  it('hw mixed 13 and 15 gives only critical; hw 0 ignored within cluster', () => {
+    const hw = [13, 15, 0]
+    expect(hwFindings(many(3, (i) => ({ hwVersion: hw[i] as number })))).toEqual([
+      ['best_practice.very_old_hw_version', 'c1', 1],
+    ])
+  })
+  it('cluster with only hw 0 is skipped while another has data', () => {
+    const v = many(6, (i) => ({ cluster: i < 3 ? 'a' : 'b', hwVersion: i < 3 ? 0 : 10 }))
+    expect(hwFindings(v)).toEqual([['best_practice.very_old_hw_version', 'b', 3]])
+  })
+  it('clusters sort by code point, (No Cluster) in place', () => {
+    const cl = ['a', 'B', '']
+    const v = many(3, (i) => ({ cluster: cl[i] as string, hwVersion: 10 }))
+    expect(hwFindings(v).map((f) => f[1])).toEqual(['(No Cluster)', 'B', 'a'])
+  })
+  it('key pattern for every check id', () => {
+    const v = [
+      ...many(10, (i) => ({
+        osName: '',
+        provisionedMib: i === 0 ? 1024 * 1024 : 0,
+        numCpus: 0,
+        memoryMib: 0,
+        cluster: i < 2 ? 'x' : '',
+        hwVersion: i < 2 ? 10 : 0,
+        peakIops: 200000,
+        toolsStatus: i === 0 ? 'toolsNotInstalled' : 'toolsNotRunning',
+      })),
+      ...many(10, () => ({ isPoweredOn: false })).map((x, i) => ({ ...x, rowIndex: 10 + i })),
+    ]
+    const f = runHealthChecks(v, () => 'Unknown (Reducible)').findings
+    const hw2 = runHealthChecks(
+      many(3, () => ({ hwVersion: 15 })),
+      cat,
+    ).findings
+    const all = [...f, ...hw2]
+    expect(new Set(all.map((x) => x.checkId)).size).toBe(14)
+    for (const x of all) {
+      const n = x.checkId.split('.')[1]
+      expect(x.titleKey).toBe(`concerns:health.${n}.title`)
+      expect(x.detailKey).toBe(`concerns:health.${n}.detail`)
+      expect(x.remediationKey).toBe(`concerns:remediation.${n}`)
+    }
+  })
 })

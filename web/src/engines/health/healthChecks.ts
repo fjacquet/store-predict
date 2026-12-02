@@ -63,7 +63,9 @@ function byCluster(active: VmRow[]): Array<[string, VmRow[]]> {
   const m = new Map<string, VmRow[]>()
   for (const v of active) {
     const k = v.cluster.trim() || NO_CLUSTER
-    m.set(k, [...(m.get(k) ?? []), v])
+    const a = m.get(k)
+    if (a) a.push(v)
+    else m.set(k, [v])
   }
   return [...m.entries()].sort((a, b) => cmp(a[0], b[0]))
 }

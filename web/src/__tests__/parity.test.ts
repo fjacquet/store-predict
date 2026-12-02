@@ -44,7 +44,7 @@ interface Golden {
   inputs: string[]
   vms: GoldenVm[]
   summary: GoldenSummary
-  health?: {
+  health: {
     total_vms_checked: number
     findings: Array<{
       check_id: string
@@ -105,7 +105,8 @@ const check = (n: string) => {
     near(x?.provisionedMib ?? Number.NaN, prov, `gprov${i}`)
     near(x?.requiredMib ?? Number.NaN, req, `greq${i}`)
   })
-  if (golden.health) {
+  expect(golden.health, 'golden missing health').toBeDefined()
+  {
     const cats = new Map(golden.vms.map((g) => [g.i, g.cat]))
     const h = runHealthChecks(
       rows,
