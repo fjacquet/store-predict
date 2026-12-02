@@ -1,7 +1,7 @@
 # Product Requirements Document — StorePredict
 
 **Version:** 7.1.3 (current as of 2026-02-25)
-**Status:** Living document — updated after each milestone
+**Status:** Historical (Python/NiceGUI era, v7). Superseded by the v12 browser-only rewrite, see [ADR-089](adr/089-browser-only-typescript-rewrite.md).
 **Owner:** Pre-Sales Engineering
 
 ---

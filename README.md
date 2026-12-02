@@ -1,43 +1,43 @@
 # StorePredict
 
-![CI](https://github.com/fjacquet/store-predict/actions/workflows/ci.yml/badge.svg?branch=main)
-![Docs](https://github.com/fjacquet/store-predict/actions/workflows/docs.yml/badge.svg?branch=main)
-![Release](https://github.com/fjacquet/store-predict/actions/workflows/release.yml/badge.svg)
-[![Coverage](https://codecov.io/gh/fjacquet/store-predict/branch/main/graph/badge.svg)](https://codecov.io/gh/fjacquet/store-predict)
-![Python](https://img.shields.io/badge/python-3.12%2B-blue)
-![Version](https://img.shields.io/badge/version-2.2.0-green)
+[![CI](https://github.com/fjacquet/store-predict/actions/workflows/ci.yml/badge.svg)](https://github.com/fjacquet/store-predict/actions/workflows/ci.yml)
+![Version](https://img.shields.io/badge/version-12.0.0-green)
 
-Pre-sales sizing tool that analyzes VMware workload exports to predict Data Reduction Ratios (DRR) on Dell PowerStore arrays.
+Pre-sales sizing tool that analyzes VMware workload exports (RVTools, LiveOptics) to predict Data Reduction Ratios (DRR) on Dell PowerStore arrays.
 
-## Quickstart (Docker)
+**Live app: <https://fjacquet.github.io/store-predict/>**
 
-```bash
-git clone https://github.com/fjacquet/store-predict.git
-cd store-predict
-docker compose up --build
-```
+## Privacy
 
-Open [http://localhost:8080](http://localhost:8080).
-
-## Quickstart (Local)
-
-```bash
-uv venv .venv && source .venv/bin/activate
-uv pip install -e ".[dev]"
-python -m store_predict.main
-```
+StorePredict runs entirely in your browser. Your exports are parsed locally, never uploaded, and never written to browser storage: refresh the page and the data is gone. The only things stored are your theme and language preferences. A session can be saved to a file you keep.
 
 ## Features
 
-- **Format detection** -- Automatically identifies RVTools (.xlsx) and LiveOptics (.xlsx/.csv) exports
-- **43 classification rules** -- Pattern-based VM workload classification (SQL, Oracle, VDI, SAP, and more)
-- **DRR prediction** -- Maps workload categories to Dell PowerStore data reduction ratios
-- **Interactive review** -- AG Grid table with inline editing and multi-workload dialog
-- **PDF report** -- One-page branded sizing report with capacity breakdown
+- **Upload**: RVTools `.xlsx`, LiveOptics `.xlsx`/`.csv`/`.zip`, or both merged.
+- **Review**: VM by VM, sorted by capacity, with rule provenance, per-VM workload and DRR overrides, and a "% reviewed" progress bar.
+- **Scope**: filter by datacenter and cluster.
+- **Concerns**: health checks with remediation hints and CSV export.
+- **Layout**: three datastore strategies with a recommendation.
+- **Export**: PowerPoint deck and Excel workbook, with an optional customer logo and a deck language.
+- **Session file**: save and restore your work as JSON.
+- **Languages**: French (primary), English, German, Italian.
+
+## Local development
+
+```bash
+npm ci
+npm run dev
+```
+
+Full gate:
+
+```bash
+npm run typecheck && npx @biomejs/biome check . && npm run test:coverage && npm run build && npm run check:bundle-size && npm run check:supply-chain
+```
 
 ## Documentation
 
-Full documentation: [https://fjacquet.github.io/store-predict/](https://fjacquet.github.io/store-predict/)
+<https://fjacquet.github.io/store-predict/docs/>
 
 ## License
 

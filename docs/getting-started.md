@@ -1,65 +1,45 @@
 # Getting Started
 
-## Docker Quickstart
+## Use the app
 
-The fastest way to run StorePredict:
+Open <https://fjacquet.github.io/store-predict/>. There is nothing to install: your files are processed in the browser and never leave it.
 
-```bash
-docker compose up --build
-```
+## Supported file formats
 
-Open your browser at [http://localhost:8080](http://localhost:8080).
+| Format | Extension | Source |
+|--------|-----------|--------|
+| RVTools | `.xlsx` | vInfo (plus vPartition / vDisk when present) |
+| LiveOptics | `.xlsx`, `.csv`, `.zip` bundle | VMs, VM disks, VM performance |
+| Session file | `.json` | Saved from a previous StorePredict v12 session |
 
-### Environment Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `STORAGE_SECRET` | (auto-generated) | Secret key for session storage. Set this in production for persistent sessions. |
-
-## Local Development
-
-### Prerequisites
-
-- Python 3.11+
-- [uv](https://docs.astral.sh/uv/) package manager
-
-### Setup
-
-```bash
-uv venv .venv
-source .venv/bin/activate
-uv pip install -e ".[dev]"
-```
-
-### Run the Application
-
-```bash
-python -m store_predict.main
-```
-
-The app starts at [http://localhost:8080](http://localhost:8080).
-
-## Running Tests
-
-```bash
-pytest                  # All tests
-pytest --cov=store_predict  # With coverage
-ruff check .            # Lint
-mypy src/               # Type check
-```
-
-## Supported File Formats
-
-StorePredict accepts VMware workload exports in these formats:
-
-| Format | Extension | Source Tab/Sheet |
-|--------|-----------|-----------------|
-| RVTools | `.xlsx` | vInfo |
-| LiveOptics | `.xlsx` | VMs |
-| LiveOptics | `.csv` | VMs export |
+You can load one RVTools and one LiveOptics file together; they are merged. Python session archives from v11 cannot be restored.
 
 ## Workflow
 
-1. **Upload** -- Drag and drop or select a file on the Upload page.
-2. **Review** -- Inspect auto-classified VMs, adjust workload types if needed.
-3. **Report** -- View sizing summary and download the PDF report.
+1. **Upload**: drop one or two exports, or a session file.
+2. **Review**: check each VM's workload and DRR, largest capacity first.
+3. **Scope**: limit the sizing to selected datacenters and clusters.
+4. **Concerns** and **Layout**: read the health findings and compare datastore strategies.
+5. **Export**: download the PPTX deck and XLSX workbook.
+
+See the [User Guide](user-guide/index.md) for each screen.
+
+## Run locally
+
+Requires Node 24 or later.
+
+```bash
+npm ci
+npm run dev
+```
+
+## Quality gate
+
+```bash
+npm run typecheck
+npx @biomejs/biome check .
+npm run test:coverage
+npm run build
+npm run check:bundle-size
+npm run check:supply-chain
+```

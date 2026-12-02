@@ -4,34 +4,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-StorePredict is a full-Python web tool for  pre-sales engineers. It analyzes VMware workload exports (RVTools .xlsx, LiveOptics .xlsx/.csv) to predict Data Reduction Ratios (DRR) on Dell PowerStore arrays. Users upload a file, review auto-classified VMs, adjust workload types, and export a one-page PDF sizing report.
+StorePredict is a browser-only web app for pre-sales engineers. It analyzes VMware workload exports (RVTools .xlsx, LiveOptics .xlsx/.csv/.zip) to predict Data Reduction Ratios (DRR) on Dell PowerStore arrays. Users upload a file, review auto-classified VMs one by one, adjust workloads, and export a PPTX deck and XLSX workbook. Live at <https://fjacquet.github.io/store-predict/> (docs under `/docs/`). Version 12; the Python/NiceGUI app was removed (ADR-089).
 
 ## Tech Stack
 
-- **UI:** NiceGUI with Tailwind CSS
-- **Data processing:** pandas, openpyxl
-- **PDF generation:** ReportLab (Platypus + Vera fonts)
-- **Testing:** pytest
-- **Linting/Formatting:** ruff, mypy
-- **Deployment:** Docker Compose (single container)
-- **Documentation:** MkDocs, deployed via GitHub Actions to GitHub Pages
+- **UI:** React 19, TypeScript strict, Vite, Tailwind v4, Zustand, react-i18next
+- **Data:** SheetJS (worker only), fflate, Zod at the parser boundary
+- **Charts/Export:** ECharts (SVG), pptxgenjs-plus, SheetJS
+- **Testing:** Vitest + Testing Library (engines coverage gate >= 75 %)
+- **Lint/Format:** Biome
+- **Hosting:** GitHub Pages (app at root, MkDocs under `/docs/`)
 
 ## CRITICAL: Always use RTK prefix
 
-**All shell commands MUST be prefixed with `rtk`** for token optimization. This applies to ALL agents, subagents, and executors — no exceptions.
+**All shell commands MUST be prefixed with `rtk`** for token optimization. This applies to ALL agents, subagents, and executors, no exceptions.
 
 ```bash
-# ✅ Correct
+# Correct
 rtk git status
-rtk pytest
-rtk ruff check .
-rtk mypy src/
-rtk docker compose up --build
+rtk npm run test:run
 
-# ❌ Wrong (never use bare commands)
+# Wrong (never use bare commands)
 git status
-pytest
-ruff check .
+npm run test:run
 ```
 
 Even in command chains: `rtk git add file && rtk git commit -m "msg"`
@@ -39,121 +34,76 @@ Even in command chains: `rtk git add file && rtk git commit -m "msg"`
 ## Commands
 
 ```bash
-# Development (.venv is always pre-activated — no need to source it)
-uv pip install -e ".[dev]"
-python -m store_predict.main          # Run the app
-
-# Quality
-rtk ruff check .                      # Lint
-rtk ruff format .                     # Format
-rtk mypy src/                         # Type check
-
-# Testing
-rtk pytest                            # All tests
-rtk pytest tests/test_classifier.py -k "test_sql_detection"  # Single test
-rtk pytest --cov=store_predict        # With coverage
-# 158+ tests across: ingestion, classification, calculation, PDF, i18n, validation, performance, log sanitization
-
-# Docker
-rtk docker compose up --build         # Run in container
+npm ci
+npm run dev                  # Run the app
+npm run typecheck
+npx @biomejs/biome check .   # Lint + format check
+npm run test:run             # Tests
+npm run test:coverage        # Tests with the engines coverage gate
+npm run build
+npm run check:bundle-size
+npm run check:supply-chain
 
 # Docs
-mkdocs serve                          # Local docs preview
-mkdocs build                          # Build docs
+uvx --with-requirements docs/requirements.txt mkdocs build --strict
 ```
+
+Full gate: `npm run typecheck && npx @biomejs/biome check . && npm run test:coverage && npm run build && npm run check:bundle-size && npm run check:supply-chain`.
 
 ## Architecture
 
-### Pipeline (3 stages)
+### Pipeline
 
-1. **Ingestion** — Parse uploaded file, detect format (RVTools vs LiveOptics), extract VM list with storage metrics
-2. **Classification** — Match each VM to a workload category using rules-based pattern matching on VM Name + OS field
-3. **Calculation** — Apply DRR coefficients, compute `Required Capacity = Provisioned / DRR`
+1. **Ingestion**: parse uploads in a Web Worker, detect format by content, merge RVTools + LiveOptics.
+2. **Classification**: rules on VM name, OS, description and folder; OS-fallback rules; otherwise `Unclassified`.
+3. **Calculation**: `Required Capacity = Provisioned / DRR`.
 
-### Security & Validation
+### Layout
 
-- `pipeline/validation.py` — Server-side file validation (extension + magic bytes)
-- `logging_config.py` — Logger setup; NEVER log DataFrame contents or VM names
-- Session isolation via `app.storage.tab` (tab-scoped, not global)
+- `src/engines/`: pure engines, no React/DOM/Zustand imports.
+  - `parser/` (parsers, zip, merge), `classify/` (rules + Python->JS regex translation), `sizing/` (DRR table, effective DRR, calculate).
+  - `health/`: `healthChecks.ts` and localized concerns CSV `concernsCsv.ts`; UI in `src/app/concerns/`.
+  - `layout/`: placement (`layout.ts`), IOPS defaults (`iops.ts`), recommendation and constraint validation (`models.ts`); UI in `src/app/layout/`.
+  - `session/sessionFile.ts`: `serializeSession`/`parseSession` (zod); UI in `src/app/SessionButtons.tsx`.
+  - `export/`: `model.ts` (ExportModel from the same view the screens use), `pptx/` (pptxgenjs-plus, import confined here), `xlsx/`; labels pre-translated via `src/app/export/exportStrings.ts`.
+- `src/store/sessionStore.ts`: Zustand store (rows, overrides, settings, scope, view); `loadRows`/`restoreSession` replace everything.
+- `src/hooks/useSizingView.ts`: the only `useMemo`; derives verdicts, in-scope rows, summary and KPIs from store inputs. `useIngest` and `useExport` drive the workers.
+- `src/worker/`: `parser.worker.ts` (the only SheetJS importer, with `export.worker.ts`), pure `handleParse.ts` and `handleExport.ts`.
+- `src/data/`: `rules.json`, `DRR.csv`, `IOPS.csv`, hand-edited source of truth (reference data, not hardcoded in logic).
 
-### Type Checking
+### Privacy rules
 
-- `pyrightconfig.json` at root: `include: ["src"]`, `venvPath: "."`, `venv: ".venv"`, `reportMissingModuleSource: false`
-- The `i18n` package has no `py.typed` — `reportMissingModuleSource: false` suppresses false positives
-
-### PDF Testing Gotcha
-
-- ReportLab uses CIDFont/FlateDecode encoding — text strings are NOT searchable in raw PDF bytes
-- To test locale-specific PDF content, compare FR output ≠ EN output bytes, not string presence
-
-### Documentation
-
-- MkDocs site: `docs/` with Material theme, Mermaid diagrams via `pymdownx.superfences`
-- CHANGELOG.md at project root, symlinked into `docs/changelog.md` for MkDocs
-- Research pages in `docs/research/` (one per phase)
-- 44 ADRs in `docs/adr/` — add new ones as `docs/adr/{NNN}-slug.md` and update `docs/adr/index.md`
-- GitHub Actions: `.github/workflows/ci.yml` (lint/test), `.github/workflows/docs.yml` (Pages deploy)
-
-### Docker Production
-
-- `STORAGE_SECRET` read from env var (`os.environ.get`), not hardcoded
-- `.dockerignore` excludes `.venv/`, `.git/`, `tests/`, `docs/`
-- `HEALTHCHECK` directive on port 8080
+- Customer data never leaves the browser. `src/privacy/fetchGuard.ts` blocks network calls; the CSP in `index.html` keeps `connect-src 'self'`.
+- Only `storepredict-theme` and `storepredict-lang` may be written to `localStorage`. Never persist dataset rows (no localStorage, sessionStorage or IndexedDB).
+- The session is saved only as a user-downloaded JSON file. The customer logo is not persisted.
 
 ### Key Data Formats
 
-- **RVTools .xlsx:** vInfo tab — columns: VM Name, OS according to VMware Tools, Provisioned MiB, In Use MiB
-- **LiveOptics .xlsx:** VMs tab — columns: VM Name, VM OS, Virtual Disk Size (MiB), Guest VM Disk Capacity/Used (MiB)
-- **LiveOptics .csv:** Same data as xlsx VMs tab
-- **DRR reference:** `samples/DRR.csv` — semicolon-delimited, columns: Workload Category, Application/Use case, Data Reduction Ratio
-
-### Classification Rules
-
-Pattern matching on VM Name and OS field maps VMs to workload categories from DRR.csv. Examples:
-
-- "SQL", "MSSQL" → Database/Microsoft SQL (DRR: 5)
-- "Oracle", "ORA" → Database/Oracle (DRR: 5)
-- "VDI", "Desktop" → VDI category (DRR: 1-8 depending on clone type)
-- "SAP", "HANA" → Database/SAP (DRR: 2-5)
-- Windows Server without DB signals → Virtual Machines (DRR: 5)
-- Unmatched → Unknown Reducible (DRR: 5)
+- **RVTools .xlsx:** vInfo tab (plus vPartition/vDisk for guest-level capacity, ADR-088).
+- **LiveOptics .xlsx/.csv/.zip:** VMs, VM disks, VM performance.
+- **DRR reference:** `src/data/DRR.csv`, semicolon-delimited: Workload Category, Application/Use case, Data Reduction Ratio.
 
 ### Multi-Workload DRR
 
-When a VM has multiple workload types selected, use the **lowest (most conservative)** DRR among them. Pre-sales needs defensible sizing numbers.
+A VM with several workloads uses the **lowest (most conservative)** DRR; a typed manual DRR wins over all. Pre-sales needs defensible sizing numbers.
 
-## v12 rewrite in progress (branch `feat/v12-typescript-rewrite`)
+### Documentation
 
-Browser-only TypeScript rewrite at the repo root. The Python app, Docker and parity oracle are removed; `rules.json`, `DRR.csv` and `IOPS.csv` in `src/data/` are now the source of truth, edited by hand.
-
-- `src/engines/` — pure engines: `parser/` (parsers, merge), `classify/` (rules + Python->JS regex translation), `sizing/` (DRR table, effective DRR, calculate). No React/DOM imports.
-- `src/data/rules.json` and `DRR.csv` — generated/copied from Python; regenerate rules with `.venv/bin/python scripts/export_rules.py` (must be deterministic: no git diff).
-- `web/golden/` (untracked leftover) — Python-produced golden outputs, gitignored; `.venv/bin/python scripts/export_golden.py` (local only, needs `samples/`).
-- Parity suite `src/__tests__/parity.test.ts` compares TS vs golden; it skips when `samples/` is absent.
-- Commands: `npm run dev | npm run typecheck | npm run test:run`; lint with `npx @biomejs/biome check .`.
-- `src/store/sessionStore.ts` — Zustand store: rows, overrides, settings, scope, view; `loadRows`/`restoreSession` replace everything (P2-1).
-- `src/hooks/useSizingView.ts` — the only `useMemo`: derives verdicts, in-scope rows, summary and KPIs from store inputs.
-- `src/worker/` — `parser.worker.ts` (SheetJS importer, with `export.worker.ts`) and pure `handleParse.ts`; `useIngest` posts files to it.
-- `src/engines/health/` — health checks (`healthChecks.ts`) and localized concerns CSV (`concernsCsv.ts`); UI in `src/app/concerns/`.
-- `src/engines/layout/` — datastore placement (`layout.ts`), IOPS defaults, strategy recommendation and constraint validation (`models.ts`); UI in `src/app/layout/`.
-- `src/engines/session/sessionFile.ts` — `serializeSession`/`parseSession` (zod); UI in `src/app/SessionButtons.tsx`.
-- `src/engines/export/` — `model.ts` (ExportModel from the same view the screens use), `pptx/` (pptxgenjs-plus, import confined here) and `xlsx/` builders; labels pre-translated via `app/export/exportStrings.ts`.
-- `src/worker/export.worker.ts` + pure `handleExport.ts` build the files off-thread; `src/hooks/useExport.ts` drives them; UI in `src/app/export/`.
-- Full gate: `npm run typecheck && npx @biomejs/biome check . && npm run test:coverage && npm run build && npm run check:bundle-size && npm run check:supply-chain`.
+- MkDocs site in `docs/` (Material theme, Mermaid via `pymdownx.superfences`); deployed with the app by `.github/workflows/pages.yml`.
+- `CHANGELOG.md` at the root, symlinked as `docs/changelog.md`.
+- ADRs in `docs/adr/`: add `docs/adr/{NNN}-slug.md` and update `docs/adr/index.md`. Latest is 089.
+- Planning docs live in `.planning/` and `docs/superpowers/`.
 
 ## Conventions
 
-- All user-facing strings must go through `t()` from `store_predict.i18n` — French is primary locale (`'fr'`)
-- New i18n keys go in both `src/store_predict/i18n/locales/en.yaml` and `fr.yaml`
-- Avoid loop variable named `t` — it shadows the `t()` import; use `wt` or another name
-- DRR table is reference data loaded from CSV, not hardcoded — users may need to update ratios
-- Sample data in `samples/` is real customer data — never commit additional customer data without anonymization
-- Planning docs live in `.planning/` and are tracked in git
-- Tests use real objects, fixtures, and sample data — never use `unittest.mock`
+- All user-facing strings go through react-i18next. Four locales (`en`, `fr`, `de`, `it`), French primary. JSON in `src/i18n/locales/<lang>/*.json`; the key-parity test (`src/i18n/keyParity.test.ts`) fails on a missing key.
+- `useMemo` only in `src/hooks/useSizingView.ts` (enforced by `src/hooks/noUseMemo.test.ts`).
+- Engines stay pure; SheetJS is imported only in the parser/export workers.
+- `samples/` holds real customer data and is gitignored: never open it in docs, never commit it or anything derived from it.
+- Tests use real objects and synthetic fixtures; never `vi.mock`.
 
 ---
 
-<!-- rtk-instructions v2 -->
 # RTK (Rust Token Killer) - Token-Optimized Commands
 
 ## Golden Rule
