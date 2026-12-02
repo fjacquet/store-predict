@@ -10,5 +10,29 @@
   "total_vms": "VM totali",
   "total_provisioned": "Totale di provisioning",
   "avg_drr": "DRR medio",
-  "required_capacity": "Capacità richiesta"
+  "required_capacity": "Capacità richiesta",
+  "kpi": {
+    "provisioned": "Provisionato",
+    "required": "Richiesto",
+    "unclassified": "Non classificato",
+    "reviewed": "Verificato",
+    "vms_one": "{{count}} VM",
+    "vms_other": "{{count}} VM",
+    "effective": "effettivo {{ratio}}",
+    "at": "@ {{ratio}} ipotizzato",
+    "of_capacity": "della capacità"
+  },
+  "settings": {
+    "storage_model": "Modello di storage",
+    "model_powerstore": "PowerStore",
+    "model_powerflex": "PowerFlex",
+    "model_powervault": "PowerVault",
+    "unclassified_drr": "DRR non classificato",
+    "datacenters": "Datacenter",
+    "clusters": "Cluster",
+    "scope_hint": "Nessuna selezione = tutti."
+  },
+  "chart": {
+    "title": "Capacità richiesta per carico di lavoro"
+  }
 }

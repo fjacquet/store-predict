@@ -10,5 +10,29 @@
   "total_vms": "VMs gesamt",
   "total_provisioned": "Gesamt bereitgestellt",
   "avg_drr": "Ø DRR",
-  "required_capacity": "Erforderliche Kapazität"
+  "required_capacity": "Erforderliche Kapazität",
+  "kpi": {
+    "provisioned": "Bereitgestellt",
+    "required": "Erforderlich",
+    "unclassified": "Nicht klassifiziert",
+    "reviewed": "Geprüft",
+    "vms_one": "{{count}} VM",
+    "vms_other": "{{count}} VMs",
+    "effective": "effektiv {{ratio}}",
+    "at": "@ {{ratio}} angenommen",
+    "of_capacity": "der Kapazität"
+  },
+  "settings": {
+    "storage_model": "Speichermodell",
+    "model_powerstore": "PowerStore",
+    "model_powerflex": "PowerFlex",
+    "model_powervault": "PowerVault",
+    "unclassified_drr": "DRR nicht klassifiziert",
+    "datacenters": "Rechenzentren",
+    "clusters": "Cluster",
+    "scope_hint": "Keine Auswahl = alle."
+  },
+  "chart": {
+    "title": "Erforderliche Kapazität pro Workload"
+  }
 }

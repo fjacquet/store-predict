@@ -1,6 +1,12 @@
+import { lazy, Suspense } from 'react'
 import { AppShell } from './app/AppShell'
 import { UploadView } from './app/UploadView'
 import { useSessionStore } from './store/sessionStore'
+
+// Lazy: keeps ECharts out of the initial chunk (and gives the bundle gate its own chunk to measure).
+const ReviewView = lazy(() =>
+  import('./app/review/ReviewView').then((m) => ({ default: m.ReviewView })),
+)
 
 export default function App() {
   const view = useSessionStore((s) => s.view)
@@ -9,6 +15,11 @@ export default function App() {
   return (
     <AppShell view={view} onNavigate={setView} projectName={projectName}>
       {view === 'upload' ? <UploadView /> : null}
+      {view === 'review' ? (
+        <Suspense fallback={null}>
+          <ReviewView />
+        </Suspense>
+      ) : null}
     </AppShell>
   )
 }
