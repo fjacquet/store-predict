@@ -1,0 +1,121 @@
+{
+  "report_title": "Rapport de dimensionnement StorePredict",
+  "deck": {
+    "exec_summary": "Synthèse",
+    "drr_story": "Réduction des données",
+    "workload_mix": "Répartition des charges",
+    "breakdown": "Détail par charge de travail",
+    "recommendation": "Recommandation",
+    "health": "Résumé des contrôles de santé",
+    "layout": "Recommandations de disposition des datastores",
+    "appendix": "Annexe",
+    "footer_generated": "Généré le"
+  },
+  "kpi": {
+    "total_vms": "Total VMs",
+    "total_provisioned": "Total provisionné",
+    "total_in_use": "Total utilisé",
+    "required_capacity": "Capacité requise",
+    "avg_drr": "DRR moyen",
+    "weighted_drr": "DRR moyen pondéré",
+    "provisioned": "Provisionné",
+    "required": "Requis",
+    "unclassified": "Non classifié",
+    "reviewed": "Revu",
+    "ignored_vms": "VMs ignorées",
+    "storage_model": "Modèle de stockage",
+    "unclassified_drr": "DRR non classifié"
+  },
+  "model": {
+    "powerstore": "Dell PowerStore",
+    "powerflex": "Dell PowerFlex",
+    "powervault": "Dell PowerVault"
+  },
+  "table": {
+    "category": "Catégorie",
+    "subcategory": "Sous-catégorie",
+    "vms": "VMs",
+    "provisioned_gib": "Provisionné (Gio)",
+    "in_use_gib": "Utilisé (Gio)",
+    "avg_drr": "DRR moyen",
+    "required_gib": "Requis (Gio)",
+    "total": "TOTAL",
+    "vm_name": "Nom de la VM",
+    "os": "Système",
+    "datacenter": "Datacenter",
+    "cluster": "Cluster",
+    "workload": "Charge de travail",
+    "provenance": "Classification",
+    "rule": "Règle",
+    "drr": "DRR",
+    "peak_iops": "IOPS de pointe",
+    "reviewed": "Revu",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "provenance": {
+    "rule": "Règle",
+    "os_fallback": "Repli sur l'OS",
+    "manual": "Manuel",
+    "unclassified": "Non classifié"
+  },
+  "severity": {
+    "critical": "Critique",
+    "warning": "Avertissement",
+    "info": "Information"
+  },
+  "findings": {
+    "finding": "Problème",
+    "severity": "Sévérité",
+    "affected_vms": "VMs affectées",
+    "detail": "Détail",
+    "cluster": "Cluster",
+    "remediation": "Remédiation",
+    "none": "Aucun problème détecté."
+  },
+  "strategy": {
+    "consolidation": "Consolidation",
+    "performance": "Performance",
+    "uniform": "Uniforme",
+    "recommended": "Recommandée"
+  },
+  "ds": {
+    "name": "Datastore",
+    "vms": "VMs",
+    "raw_cap": "Capacité brute",
+    "used": "Utilisé",
+    "util": "Utilisation %",
+    "iops": "IOPS",
+    "workloads": "Types de charge"
+  },
+  "layout": {
+    "metric": "Métrique",
+    "value": "Valeur",
+    "ds_count": "Datastores",
+    "avg_util": "Utilisation moyenne %",
+    "iops_headroom": "Marge d'IOPS %",
+    "no_perf_note": "IOPS supposées (50 par VM) — à titre indicatif"
+  },
+  "sheet": {
+    "summary": "Résumé",
+    "breakdown": "Répartition",
+    "vm_detail": "Détail VMs",
+    "layout": "Recommandations de disposition",
+    "findings": "Problèmes détectés",
+    "metric": "Métrique",
+    "value": "Valeur"
+  },
+  "screen": {
+    "title": "Export",
+    "language": "Langue du rapport",
+    "project": "Nom du projet",
+    "logo": "Logo de l'entreprise (PNG ou JPEG, facultatif)",
+    "logo_invalid": "Le logo doit être une image PNG ou JPEG.",
+    "download_pptx": "Télécharger PowerPoint",
+    "download_xlsx": "Télécharger Excel",
+    "generating": "Génération en cours…",
+    "error": "L'export a échoué.",
+    "empty": "Aucune donnée à exporter.",
+    "local_only": "Les fichiers sont générés dans votre navigateur ; rien n'est envoyé."
+  }
+}

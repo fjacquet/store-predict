@@ -7,7 +7,7 @@ import type { Verdict } from '../classify/classify'
 import { calculate } from './calculate'
 import { parseDrrCsv } from './drrTable'
 import { defaultSettings, type VmOverride } from './effectiveDrr'
-import { displayCategory, isReviewed, reviewKpis } from './review'
+import { displayCategory, displaySubcategory, isReviewed, reviewKpis } from './review'
 
 const table = parseDrrCsv(readFileSync(resolve(__dirname, '../../data/DRR.csv'), 'utf8'))
 const s = defaultSettings(table)
@@ -32,6 +32,14 @@ describe('displayCategory', () => {
   it('display_category_without_override_is_verdict', () => {
     expect(displayCategory(vRule, undefined, table)).toBe('Database')
     expect(displayCategory(vUnc, { workloads: [] }, table)).toBe('Unknown (Reducible)')
+  })
+})
+
+describe('displaySubcategory', () => {
+  it('uses_lowest_drr_workload_else_verdict', () => {
+    const file = { category: 'File', subcategory: 'General Purpose' }
+    expect(displaySubcategory(vRule, { workloads: [file, db2] }, table)).toBe('DB2')
+    expect(displaySubcategory(vRule, undefined, table)).toBe('Oracle')
   })
 })
 

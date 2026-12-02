@@ -1,0 +1,121 @@
+{
+  "report_title": "Report di dimensionamento StorePredict",
+  "deck": {
+    "exec_summary": "Sintesi",
+    "drr_story": "Riduzione dei dati",
+    "workload_mix": "Distribuzione dei carichi",
+    "breakdown": "Dettaglio per carico di lavoro",
+    "recommendation": "Raccomandazione",
+    "health": "Riepilogo dei controlli di salute",
+    "layout": "Raccomandazioni per il layout dei datastore",
+    "appendix": "Appendice",
+    "footer_generated": "Generato il"
+  },
+  "kpi": {
+    "total_vms": "Totale VM",
+    "total_provisioned": "Totale allocato",
+    "total_in_use": "Totale in uso",
+    "required_capacity": "Capacità richiesta",
+    "avg_drr": "DRR medio",
+    "weighted_drr": "DRR medio ponderato",
+    "provisioned": "Provisionato",
+    "required": "Richiesto",
+    "unclassified": "Non classificato",
+    "reviewed": "Rivisto",
+    "ignored_vms": "VM ignorate",
+    "storage_model": "Modello di storage",
+    "unclassified_drr": "DRR non classificato"
+  },
+  "model": {
+    "powerstore": "Dell PowerStore",
+    "powerflex": "Dell PowerFlex",
+    "powervault": "Dell PowerVault"
+  },
+  "table": {
+    "category": "Categoria",
+    "subcategory": "Sottocategoria",
+    "vms": "VM",
+    "provisioned_gib": "Allocato (GiB)",
+    "in_use_gib": "In uso (GiB)",
+    "avg_drr": "DRR medio",
+    "required_gib": "Richiesto (GiB)",
+    "total": "TOTALE",
+    "vm_name": "Nome VM",
+    "os": "Sistema operativo",
+    "datacenter": "Datacenter",
+    "cluster": "Cluster",
+    "workload": "Carico di lavoro",
+    "provenance": "Classificazione",
+    "rule": "Regola",
+    "drr": "DRR",
+    "peak_iops": "IOPS di picco",
+    "reviewed": "Rivisto",
+    "yes": "Sì",
+    "no": "No"
+  },
+  "provenance": {
+    "rule": "Regola",
+    "os_fallback": "Ripiego sul SO",
+    "manual": "Manuale",
+    "unclassified": "Non classificato"
+  },
+  "severity": {
+    "critical": "Critico",
+    "warning": "Avviso",
+    "info": "Informazione"
+  },
+  "findings": {
+    "finding": "Problema",
+    "severity": "Gravità",
+    "affected_vms": "VM interessate",
+    "detail": "Dettaglio",
+    "cluster": "Cluster",
+    "remediation": "Rimedio",
+    "none": "Nessun problema rilevato."
+  },
+  "strategy": {
+    "consolidation": "Consolidamento",
+    "performance": "Performance",
+    "uniform": "Uniforme",
+    "recommended": "Consigliata"
+  },
+  "ds": {
+    "name": "Datastore",
+    "vms": "VM",
+    "raw_cap": "Capacità grezza",
+    "used": "Utilizzato",
+    "util": "Utilizzo %",
+    "iops": "IOPS",
+    "workloads": "Tipi di carico"
+  },
+  "layout": {
+    "metric": "Metrica",
+    "value": "Valore",
+    "ds_count": "Datastore",
+    "avg_util": "Utilizzo medio %",
+    "iops_headroom": "Margine IOPS %",
+    "no_perf_note": "IOPS ipotizzate (50 per VM) — indicativo"
+  },
+  "sheet": {
+    "summary": "Riepilogo",
+    "breakdown": "Ripartizione",
+    "vm_detail": "Dettaglio VM",
+    "layout": "Raccomandazioni layout",
+    "findings": "Problemi rilevati",
+    "metric": "Metrica",
+    "value": "Valore"
+  },
+  "screen": {
+    "title": "Esporta",
+    "language": "Lingua del report",
+    "project": "Nome del progetto",
+    "logo": "Logo aziendale (PNG o JPEG, facoltativo)",
+    "logo_invalid": "Il logo deve essere un'immagine PNG o JPEG.",
+    "download_pptx": "Scarica PowerPoint",
+    "download_xlsx": "Scarica Excel",
+    "generating": "Generazione in corso…",
+    "error": "Esportazione non riuscita.",
+    "empty": "Nessun dato da esportare.",
+    "local_only": "I file vengono generati nel browser; nulla viene caricato."
+  }
+}

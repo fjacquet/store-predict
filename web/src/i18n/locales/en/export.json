@@ -1,0 +1,121 @@
+{
+  "report_title": "StorePredict Sizing Report",
+  "deck": {
+    "exec_summary": "Executive Summary",
+    "drr_story": "Data Reduction",
+    "workload_mix": "Workload Mix",
+    "breakdown": "Workload Breakdown",
+    "recommendation": "Recommendation",
+    "health": "Health Check Summary",
+    "layout": "Datastore Layout Recommendations",
+    "appendix": "Appendix",
+    "footer_generated": "Generated"
+  },
+  "kpi": {
+    "total_vms": "Total VMs",
+    "total_provisioned": "Total Provisioned",
+    "total_in_use": "Total In Use",
+    "required_capacity": "Required Capacity",
+    "avg_drr": "Avg DRR",
+    "weighted_drr": "Weighted Avg DRR",
+    "provisioned": "Provisioned",
+    "required": "Required",
+    "unclassified": "Unclassified",
+    "reviewed": "Reviewed",
+    "ignored_vms": "Ignored VMs",
+    "storage_model": "Storage model",
+    "unclassified_drr": "Unclassified DRR"
+  },
+  "model": {
+    "powerstore": "Dell PowerStore",
+    "powerflex": "Dell PowerFlex",
+    "powervault": "Dell PowerVault"
+  },
+  "table": {
+    "category": "Category",
+    "subcategory": "Subcategory",
+    "vms": "VMs",
+    "provisioned_gib": "Provisioned (GiB)",
+    "in_use_gib": "In Use (GiB)",
+    "avg_drr": "Avg DRR",
+    "required_gib": "Required (GiB)",
+    "total": "TOTAL",
+    "vm_name": "VM Name",
+    "os": "OS",
+    "datacenter": "Datacenter",
+    "cluster": "Cluster",
+    "workload": "Workload",
+    "provenance": "Classification",
+    "rule": "Rule",
+    "drr": "DRR",
+    "peak_iops": "Peak IOPS",
+    "reviewed": "Reviewed",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "provenance": {
+    "rule": "Rule",
+    "os_fallback": "OS fallback",
+    "manual": "Manual",
+    "unclassified": "Unclassified"
+  },
+  "severity": {
+    "critical": "Critical",
+    "warning": "Warning",
+    "info": "Info"
+  },
+  "findings": {
+    "finding": "Finding",
+    "severity": "Severity",
+    "affected_vms": "Affected VMs",
+    "detail": "Detail",
+    "cluster": "Cluster",
+    "remediation": "Remediation",
+    "none": "No findings."
+  },
+  "strategy": {
+    "consolidation": "Consolidation",
+    "performance": "Performance",
+    "uniform": "Uniform",
+    "recommended": "Recommended"
+  },
+  "ds": {
+    "name": "Datastore",
+    "vms": "VMs",
+    "raw_cap": "Raw Capacity",
+    "used": "Used",
+    "util": "Utilization %",
+    "iops": "IOPS",
+    "workloads": "Workload Types"
+  },
+  "layout": {
+    "metric": "Metric",
+    "value": "Value",
+    "ds_count": "Datastores",
+    "avg_util": "Average utilization %",
+    "iops_headroom": "IOPS headroom %",
+    "no_perf_note": "IOPS assumed (50 per VM) — indicative"
+  },
+  "sheet": {
+    "summary": "Summary",
+    "breakdown": "Workload Breakdown",
+    "vm_detail": "VM Detail",
+    "layout": "Layout Recommendations",
+    "findings": "Findings",
+    "metric": "Metric",
+    "value": "Value"
+  },
+  "screen": {
+    "title": "Export",
+    "language": "Report language",
+    "project": "Project name",
+    "logo": "Company logo (PNG or JPEG, optional)",
+    "logo_invalid": "Logo must be a PNG or JPEG image.",
+    "download_pptx": "Download PowerPoint",
+    "download_xlsx": "Download Excel",
+    "generating": "Generating…",
+    "error": "Export failed.",
+    "empty": "No data to export.",
+    "local_only": "Files are generated in your browser; nothing is uploaded."
+  }
+}

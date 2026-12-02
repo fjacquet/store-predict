@@ -3,18 +3,20 @@ import type { SizingSummary } from './calculate'
 import type { DrrTable } from './drrTable'
 import type { VmOverride } from './effectiveDrr'
 
-// P2-3: category of the lowest-DRR override workload (ties: first), else the verdict's.
-export function displayCategory(
-  verdict: Verdict,
-  override: VmOverride | undefined,
-  table: DrrTable,
-): string {
+// P2-3: the lowest-DRR override workload (ties: first), else the verdict's.
+function displayWorkload(verdict: Verdict, override: VmOverride | undefined, table: DrrTable) {
   const ws = override?.workloads
-  if (!ws?.length) return verdict.category
+  if (!ws?.length) return verdict
   let best = ws[0] as (typeof ws)[number]
   for (const w of ws) if (table.ratio(w) < table.ratio(best)) best = w
-  return best.category
+  return best
 }
+
+export const displayCategory = (v: Verdict, o: VmOverride | undefined, t: DrrTable): string =>
+  displayWorkload(v, o, t).category
+
+export const displaySubcategory = (v: Verdict, o: VmOverride | undefined, t: DrrTable): string =>
+  displayWorkload(v, o, t).subcategory
 
 // Reviewed semantics (P2-R7): ignoring IS a review decision, but ignored VMs are out of scope for
 // every KPI (absent from the summary: neither numerator nor denominator). Confirming an
