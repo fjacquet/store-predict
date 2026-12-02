@@ -59,7 +59,7 @@ export function StrategyComparison({
                         {t('recommended')}
                       </span>
                     )}
-                    <div className="text-xs font-normal text-slate-500">
+                    <div className="text-xs font-normal text-slate-600 dark:text-slate-400">
                       {t(`strategy.${p.strategy}_desc`)}
                     </div>
                   </th>

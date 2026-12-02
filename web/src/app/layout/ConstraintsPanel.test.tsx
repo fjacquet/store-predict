@@ -61,4 +61,11 @@ describe('ConstraintsPanel', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true')
     expect(c()).toEqual(DEFAULT_CONSTRAINTS)
   })
+
+  it('each_field_describes_its_valid_range', () => {
+    render(<ConstraintsPanel />)
+    const box = screen.getByRole('textbox', { name: /max vms per datastore/i })
+    const hint = document.getElementById(box.getAttribute('aria-describedby') as string)
+    expect(hint).toHaveTextContent(/1 to 500/)
+  })
 })

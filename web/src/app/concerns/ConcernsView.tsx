@@ -1,12 +1,18 @@
 import { useTranslation } from 'react-i18next'
 import { concernsCsv, concernsFileName, detailParams } from '@/engines/health/concernsCsv'
-import type { Severity } from '@/engines/health/healthChecks'
-import { useSizingView } from '@/hooks/useSizingView'
+import { NO_CLUSTER, type Severity } from '@/engines/health/healthChecks'
+import { useHealthView, useSizingView } from '@/hooks/useSizingView'
 import { useSessionStore } from '@/store/sessionStore'
 
 const SEVERITIES: ReadonlyArray<Severity> = ['critical', 'warning', 'info']
 const CARD =
   'rounded-[10px] p-3 shadow-[0_6px_18px_rgba(0,0,0,.45),inset_0_1px_0_rgba(255,255,255,.12)] bg-gradient-to-b from-white/10 to-white/[.03]'
+const HEADING: Record<Severity, string> = {
+  critical: 'text-red-700 dark:text-red-400',
+  warning: 'text-amber-700 dark:text-accent-500',
+  info: 'text-sky-800 dark:text-ice',
+}
+// Accent tokens are for the dark KPI panel only.
 const ACCENT: Record<Severity, string> = {
   critical: 'text-red-400',
   warning: 'text-accent-500',
@@ -18,7 +24,8 @@ export function ConcernsView() {
   const hasRows = useSessionStore((s) => s.rows !== null)
   const projectName = useSessionStore((s) => s.projectName)
   const setView = useSessionStore((s) => s.setView)
-  const { health } = useSizingView()
+  const { summary } = useSizingView()
+  const health = useHealthView(summary)
 
   if (!hasRows)
     return (
@@ -48,7 +55,7 @@ export function ConcernsView() {
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-xl font-semibold">{t('title')}</h2>
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-slate-600 dark:text-slate-400">
           {t('checked', { count: health.totalVmsChecked })}
         </span>
         <button
@@ -72,11 +79,12 @@ export function ConcernsView() {
         ))}
       </div>
       {!health.hasData && <p>{t('no_scope')}</p>}
-      {health.hasData && health.findings.length === 0 && <p>{t('none')}</p>}
+      {health.hasData && health.totalVmsChecked === 0 && <p>{t('none_checked')}</p>}
+      {health.totalVmsChecked > 0 && health.findings.length === 0 && <p>{t('none')}</p>}
       {groups.map(([s, items]) =>
         items.length === 0 ? null : (
           <section key={s} aria-labelledby={`sev-${s}`} className="flex flex-col gap-2">
-            <h3 id={`sev-${s}`} className={`font-semibold ${ACCENT[s]}`}>
+            <h3 id={`sev-${s}`} className={`font-semibold ${HEADING[s]}`}>
               {t(`severity.${s}`)}
             </h3>
             <ul className="flex flex-col gap-2">
@@ -88,10 +96,14 @@ export function ConcernsView() {
                   <div className="font-medium">{t(f.titleKey)}</div>
                   <p className="text-sm">{t(f.detailKey, detailParams(f, health))}</p>
                   {f.cluster && (
-                    <p className="text-xs text-slate-500">{t('cluster', { name: f.cluster })}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                      {t('cluster', {
+                        name: f.cluster === NO_CLUSTER ? t('no_cluster_label') : f.cluster,
+                      })}
+                    </p>
                   )}
                   {f.affectedVms.length > 0 && (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
                       {t('sample', { names: f.affectedVms.join(', ') })}
                     </p>
                   )}

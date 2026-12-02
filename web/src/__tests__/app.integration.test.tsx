@@ -127,55 +127,62 @@ describe('app integration', () => {
   })
 
   it('concerns and layout screens, preset change, save + restore keeps the preset', async () => {
-    const user = userEvent.setup()
-    const res = handleParse({ kind: 'parse', files: [{ name: 'x.xlsx', bytes: workbook() }] })
-    if (res.kind !== 'ok') throw new Error('parse failed')
-    render(<App />)
-    act(() => useSessionStore.getState().loadRows(res.rows, ['x.xlsx']))
+    const origCreate = URL.createObjectURL
+    const origRevoke = URL.revokeObjectURL
+    try {
+      const user = userEvent.setup()
+      const res = handleParse({ kind: 'parse', files: [{ name: 'x.xlsx', bytes: workbook() }] })
+      if (res.kind !== 'ok') throw new Error('parse failed')
+      render(<App />)
+      act(() => useSessionStore.getState().loadRows(res.rows, ['x.xlsx']))
 
-    // Concerns: counts + localized CSV header
-    await user.click(screen.getByRole('button', { name: 'Concerns' }))
-    for (const s of ['critical', 'warning', 'info'])
-      expect(await screen.findByTestId(`count-${s}`)).toHaveTextContent(/^\d+$/)
-    await act(() => i18n.changeLanguage('fr'))
-    let blob: Blob | null = null
-    URL.createObjectURL = (b: Blob | MediaSource) => {
-      blob = b as Blob
-      return 'blob:test'
+      // Concerns: counts + localized CSV header
+      await user.click(screen.getByRole('button', { name: 'Concerns' }))
+      for (const s of ['critical', 'warning', 'info'])
+        expect(await screen.findByTestId(`count-${s}`)).toHaveTextContent(/^\d+$/)
+      await act(() => i18n.changeLanguage('fr'))
+      let blob: Blob | null = null
+      URL.createObjectURL = (b: Blob | MediaSource) => {
+        blob = b as Blob
+        return 'blob:test'
+      }
+      URL.revokeObjectURL = () => {}
+      await user.click(screen.getByRole('button', { name: 'Télécharger le CSV' }))
+      const csv = await (blob as Blob | null)?.text()
+      expect(csv?.split('\r\n')[0]).toContain(i18n.t('concerns:csv.severity', { lng: 'fr' }))
+      await act(() => i18n.changeLanguage('en'))
+
+      // Layout: three strategies, one recommended badge, preset changes the DS count
+      await user.click(screen.getByRole('button', { name: 'Layout' }))
+      const cmp = await screen.findByRole('table', { name: /strategy comparison/i })
+      expect(within(cmp).getAllByRole('columnheader')).toHaveLength(4)
+      expect(within(cmp).getAllByText('Recommended')).toHaveLength(1)
+      const dsCount = () =>
+        within(cmp).getByText('Datastore count').closest('tr')?.textContent as string
+      const before = dsCount()
+      await user.click(screen.getByRole('button', { name: '2 TiB' }))
+      expect(dsCount()).not.toBe(before)
+
+      // save -> reset -> restore keeps the preset
+      const s = useSessionStore.getState()
+      const text = serializeSession(
+        {
+          projectName: s.projectName,
+          sourceNames: s.sourceNames,
+          rows: s.rows ?? [],
+          overrides: [...s.overrides],
+          settings: s.settings,
+          scope: s.scope,
+          layoutConstraints: s.layoutConstraints,
+        },
+        new Date(0),
+      )
+      act(() => useSessionStore.getState().reset())
+      act(() => useSessionStore.getState().restoreSession(parseSession(text)))
+      expect(useSessionStore.getState().layoutConstraints.maxDsCapacityMib).toBe(2 * TIB)
+    } finally {
+      URL.createObjectURL = origCreate
+      URL.revokeObjectURL = origRevoke
     }
-    URL.revokeObjectURL = () => {}
-    await user.click(screen.getByRole('button', { name: 'Télécharger le CSV' }))
-    const csv = await (blob as Blob | null)?.text()
-    expect(csv?.split('\r\n')[0]).toContain(i18n.t('concerns:csv.severity', { lng: 'fr' }))
-    await act(() => i18n.changeLanguage('en'))
-
-    // Layout: three strategies, one recommended badge, preset changes the DS count
-    await user.click(screen.getByRole('button', { name: 'Layout' }))
-    const cmp = await screen.findByRole('table', { name: /strategy comparison/i })
-    expect(within(cmp).getAllByRole('columnheader')).toHaveLength(4)
-    expect(within(cmp).getAllByText('Recommended')).toHaveLength(1)
-    const dsCount = () =>
-      within(cmp).getByText('Datastore count').closest('tr')?.textContent as string
-    const before = dsCount()
-    await user.click(screen.getByRole('button', { name: '2 TiB' }))
-    expect(dsCount()).not.toBe(before)
-
-    // save -> reset -> restore keeps the preset
-    const s = useSessionStore.getState()
-    const text = serializeSession(
-      {
-        projectName: s.projectName,
-        sourceNames: s.sourceNames,
-        rows: s.rows ?? [],
-        overrides: [...s.overrides],
-        settings: s.settings,
-        scope: s.scope,
-        layoutConstraints: s.layoutConstraints,
-      },
-      new Date(0),
-    )
-    act(() => useSessionStore.getState().reset())
-    act(() => useSessionStore.getState().restoreSession(parseSession(text)))
-    expect(useSessionStore.getState().layoutConstraints.maxDsCapacityMib).toBe(2 * TIB)
   })
 })

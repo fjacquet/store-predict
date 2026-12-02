@@ -56,4 +56,27 @@ describe('ConcernsView', () => {
     )
     expect(screen.getByRole('button', { name: /download csv/i })).toBeInTheDocument()
   })
+
+  it('severity_headings_are_theme_aware', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0), vm(1)], ['a.xlsx']))
+    render(<ConcernsView />)
+    const h = screen.getByRole('heading', { name: 'Warning' })
+    expect(h.className).toContain('text-amber-700')
+    expect(h.className).toContain('dark:text-accent-500')
+  })
+
+  it('localizes_the_no_cluster_sentinel', () => {
+    act(() =>
+      useSessionStore.getState().loadRows([vm(0, { cluster: '', hwVersion: 10 })], ['a.xlsx']),
+    )
+    render(<ConcernsView />)
+    expect(screen.queryByText(/\(No Cluster\)/)).toBeNull()
+    expect(screen.getAllByText(/Cluster: \(No cluster\)/).length).toBeGreaterThan(0)
+  })
+
+  it('scope_with_vms_but_none_checked_is_not_reported_healthy', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0, { isPoweredOn: false })], ['a.xlsx']))
+    render(<ConcernsView />)
+    expect(screen.queryByText(/looks healthy/i)).toBeNull()
+  })
 })

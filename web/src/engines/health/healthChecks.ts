@@ -24,7 +24,7 @@ const LARGE_VM_MIB = 1024 * 1024
 const IOPS_BUDGET = 100_000
 const OLD_HW = 17
 const VERY_OLD_HW = 14
-const NO_CLUSTER = '(No Cluster)'
+export const NO_CLUSTER = '(No Cluster)'
 
 const num = (x: number | null | undefined) => (x == null || Number.isNaN(x) ? 0 : x)
 // pandas groupby(sort=True) orders strings by code point

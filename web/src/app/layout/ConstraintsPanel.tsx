@@ -24,12 +24,16 @@ const FIELDS: FieldDef[] = [
 ]
 
 function NumField({
+  id,
   label,
+  hint,
   value,
   ok,
   onCommit,
 }: {
+  id: string
   label: string
+  hint: string
   value: number
   ok(n: number): boolean
   onCommit(n: number): void
@@ -43,6 +47,7 @@ function NumField({
   }
   const n = num(draft)
   const valid = ok(n)
+  const { t } = useTranslation('layout')
   const commit = () => valid && n !== value && onCommit(n)
   return (
     <label className="flex flex-col gap-1 text-sm">
@@ -52,11 +57,18 @@ function NumField({
         inputMode="decimal"
         value={draft}
         aria-invalid={valid ? undefined : true}
+        aria-describedby={id}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => e.key === 'Enter' && commit()}
         className="w-32 rounded border border-surface-200 bg-transparent px-2 py-1 text-right tabular-nums aria-[invalid=true]:border-util-high dark:border-surface-700"
       />
+      <span
+        id={id}
+        className={`text-xs ${valid ? 'text-slate-600 dark:text-slate-400' : 'text-red-700 dark:text-red-400'}`}
+      >
+        {valid ? hint : t('invalid', { hint })}
+      </span>
     </label>
   )
 }
@@ -83,7 +95,7 @@ export function ConstraintsPanel() {
             </button>
           )
         })}
-        <span className="ml-2 text-sm text-slate-500">
+        <span className="ml-2 text-sm text-slate-600 dark:text-slate-400">
           {t('current', { value: formatTiB(c.maxDsCapacityMib, i18n.language) })}
         </span>
       </fieldset>
@@ -91,7 +103,9 @@ export function ConstraintsPanel() {
         {FIELDS.map((f) => (
           <NumField
             key={f.key}
+            id={`hint-${f.key}`}
             label={t(f.label)}
+            hint={t(`hint.${f.label}`)}
             value={c[f.key]}
             ok={f.ok}
             onCommit={(n) => set({ [f.key]: n })}

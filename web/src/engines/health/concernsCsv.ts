@@ -1,5 +1,5 @@
 import { fileStem } from '../session/sessionFile'
-import type { HealthFinding, HealthResult } from './healthChecks'
+import { type HealthFinding, type HealthResult, NO_CLUSTER } from './healthChecks'
 
 export type TFn = (key: string, opts?: Record<string, unknown>) => string
 
@@ -40,7 +40,7 @@ export function concernsCsv(result: HealthResult, t: TFn): string {
       t(f.titleKey),
       t(f.detailKey, detailParams(f, result)),
       String(f.affectedCount),
-      f.cluster,
+      f.cluster === NO_CLUSTER ? t('concerns:no_cluster_label') : f.cluster,
       f.affectedVms.join('; '),
       t(f.remediationKey),
     ])
