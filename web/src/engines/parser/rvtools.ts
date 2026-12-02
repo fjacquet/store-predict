@@ -15,11 +15,12 @@ import type { ParsedSheet, ParsedWorkbook } from './parseXlsx'
 type Row = Record<string, unknown>
 type Agg = { byUuid: Map<string, Map<string, number>>; byName: Map<string, Map<string, number>> }
 
+const DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i
+// Decimal-only (Number() would accept 0x10, Infinity); non-finite or negative -> 0.
 export const num = (v: unknown): number => {
-  if (typeof v === 'number') return Number.isNaN(v) ? 0 : v
-  if (v == null || (typeof v === 'string' && v.trim() === '')) return 0
-  const n = Number(v)
-  return Number.isNaN(n) ? 0 : n
+  const n =
+    typeof v === 'number' ? v : typeof v === 'string' && DECIMAL.test(v.trim()) ? Number(v) : 0
+  return Number.isFinite(n) && n > 0 ? n : 0
 }
 export const text = (v: unknown): string => (v == null ? '' : String(v))
 export const key = (v: unknown): string => text(v).trim()

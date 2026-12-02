@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import * as XLSX from 'xlsx'
 import { IngestionError } from './errors'
 import { parseXlsx } from './parseXlsx'
-import { parseRvtools } from './rvtools'
+import { num, parseRvtools } from './rvtools'
 
 type Sheets = Record<string, unknown[][]>
 const build = (sheets: Sheets) => {
@@ -138,4 +138,20 @@ describe('parseRvtools', () => {
     expect(() => parseRvtools(build({ Other: [['x']] }))).toThrow(IngestionError)
     expect(() => parseRvtools(build({ Other: [['x']] }))).toThrow(/vInfo/)
   })
+})
+
+describe('num', () => {
+  it.each([
+    ['Infinity', 0],
+    [Number.POSITIVE_INFINITY, 0],
+    ['-5', 0],
+    [-5, 0],
+    ['0x10', 0],
+    ['1e3', 1000],
+    [' 12.5 ', 12.5],
+    ['abc', 0],
+    ['', 0],
+    [null, 0],
+    [7, 7],
+  ])('num(%j) = %j', (input, out) => expect(num(input)).toBe(out))
 })
