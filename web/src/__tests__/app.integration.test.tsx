@@ -1,16 +1,22 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, renderHook, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import * as XLSX from 'xlsx'
 import App from '@/App'
+import { buildExportStrings } from '@/app/export/exportStrings'
 import { DRR_TABLE, RULES } from '@/data/reference'
 import { classifyAll } from '@/engines/classify/classify'
+import { buildExportModel } from '@/engines/export/model'
+import { compact } from '@/engines/export/pptx/primitives'
+import { readPptx } from '@/engines/export/pptx/readPptx.test-util'
 import { parseSession, serializeSession } from '@/engines/session/sessionFile'
 import { calculate } from '@/engines/sizing/calculate'
 import { reviewKpis } from '@/engines/sizing/review'
 import { formatPct, formatRatio, formatTiB } from '@/format'
 import i18n from '@/i18n'
 import { useSessionStore } from '@/store/sessionStore'
+import { useHealthView, useLayoutView, useSizingView } from '@/hooks/useSizingView'
+import { handleExport } from '@/worker/handleExport'
 import { handleParse } from '@/worker/handleParse'
 
 const TIB = 1024 * 1024
@@ -184,5 +190,69 @@ describe('app integration', () => {
       URL.createObjectURL = origCreate
       URL.revokeObjectURL = origRevoke
     }
+  })
+
+  it('export screen -> pptx + xlsx built through handleExport match the sizing view', async () => {
+    const user = userEvent.setup()
+    const res = handleParse({ kind: 'parse', files: [{ name: 'x.xlsx', bytes: workbook() }] })
+    if (res.kind !== 'ok') throw new Error('parse failed')
+    render(<App />)
+    act(() => {
+      useSessionStore.getState().loadRows(res.rows, ['x.xlsx'])
+      useSessionStore.getState().setProjectName('Acme Plan4')
+    })
+    await user.click(screen.getByRole('button', { name: 'Export' }))
+    expect(await screen.findByRole('button', { name: /PowerPoint|PPTX/i })).toBeInTheDocument()
+
+    const { result } = renderHook(() => {
+      const view = useSizingView()
+      const health = useHealthView(view.summary)
+      const constraints = useSessionStore((s) => s.layoutConstraints)
+      return { view, health, layout: useLayoutView(view.summary, constraints), constraints }
+    })
+    const { view, health, layout, constraints } = result.current
+    const s = useSessionStore.getState()
+    const model = buildExportModel({
+      rows: s.rows ?? [],
+      summary: view.summary,
+      kpis: view.kpis,
+      verdicts: view.verdicts,
+      overrides: s.overrides,
+      settings: s.settings,
+      table: DRR_TABLE,
+      health,
+      layout,
+      constraints,
+      projectName: s.projectName,
+      locale: 'en',
+      now: new Date(0),
+      logo: null,
+      translate: (key, o) => String(i18n.getFixedT('en')(key, o)),
+    })
+    const strings = buildExportStrings('en')
+
+    const p = await handleExport({ kind: 'pptx', model, strings })
+    const x = await handleExport({ kind: 'xlsx', model, strings })
+    if (p.kind !== 'ok' || x.kind !== 'ok') throw new Error('export failed')
+    expect(p.filename).toMatch(/\.pptx$/)
+    expect(x.filename).toMatch(/\.xlsx$/)
+
+    const deck = readPptx(p.bytes)
+    expect(deck.slideCount).toBe(9)
+    const all = deck.slideTexts.join('\n')
+    expect(all).toContain('Acme Plan4')
+    expect(all).toContain(compact(view.kpis.requiredMib, 'en'))
+
+    const wb = XLSX.read(x.bytes, { type: 'array' })
+    const sheet = (name: string) =>
+      XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[name] as XLSX.WorkSheet, { header: 1 })
+    const detail = sheet(strings['sheet.vm_detail'] as string)
+    // template is out of scope; 4 sized VMs
+    expect(detail.length - 1).toBe(view.summary.vms.length)
+    expect(detail.length - 1).toBe(4)
+    const req = sheet(strings['sheet.summary'] as string).find(
+      (r) => r[0] === `${strings['kpi.required_capacity']} (GiB)`,
+    )
+    expect(req?.[1]).toBeCloseTo(view.kpis.requiredMib / 1024, 6)
   })
 })
