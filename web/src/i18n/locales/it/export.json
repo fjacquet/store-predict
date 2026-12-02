@@ -24,7 +24,16 @@
     "reviewed": "Rivisto",
     "ignored_vms": "VM ignorate",
     "storage_model": "Modello di storage",
-    "unclassified_drr": "DRR non classificato"
+    "unclassified_drr": "DRR non classificato",
+    "total_cpus": "Totale vCPU",
+    "avg_cpus": "vCPU medie / VM",
+    "total_memory": "Memoria totale",
+    "avg_memory": "Memoria media / VM",
+    "avg_storage": "Storage medio / VM",
+    "total_avg_iops": "IOPS medie totali",
+    "peak_throughput": "Throughput di picco",
+    "largest_vm": "VM più grande",
+    "hottest_vm": "IOPS di picco massime"
   },
   "model": {
     "powerstore": "Dell PowerStore",
@@ -51,7 +60,9 @@
     "peak_iops": "IOPS di picco",
     "reviewed": "Rivisto",
     "yes": "Sì",
-    "no": "No"
+    "no": "No",
+    "avg_iops": "IOPS medie",
+    "peak_mbs": "Throughput di picco (MB/s)"
   },
   "provenance": {
     "rule": "Regola",

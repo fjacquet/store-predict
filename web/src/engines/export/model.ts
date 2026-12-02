@@ -26,6 +26,8 @@ export interface ExportVm {
   drr: number
   requiredMib: number
   peakIops: number | null
+  avgIops: number | null
+  peakThroughputMbs: number | null
   reviewed: boolean
 }
 
@@ -38,6 +40,21 @@ export interface ExportModel {
   kpis: ReviewKpis
   groups: WorkloadGroup[]
   vms: ExportVm[]
+  // Mirrors CalculationSummary (calculation.py) over the in-scope, non-ignored VMs.
+  stats: {
+    totalCpus: number
+    totalMemoryMib: number
+    avgVmCpus: number
+    avgVmMemoryMib: number
+    avgVmSizeMib: number
+    largestVmName: string
+    largestVmProvisionedMib: number
+    hasPerformanceData: boolean
+    totalAvgIops: number
+    maxVmPeakIops: number
+    maxVmPeakIopsName: string
+    peakThroughputMbs: number
+  }
   ignoredCount: number
   health: {
     totalVmsChecked: number
@@ -78,7 +95,8 @@ export function buildExportModel(input: {
   const { summary, verdicts, overrides, health, translate } = input
   const vms = summary.vms
     .map((s): ExportVm => {
-      const v = verdicts.get(s.vm.rowIndex) as Verdict
+      const v = verdicts.get(s.vm.rowIndex)
+      if (!v) throw new Error(`buildExportModel: no verdict for VM row ${s.vm.rowIndex}`)
       const o = overrides.get(s.vm.rowIndex)
       return {
         name: s.vm.vmName,
@@ -94,10 +112,38 @@ export function buildExportModel(input: {
         drr: s.drr,
         requiredMib: s.requiredMib,
         peakIops: s.vm.peakIops,
+        avgIops: s.vm.avgIops,
+        peakThroughputMbs: s.vm.peakThroughputMbs,
         reviewed: isReviewed(o),
       }
     })
     .sort((a, b) => b.provisionedMib - a.provisionedMib)
+  const n = (x: number | null | undefined) => (x == null || Number.isNaN(x) ? 0 : x)
+  const sized = summary.vms.map((x) => x.vm)
+  const count = sized.length
+  const totalCpus = sized.reduce((t, r) => t + Math.trunc(n(r.numCpus)), 0)
+  const totalMemoryMib = sized.reduce((t, r) => t + n(r.memoryMib), 0)
+  let largest: VmRow | undefined
+  let hottest: VmRow | undefined
+  for (const r of sized) {
+    if (!largest || r.provisionedMib > largest.provisionedMib) largest = r
+    if (!hottest || n(r.peakIops) > n(hottest.peakIops)) hottest = r
+  }
+  const hasPerformanceData = sized.some((r) => n(r.peakIops) > 0)
+  const stats: ExportModel['stats'] = {
+    totalCpus,
+    totalMemoryMib,
+    avgVmCpus: count ? totalCpus / count : 0,
+    avgVmMemoryMib: count ? totalMemoryMib / count : 0,
+    avgVmSizeMib: count ? summary.totalProvisionedMib / count : 0,
+    largestVmName: largest?.vmName ?? '',
+    largestVmProvisionedMib: largest?.provisionedMib ?? 0,
+    hasPerformanceData,
+    totalAvgIops: sized.reduce((t, r) => t + n(r.avgIops), 0),
+    maxVmPeakIops: hasPerformanceData ? n(hottest?.peakIops) : 0,
+    maxVmPeakIopsName: hasPerformanceData ? (hottest?.vmName ?? '') : '',
+    peakThroughputMbs: sized.reduce((m, r) => Math.max(m, n(r.peakThroughputMbs)), 0),
+  }
   return {
     projectName: input.projectName,
     generatedAt: input.now.toISOString().slice(0, 10),
@@ -107,6 +153,7 @@ export function buildExportModel(input: {
     kpis: input.kpis,
     groups: summary.groups,
     vms,
+    stats,
     ignoredCount: input.rows.filter((r) => overrides.get(r.rowIndex)?.ignored).length,
     health: {
       totalVmsChecked: health.totalVmsChecked,

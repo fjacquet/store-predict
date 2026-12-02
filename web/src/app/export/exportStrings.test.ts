@@ -21,7 +21,10 @@ describe('buildExportStrings', () => {
   it('contains_every_en_key_as_a_string', () => {
     for (const loc of ['en', 'fr', 'de', 'it'] as const) {
       const s = buildExportStrings(loc)
-      for (const k of flatten(en)) expect(typeof s[k]).toBe('string')
+      for (const k of flatten(en)) {
+        expect(typeof s[k]).toBe('string')
+        expect(s[k]).not.toBe(k)
+      }
       expect(Object.keys(s).sort()).toEqual(flatten(en).sort())
     }
   })

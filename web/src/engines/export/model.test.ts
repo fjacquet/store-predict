@@ -106,10 +106,43 @@ describe('buildExportModel', () => {
     const f = model.health.findings[0]
     const src = health.findings[0]
     expect(f?.title).toBe(`T(${src?.titleKey})`)
-    expect(f?.detail).toContain(`T(${src?.detailKey}{"count":${src?.affectedCount}`)
+    expect(f?.detail).toBe(
+      `T(${src?.detailKey}${JSON.stringify({ count: src?.affectedCount, pct: Math.round(((src?.affectedCount ?? 0) / health.totalVmsChecked) * 100) })})`,
+    )
     expect(f?.remediation).toBe(`T(${src?.remediationKey})`)
     expect(f).not.toHaveProperty('titleKey')
     expect(model.health.totalVmsChecked).toBe(health.totalVmsChecked)
     expect(model.health.findings.some((x) => x.cluster === '(No Cluster)')).toBe(false)
+  })
+
+  it('stats_mirror_calculation_py', () => {
+    const r = [
+      vm(0, { numCpus: 2, memoryMib: 1000, peakIops: 10, avgIops: 5, peakThroughputMbs: 3 }),
+      vm(1, { numCpus: 4, memoryMib: 3000, peakIops: 90, avgIops: 7, peakThroughputMbs: 8 }),
+    ]
+    const { model } = build(new Map(), r)
+    expect(model.stats).toMatchObject({
+      totalCpus: 6,
+      totalMemoryMib: 4000,
+      avgVmCpus: 3,
+      avgVmMemoryMib: 2000,
+      avgVmSizeMib: 150,
+      largestVmName: 'vm1',
+      largestVmProvisionedMib: 200,
+      hasPerformanceData: true,
+      totalAvgIops: 12,
+      maxVmPeakIops: 90,
+      maxVmPeakIopsName: 'vm1',
+      peakThroughputMbs: 8,
+    })
+    expect(model.vms.find((v) => v.name === 'vm0')).toMatchObject({
+      avgIops: 5,
+      peakThroughputMbs: 3,
+    })
+    expect(build(new Map(), rows).model.stats).toMatchObject({
+      hasPerformanceData: false,
+      maxVmPeakIops: 0,
+      maxVmPeakIopsName: '',
+    })
   })
 })
