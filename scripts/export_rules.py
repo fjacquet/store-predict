@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from store_predict.pipeline.classification import ClassificationRule, build_default_rules
@@ -21,6 +22,11 @@ def export_rules(rules: list[ClassificationRule] | None = None) -> list[dict]:
             "os": r.os_patterns,
             "folder": r.folder_patterns,
         }
+        for p in (p for ps in groups.values() for p in ps):
+            if p.flags != (re.IGNORECASE | re.UNICODE):
+                raise ValueError(
+                    f"rule {r.name!r}: pattern compiled with flags {p.flags!r}, expected IGNORECASE|UNICODE"
+                )
         sources = {k: [p.pattern for p in ps] for k, ps in groups.items()}
         for src in (s for ss in sources.values() for s in ss):
             bad = next((f for f in _FORBIDDEN if f in src), None)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -32,7 +33,7 @@ def test_export_rejects_python_only_syntax() -> None:
         category="c",
         subcategory="s",
         priority=1,
-        vm_name_patterns=(re.compile(r"(?P<x>abc)"),),
+        vm_name_patterns=(re.compile(r"(?P<x>abc)", re.IGNORECASE | re.UNICODE),),
     )
     with pytest.raises(ValueError, match="bad-rule"):
         export_rules_mod.export_rules([bad])
@@ -43,3 +44,21 @@ def test_patterns_are_pattern_source() -> None:
     win = next(r for r in out if r["name"] == "Windows Server (OS fallback)")
     assert win["os"] == ["windows server"]
     assert win["matchMode"] == "any"
+
+
+def test_committed_rules_json_matches_export() -> None:
+    committed = (Path(__file__).parent.parent / "web" / "src" / "data" / "rules.json").read_text()
+    expected = json.dumps(export_rules_mod.export_rules(), indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    assert committed == expected
+
+
+def test_export_rejects_unexpected_flags() -> None:
+    bad = ClassificationRule(
+        name="flag-rule",
+        category="c",
+        subcategory="s",
+        priority=1,
+        vm_name_patterns=(re.compile(r"abc"),),  # no IGNORECASE
+    )
+    with pytest.raises(ValueError, match="flag-rule"):
+        export_rules_mod.export_rules([bad])
