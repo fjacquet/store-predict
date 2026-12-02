@@ -124,7 +124,7 @@ When a VM has multiple workload types selected, use the **lowest (most conservat
 
 ## v12 rewrite in progress (branch `feat/v12-typescript-rewrite`)
 
-Browser-only TypeScript rewrite in `web/` (Python code under `src/` is untouched until cutover).
+Browser-only TypeScript rewrite in `web/`. The Python app, Docker and parity oracle are removed; `rules.json`, `DRR.csv` and `IOPS.csv` in `web/src/data/` are now the source of truth, edited by hand.
 
 - `web/src/engines/` — pure engines: `parser/` (parsers, merge), `classify/` (rules + Python->JS regex translation), `sizing/` (DRR table, effective DRR, calculate). No React/DOM imports.
 - `web/src/data/rules.json` and `DRR.csv` — generated/copied from Python; regenerate rules with `.venv/bin/python scripts/export_rules.py` (must be deterministic: no git diff).
