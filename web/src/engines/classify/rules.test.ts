@@ -15,7 +15,7 @@ describe('loadRules', () => {
     for (const r of rules) {
       for (const re of [...r.vmName, ...r.os, ...r.folder]) {
         expect(re).toBeInstanceOf(RegExp)
-        expect(re.flags).toBe('i')
+        expect(re.flags).toBe('iu')
       }
     }
   })

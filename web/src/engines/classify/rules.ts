@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { pyToJsRegexSource } from './pyRegex'
 
 const RuleSpecSchema = z.object({
   name: z.string(),
@@ -19,8 +20,8 @@ export interface CompiledRule extends Omit<RuleSpec, 'vmName' | 'os' | 'folder'>
   folder: RegExp[]
 }
 
-// No `u` flag: Python re.escape output (`\-`, `\#`, `\ `) is a SyntaxError under `u`.
-const compile = (srcs: string[]) => srcs.map((s) => new RegExp(s, 'i'))
+// Sources are translated from Python `re` semantics (Unicode-aware) to the `u` flag.
+const compile = (srcs: string[]) => srcs.map((s) => new RegExp(pyToJsRegexSource(s), 'iu'))
 
 export function loadRules(json: unknown): CompiledRule[] {
   return z

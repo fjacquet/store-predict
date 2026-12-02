@@ -84,4 +84,21 @@ describe('classifyVm', () => {
     expect(run('DB2é', '').provenance).toBe('unclassified')
     expect(run('DB2-Bâle', '').ruleName).toBe('DB2')
   })
+  it('accented_inputs_match_python_unicode_semantics', () => {
+    // Expected via Python: RuleRegistry(build_default_rules()).classify(name, '')
+    for (const n of ['SÂP01', 'ORÂCLE01', 'BÀCKUP1', 'ÀRCHIVE', 'CÂRDIO', 'S4É1'])
+      expect(run(n).provenance, 'default in Python').toBe('unclassified')
+    for (const n of ['SAPé01', 'SAPÉRP']) expect(run(n).ruleName).toBe('SAP Traditional')
+  })
+  it('os_and_folder_paths', () => {
+    // Python: classify('x','Rocky Linux') / ('x','Alma Linux') -> 'Linux (OS fallback)' os_fallback
+    for (const os of ['Rocky Linux', 'Alma Linux']) {
+      expect(run('x', os)).toMatchObject({
+        ruleName: 'Linux (OS fallback)',
+        provenance: 'os_fallback',
+      })
+    }
+    // Python: classify('x','','','/DC/SAP Prod') -> 'SAP general (folder)'
+    expect(run('x', '', '', '/DC/SAP Prod').ruleName).toBe('SAP general (folder)')
+  })
 })

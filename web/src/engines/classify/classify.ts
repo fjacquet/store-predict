@@ -15,10 +15,6 @@ export const UNCLASSIFIED = {
 
 const ROLE_PREFIX = /^(?:SRV|PC)[-_.]?/i
 
-// Python \b/\w are Unicode-aware, JS (no `u`) is ASCII-only. All rules are ASCII, so folding
-// non-ASCII letters/digits to a word char reproduces Python's boundaries exactly.
-// shortcut: Unicode \d/\s variants are not folded; revisit if rules ever use them on non-ASCII input.
-const fold = (s: string) => s.replace(/[\u0080-￿]/g, (c) => (/[\p{L}\p{N}_]/u.test(c) ? 'a' : c))
 const any = (res: RegExp[], s: string) => res.some((r) => r.test(s))
 
 function matches(r: CompiledRule, name: string, os: string, folder: string, desc: string): boolean {
@@ -64,10 +60,10 @@ export function classifyVm(
       break
     }
   }
-  name = fold(name.replace(ROLE_PREFIX, ''))
-  const os = fold(vm.osName)
-  const folder = fold(vm.vmFolder)
-  const desc = fold(vm.vmDescription)
+  name = name.replace(ROLE_PREFIX, '')
+  const os = vm.osName
+  const folder = vm.vmFolder
+  const desc = vm.vmDescription
 
   // Pass 1: direct signals only; with a description, skip priority >= 900 so pass 2 can win.
   for (const r of rules) {
