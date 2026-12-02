@@ -16,18 +16,6 @@ export const C = {
 } as const
 export const FONT = 'Arial'
 export const MONO = 'Consolas'
-export const CHART_PALETTE = [
-  '3245B7',
-  'F9B935',
-  '819AE9',
-  '4AA342',
-  'EF8700',
-  '1E2761',
-  'B0C2F9',
-  'DF202E',
-  '2CC6B0',
-  '64748B',
-]
 export const G = {
   w: 13.333,
   h: 7.5,
@@ -38,3 +26,16 @@ export const G = {
   footerTop: 7.08,
   gap: 0.3,
 } as const
+// Doughnut slices carry in-slice white labels (outEnd is invalid for doughnuts), so each must contrast >= 4.5 with white.
+export const DOUGHNUT_PALETTE = [
+  '3245B7',
+  '1E2761',
+  '0F766E',
+  'B45309',
+  '7C3AED',
+  'B91C1C',
+  '475569',
+  '15803D',
+  '9D174D',
+  '0369A1',
+]

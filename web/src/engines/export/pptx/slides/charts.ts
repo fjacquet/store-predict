@@ -1,5 +1,5 @@
 import { addFooter, addHeader, byCategory, type Ctx, newSlide } from '../primitives'
-import { C, CHART_PALETTE, FONT, MONO } from '../theme'
+import { C, DOUGHNUT_PALETTE, FONT, MONO } from '../theme'
 
 // Python's Sankey picture is dropped; native donut + DRR column only.
 export function chartsSlide(c: Ctx, page: number): void {
@@ -17,7 +17,7 @@ export function chartsSlide(c: Ctx, page: number): void {
         y: 1.5,
         w: 6,
         h: 5.3,
-        chartColors: CHART_PALETTE,
+        chartColors: DOUGHNUT_PALETTE,
         showLegend: true,
         legendPos: 'r',
         legendFontSize: 9,
@@ -27,7 +27,8 @@ export function chartsSlide(c: Ctx, page: number): void {
         dataLabelFormatCode: '0%',
         dataLabelFontSize: 8,
         dataLabelFontFace: MONO,
-        dataLabelColor: C.ink,
+        dataLabelFontBold: true,
+        dataLabelColor: C.white,
       },
     )
     slide.addChart(
