@@ -9,7 +9,6 @@ import { WorkloadChart } from './WorkloadChart'
 export function ReviewView() {
   const { t } = useTranslation('review')
   const hasRows = useSessionStore((s) => s.rows !== null)
-  const unclassifiedDrr = useSessionStore((s) => s.settings.unclassifiedDrr)
   const setView = useSessionStore((s) => s.setView)
   const view = useSizingView()
 
@@ -26,7 +25,7 @@ export function ReviewView() {
     <section className="flex flex-col gap-4">
       <h2 className="text-xl font-semibold">{t('title')}</h2>
       <SettingsBar datacenters={view.datacenters} clusters={view.clusters} />
-      <KpiStrip kpis={view.kpis} unclassifiedDrr={unclassifiedDrr} />
+      <KpiStrip kpis={view.kpis} />
       <WorkloadChart groups={view.summary.groups} />
       <ReviewTable view={view} />
     </section>

@@ -23,6 +23,8 @@ export function SettingsBar({ datacenters, clusters }: SettingsBarProps) {
   // Draft only while editing; otherwise show the store value so a session restore resyncs.
   const [draft, setDraft] = useState<string | null>(null)
 
+  const usesUnclassifiedDrr = settings.storageModel === 'powerstore'
+
   const pick = (e: React.ChangeEvent<HTMLSelectElement>): string[] =>
     [...e.target.selectedOptions].map((o) => o.value)
 
@@ -53,6 +55,9 @@ export function SettingsBar({ datacenters, clusters }: SettingsBarProps) {
       <label className="flex flex-col gap-1 text-xs">
         {t('settings.unclassified_drr')}
         <input
+          disabled={!usesUnclassifiedDrr}
+          title={usesUnclassifiedDrr ? undefined : t('settings.unclassified_drr_unused')}
+          aria-description={usesUnclassifiedDrr ? undefined : t('settings.unclassified_drr_unused')}
           type="number"
           min={0.1}
           max={100}

@@ -21,7 +21,7 @@ describe('KpiStrip', () => {
 
   it('shows_formatted_values_en', async () => {
     await i18n.changeLanguage('en')
-    render(<KpiStrip kpis={kpis} unclassifiedDrr={2.5} />)
+    render(<KpiStrip kpis={kpis} />)
     expect(screen.getByText('10.0 TiB')).toBeInTheDocument()
     expect(screen.getByText('12 VMs')).toBeInTheDocument()
     expect(screen.getByText('2.5 TiB')).toBeInTheDocument()
@@ -33,17 +33,29 @@ describe('KpiStrip', () => {
 
   it('shows_formatted_values_fr', async () => {
     await i18n.changeLanguage('fr')
-    render(<KpiStrip kpis={kpis} unclassifiedDrr={2.5} />)
+    render(<KpiStrip kpis={kpis} />)
     expect(screen.getByText(/^10,0\sTiB$/)).toBeInTheDocument()
     expect(screen.getByText(/4,0:1/)).toBeInTheDocument()
     expect(screen.getByText(/2,5:1/)).toBeInTheDocument()
   })
 
   it('progressbar_exposes_rounded_pct', () => {
-    render(<KpiStrip kpis={kpis} unclassifiedDrr={2.5} />)
+    render(<KpiStrip kpis={kpis} />)
     const bar = screen.getByRole('progressbar')
     expect(bar).toHaveAttribute('aria-valuenow', '46')
     expect(bar).toHaveAttribute('aria-valuemin', '0')
     expect(bar).toHaveAttribute('aria-valuemax', '100')
+  })
+
+  it('unclassified_card_shows_ratio_used_not_the_setting', () => {
+    render(
+      <KpiStrip kpis={{ ...kpis, unclassifiedMib: 6 * MIB, unclassifiedRequiredMib: 3 * MIB }} />,
+    )
+    expect(screen.getByText(/2\.0:1/)).toBeInTheDocument()
+  })
+
+  it('unclassified_card_dash_when_nothing_unclassified', () => {
+    render(<KpiStrip kpis={{ ...kpis, unclassifiedMib: 0, unclassifiedRequiredMib: 0 }} />)
+    expect(screen.getByText('—')).toBeInTheDocument()
   })
 })

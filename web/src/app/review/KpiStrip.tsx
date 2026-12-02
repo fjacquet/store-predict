@@ -4,7 +4,6 @@ import { formatPct, formatRatio, formatTiB } from '@/format'
 
 interface KpiStripProps {
   kpis: ReviewKpis
-  unclassifiedDrr: number
 }
 
 const CARD =
@@ -37,7 +36,7 @@ function Card({
   )
 }
 
-export function KpiStrip({ kpis, unclassifiedDrr }: KpiStripProps) {
+export function KpiStrip({ kpis }: KpiStripProps) {
   const { t, i18n } = useTranslation('review')
   const loc = i18n.language
   const pct = Math.round(kpis.reviewedPct)
@@ -58,7 +57,13 @@ export function KpiStrip({ kpis, unclassifiedDrr }: KpiStripProps) {
         gold
         label={t('kpi.unclassified')}
         value={formatTiB(kpis.unclassifiedMib, loc)}
-        sub={t('kpi.at', { ratio: formatRatio(unclassifiedDrr, loc) })}
+        sub={
+          kpis.unclassifiedRequiredMib > 0
+            ? t('kpi.at', {
+                ratio: formatRatio(kpis.unclassifiedMib / kpis.unclassifiedRequiredMib, loc),
+              })
+            : '—'
+        }
       />
       <Card
         label={t('kpi.reviewed')}

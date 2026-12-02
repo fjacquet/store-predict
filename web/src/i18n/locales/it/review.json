@@ -20,7 +20,8 @@
     "vms_other": "{{count}} VM",
     "effective": "effettivo {{ratio}}",
     "at": "@ {{ratio}} ipotizzato",
-    "of_capacity": "della capacità"
+    "of_capacity": "della capacità",
+    "reviewed_hint": "Revisionato = confermato o modificato; le VM ignorate sono escluse."
   },
   "settings": {
     "storage_model": "Modello di storage",
@@ -30,7 +31,8 @@
     "unclassified_drr": "DRR non classificato",
     "datacenters": "Datacenter",
     "clusters": "Cluster",
-    "scope_hint": "Nessuna selezione = tutti."
+    "scope_hint": "Nessuna selezione = tutti.",
+    "unclassified_drr_unused": "Usato solo con il dimensionamento PowerStore."
   },
   "chart": {
     "title": "Capacità richiesta per carico di lavoro"

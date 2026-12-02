@@ -82,4 +82,14 @@ describe('SettingsBar external sync', () => {
     act(() => useSessionStore.getState().setSettings({ unclassifiedDrr: 2.5 }))
     expect(drrInput().value).toBe('2.5')
   })
+
+  it('unclassified_drr_input_disabled_unless_powerstore', async () => {
+    setup()
+    expect(drrInput()).toBeEnabled()
+    await userEvent.click(screen.getByRole('button', { name: 'PowerFlex' }))
+    expect(drrInput()).toBeDisabled()
+    expect(drrInput()).toHaveAttribute('title', expect.stringMatching(/PowerStore/))
+    await userEvent.click(screen.getByRole('button', { name: 'PowerStore' }))
+    expect(drrInput()).toBeEnabled()
+  })
 })

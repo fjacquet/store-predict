@@ -20,7 +20,8 @@
     "vms_other": "{{count}} VMs",
     "effective": "effektiv {{ratio}}",
     "at": "@ {{ratio}} angenommen",
-    "of_capacity": "der Kapazität"
+    "of_capacity": "der Kapazität",
+    "reviewed_hint": "Geprüft = bestätigt oder bearbeitet; ignorierte VMs sind ausgeschlossen."
   },
   "settings": {
     "storage_model": "Speichermodell",
@@ -30,7 +31,8 @@
     "unclassified_drr": "DRR nicht klassifiziert",
     "datacenters": "Rechenzentren",
     "clusters": "Cluster",
-    "scope_hint": "Keine Auswahl = alle."
+    "scope_hint": "Keine Auswahl = alle.",
+    "unclassified_drr_unused": "Wird nur bei PowerStore-Dimensionierung verwendet."
   },
   "chart": {
     "title": "Erforderliche Kapazität pro Workload"
