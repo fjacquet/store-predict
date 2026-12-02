@@ -2,6 +2,7 @@ import type { VmRow } from '@/types'
 import type { Verdict } from '../classify/classify'
 import type { DrrTable } from './drrTable'
 import { effectiveDrr, type SizingSettings, type VmOverride } from './effectiveDrr'
+import { displayCategory } from './review'
 
 export interface SizedVm {
   vm: VmRow
@@ -42,7 +43,7 @@ export function calculate(
     if (!v) throw new Error(`calculate: no verdict for VM row ${vm.rowIndex}`)
     if (o?.ignored) continue
     const drr = effectiveDrr(v, o, settings, table)
-    const category = o?.workloads?.[0]?.category ?? v.category
+    const category = displayCategory(v, o, table)
     const requiredMib = vm.provisionedMib / drr
     sized.push({ vm, category, drr, requiredMib })
     const k = `${category}\u0000${drr}`

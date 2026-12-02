@@ -134,7 +134,18 @@ describe('calculate', () => {
   it('empty input yields zero average', () => {
     expect(calculate([], new Map(), new Map(), s, table).weightedAvgDrr).toBe(0)
   })
-  it('category follows first override workload', () => {
+  it('category follows lowest-DRR override workload', () => {
+    const file = { category: 'File', subcategory: 'General Purpose' }
+    const r = calculate(
+      [vm(0, 10)],
+      new Map([[0, vOra]]),
+      new Map([[0, { workloads: [file, db2] }]]),
+      s,
+      table,
+    )
+    expect(r.groups[0]?.category).toBe('Database')
+  })
+  it('category follows single override workload', () => {
     const r = calculate(
       [vm(0, 10)],
       new Map([[0, vOra]]),
