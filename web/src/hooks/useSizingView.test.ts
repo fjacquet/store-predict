@@ -62,3 +62,33 @@ describe('useSizingView', () => {
     expect(result.current.maxProvisionedMib).toBe(100)
   })
 })
+
+describe('useSizingView health', () => {
+  beforeEach(() => useSessionStore.getState().reset())
+
+  it('health_reacts_to_override_and_ignores_ignored_rows', () => {
+    const odd = (i: number) => ({
+      ...vm(i, 100, 'a'),
+      osName: 'Plan9',
+      vmName: `zz${i}`,
+      isPoweredOn: true,
+      isTemplate: false,
+    })
+    act(() => useSessionStore.getState().loadRows([odd(0), odd(1), odd(2)], []))
+    const { result } = renderHook(() => useSizingView())
+    const has = () =>
+      result.current.health.findings.some((f) => f.checkId === 'sizing_risk.high_unknown_ratio')
+    expect(has()).toBe(true)
+    act(() => {
+      for (const i of [0, 1, 2])
+        useSessionStore
+          .getState()
+          .setOverride(i, { workloads: [{ category: 'VDI', subcategory: 'Instant Clone' }] })
+    })
+    expect(has()).toBe(false)
+    act(() => {
+      for (const i of [0, 1, 2]) useSessionStore.getState().setOverride(i, { ignored: true })
+    })
+    expect(result.current.health.hasData).toBe(false)
+  })
+})

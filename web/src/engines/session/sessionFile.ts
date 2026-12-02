@@ -122,12 +122,17 @@ export function parseSession(text: string): SessionFileV1 {
   return { app: 'store-predict', schemaVersion: 1, ...r.data } as SessionFileV1
 }
 
-export function sessionFileName(project: string, date: Date): string {
+/** `<project-slug>-<YYYYMMDD>`: shared stem of every exported file name. */
+export function fileStem(project: string, date: Date): string {
   const slug =
     project
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'session'
   const p = (n: number) => String(n).padStart(2, '0')
-  return `storepredict-${slug}-${date.getFullYear()}${p(date.getMonth() + 1)}${p(date.getDate())}.json`
+  return `${slug}-${date.getFullYear()}${p(date.getMonth() + 1)}${p(date.getDate())}`
+}
+
+export function sessionFileName(project: string, date: Date): string {
+  return `storepredict-${fileStem(project, date)}.json`
 }

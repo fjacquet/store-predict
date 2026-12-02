@@ -1,0 +1,100 @@
+{
+  "title": "Points d'attention",
+  "no_data": "Aucune donnée importée.",
+  "go_upload": "Aller à l'import",
+  "none": "Aucun point d'attention — l'environnement semble sain.",
+  "download": "Télécharger le CSV",
+  "checked": "{{count}} VM(s) vérifiée(s)",
+  "cluster": "Cluster : {{name}}",
+  "sample": "Exemples : {{names}}",
+  "fix": "Remédiation",
+  "severity": {
+    "critical": "Critique",
+    "warning": "Avertissement",
+    "info": "Info"
+  },
+  "csv": {
+    "severity": "Gravité",
+    "check": "Contrôle",
+    "title": "Titre",
+    "detail": "Détail",
+    "count": "VMs concernées",
+    "cluster": "Cluster",
+    "sample": "VMs exemples",
+    "remediation": "Remédiation"
+  },
+  "health": {
+    "missing_os": {
+      "title": "VMs sans informations d'OS",
+      "detail": "{{count}} VM(s) n'ont pas de données d'OS — précision de la classification réduite."
+    },
+    "zero_provisioned": {
+      "title": "VMs sans stockage provisionné",
+      "detail": "{{count}} VM(s) affichent 0 Mio provisionné — le dimensionnement du stockage sera incomplet."
+    },
+    "missing_cpu": {
+      "title": "VMs sans données CPU",
+      "detail": "{{count}} VM(s) ont un nombre de vCPUs à 0 — estimations de dimensionnement des ressources de calcul non fiables."
+    },
+    "missing_ram": {
+      "title": "VMs sans données RAM",
+      "detail": "{{count}} VM(s) ont une RAM de 0 Mio — estimations de dimensionnement des ressources de calcul non fiables."
+    },
+    "high_powered_off_ratio": {
+      "title": "Taux élevé de VMs éteintes",
+      "detail": "{{count}} VM(s) sont éteintes — les données proviennent peut-être d'un instantané périmé."
+    },
+    "high_unknown_ratio": {
+      "title": "Taux élevé de VMs non classifiées",
+      "detail": "{{count}} VM(s) ({{pct}}%) classifiées comme Inconnues — les estimations DRR sont des valeurs par défaut conservatrices."
+    },
+    "large_unknown_vms": {
+      "title": "Grandes VMs non classifiées",
+      "detail": "{{count}} VM(s) de plus de 1 Tio sont Inconnues — classifiez-les pour un DRR précis."
+    },
+    "iops_budget_exceeded": {
+      "title": "VMs dépassant le budget IOPS du datastore",
+      "detail": "{{count}} VM(s) dépassent le budget standard de 100 000 IOPS/datastore."
+    },
+    "no_cluster": {
+      "title": "VMs sans affectation de cluster",
+      "detail": "{{count}} VM(s) ne sont pas affectées à un cluster — migration vMotion impossible."
+    },
+    "old_hw_version": {
+      "title": "VMs avec une version matérielle ancienne",
+      "detail": "{{count}} VM(s) sont en dessous de vHW 17 (ESXi 7.0) — mise à niveau matérielle recommandée."
+    },
+    "very_old_hw_version": {
+      "title": "VMs avec une version matérielle très ancienne (Critique)",
+      "detail": "{{count}} VM(s) sont en dessous de vHW 14 (ESXi 6.7) — probablement incompatibles avec vSphere moderne."
+    },
+    "tools_not_installed": {
+      "title": "VMs sans VMware Tools",
+      "detail": "{{count}} VM(s) n'ont pas VMware Tools installé — requis pour la cohérence de la migration."
+    },
+    "tools_not_running": {
+      "title": "VMs avec VMware Tools non démarré",
+      "detail": "{{count}} VM(s) ont VMware Tools installé mais non démarré — vérifiez l'OS invité."
+    },
+    "small_cluster_ha": {
+      "title": "Cluster avec peu de VMs (risque HA)",
+      "detail": "{{count}} VM(s) dans ce cluster — un minimum de 3 hôtes est recommandé pour N+1 HA."
+    }
+  },
+  "remediation": {
+    "missing_os": "Réexportez le fichier RVTools après avoir vérifié que VMware Tools fonctionne sur les VMs concernées -- Tools renseigne le champ OS.",
+    "zero_provisioned": "Réexportez le fichier RVTools ; un stockage provisionné nul indique généralement une VM avec snapshot seul ou éteinte dont les données de disque manquent.",
+    "missing_cpu": "Réexportez après avoir allumé ces VMs -- les données CPU sont absentes pour les VMs éteintes dans certaines versions de RVTools.",
+    "missing_ram": "Réexportez après avoir allumé ces VMs -- les données RAM sont absentes pour les VMs éteintes dans certaines versions de RVTools.",
+    "high_powered_off_ratio": "Confirmez avec le client s'il s'agit réellement de VMs désaffectées ou si l'export a été réalisé pendant une fenêtre de maintenance.",
+    "high_unknown_ratio": "Consultez la page de revue des VMs et classifiez-les manuellement, ou ajoutez des règles de motifs au classifieur pour la convention de nommage du client.",
+    "large_unknown_vms": "Classifiez ces grandes VMs sur la page de revue avant de générer le rapport final -- leur DRR a un impact majeur sur la capacité totale requise.",
+    "iops_budget_exceeded": "Ces VMs nécessiteront un datastore dédié ou un datastore NVMe haute performance ; discutez des options PowerStore série T avec le client.",
+    "no_cluster": "Ces hôtes autonomes ne peuvent pas utiliser vMotion ; confirmez s'il s'agit d'hôtes de test/dev ou d'hôtes de production à intégrer dans un cluster.",
+    "old_hw_version": "Planifiez une mise à niveau ESXi vers 7.0 U3 ou supérieur pour ce cluster -- vHW 14-16 ne peut pas utiliser les dernières fonctions de VM ni les pilotes paravirtualisés.",
+    "very_old_hw_version": "Planifiez une mise à niveau ESXi immédiate vers 7.0 U3 ou supérieur pour ce cluster -- vHW inférieur à 14 est incompatible avec les fonctions vSphere modernes.",
+    "tools_not_installed": "Installez VMware Tools sur ces VMs avant la migration -- sans Tools, les snapshots quiescés et les commandes de l'OS invité sont indisponibles.",
+    "tools_not_running": "Démarrez le service VMware Tools sur ces VMs -- Tools est installé mais inactif, ce qui désactive les snapshots quiescés et les commandes dans l'invité.",
+    "small_cluster_ha": "Ajoutez au moins un hôte ESXi à ce cluster pour obtenir N+1 HA ; un cluster de 2 hôtes perd 50 % de capacité en cas de panne d'un hôte."
+  }
+}

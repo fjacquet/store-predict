@@ -2,15 +2,19 @@ import i18n from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
 import deCommon from './locales/de/common.json'
+import deConcerns from './locales/de/concerns.json'
 import deReview from './locales/de/review.json'
 import deUpload from './locales/de/upload.json'
 import enCommon from './locales/en/common.json'
+import enConcerns from './locales/en/concerns.json'
 import enReview from './locales/en/review.json'
 import enUpload from './locales/en/upload.json'
 import frCommon from './locales/fr/common.json'
+import frConcerns from './locales/fr/concerns.json'
 import frReview from './locales/fr/review.json'
 import frUpload from './locales/fr/upload.json'
 import itCommon from './locales/it/common.json'
+import itConcerns from './locales/it/concerns.json'
 import itReview from './locales/it/review.json'
 import itUpload from './locales/it/upload.json'
 
@@ -18,14 +22,14 @@ export const SUPPORTED_LANGUAGES = ['fr', 'en', 'de', 'it'] as const
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]
 
 /** Add a namespace here AND as JSON files under `locales/<lang>/` (parity test covers it). */
-export const NAMESPACES = ['common', 'upload', 'review'] as const
+export const NAMESPACES = ['common', 'upload', 'review', 'concerns'] as const
 export const DEFAULT_NS = 'common' satisfies (typeof NAMESPACES)[number]
 
 export const resources = {
-  en: { common: enCommon, upload: enUpload, review: enReview },
-  fr: { common: frCommon, upload: frUpload, review: frReview },
-  de: { common: deCommon, upload: deUpload, review: deReview },
-  it: { common: itCommon, upload: itUpload, review: itReview },
+  en: { common: enCommon, upload: enUpload, review: enReview, concerns: enConcerns },
+  fr: { common: frCommon, upload: frUpload, review: frReview, concerns: frConcerns },
+  de: { common: deCommon, upload: deUpload, review: deReview, concerns: deConcerns },
+  it: { common: itCommon, upload: itUpload, review: itReview, concerns: itConcerns },
 } as const
 
 // Keep <html lang> in step with the active locale (screen-reader pronunciation).

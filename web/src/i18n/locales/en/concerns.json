@@ -1,0 +1,100 @@
+{
+  "title": "Concerns",
+  "no_data": "No data uploaded yet.",
+  "go_upload": "Go to upload",
+  "none": "No concerns found — environment looks healthy.",
+  "download": "Download CSV",
+  "checked": "{{count}} VM(s) checked",
+  "cluster": "Cluster: {{name}}",
+  "sample": "Examples: {{names}}",
+  "fix": "Remediation",
+  "severity": {
+    "critical": "Critical",
+    "warning": "Warning",
+    "info": "Info"
+  },
+  "csv": {
+    "severity": "Severity",
+    "check": "Check",
+    "title": "Title",
+    "detail": "Detail",
+    "count": "Affected VMs",
+    "cluster": "Cluster",
+    "sample": "Sample VMs",
+    "remediation": "Remediation"
+  },
+  "health": {
+    "missing_os": {
+      "title": "VMs Missing OS Information",
+      "detail": "{{count}} VM(s) have no OS data — classification accuracy reduced."
+    },
+    "zero_provisioned": {
+      "title": "VMs with Zero Provisioned Storage",
+      "detail": "{{count}} VM(s) show 0 MiB provisioned — storage sizing will be incomplete."
+    },
+    "missing_cpu": {
+      "title": "VMs Missing CPU Data",
+      "detail": "{{count}} VM(s) have vCPU count of 0 — compute sizing estimates unreliable."
+    },
+    "missing_ram": {
+      "title": "VMs Missing RAM Data",
+      "detail": "{{count}} VM(s) have RAM of 0 MiB — compute sizing estimates unreliable."
+    },
+    "high_powered_off_ratio": {
+      "title": "High Powered-Off VM Ratio",
+      "detail": "{{count}} VM(s) are powered off — data may be from a stale environment snapshot."
+    },
+    "high_unknown_ratio": {
+      "title": "High Unknown VM Ratio",
+      "detail": "{{count}} VM(s) ({{pct}}%) classified as Unknown — DRR estimates are conservative defaults."
+    },
+    "large_unknown_vms": {
+      "title": "Large Unclassified VMs",
+      "detail": "{{count}} VM(s) over 1 TiB are Unknown — classify these for accurate DRR."
+    },
+    "iops_budget_exceeded": {
+      "title": "VMs Exceeding Datastore IOPS Budget",
+      "detail": "{{count}} VM(s) peak IOPS exceed the standard 100K/datastore budget."
+    },
+    "no_cluster": {
+      "title": "VMs Without Cluster Assignment",
+      "detail": "{{count}} VM(s) are not assigned to a cluster — vMotion migration not possible."
+    },
+    "old_hw_version": {
+      "title": "VMs with Old Hardware Version",
+      "detail": "{{count}} VM(s) are below vHW 17 (ESXi 7.0) — hardware upgrade recommended."
+    },
+    "very_old_hw_version": {
+      "title": "VMs with Very Old Hardware Version (Critical)",
+      "detail": "{{count}} VM(s) are below vHW 14 (ESXi 6.7) — likely incompatible with modern vSphere."
+    },
+    "tools_not_installed": {
+      "title": "VMs Missing VMware Tools",
+      "detail": "{{count}} VM(s) have VMware Tools not installed — required for migration consistency."
+    },
+    "tools_not_running": {
+      "title": "VMs with VMware Tools Not Running",
+      "detail": "{{count}} VM(s) have VMware Tools installed but not running — check guest OS."
+    },
+    "small_cluster_ha": {
+      "title": "Small cluster (HA risk)",
+      "detail": "{{count}} VM(s) in this cluster — a minimum of 3 hosts is recommended for N+1 HA."
+    }
+  },
+  "remediation": {
+    "missing_os": "Export the RVTools file after ensuring VMware Tools is running on affected VMs -- Tools populates the OS field.",
+    "zero_provisioned": "Re-export the RVTools file; zero provisioned storage usually indicates a snapshot-only or powered-off VM missing disk data.",
+    "missing_cpu": "Re-export after powering on these VMs -- CPU data is absent for powered-off VMs in some RVTools versions.",
+    "missing_ram": "Re-export after powering on these VMs -- RAM data is absent for powered-off VMs in some RVTools versions.",
+    "high_powered_off_ratio": "Confirm with the customer whether these are truly decommissioned VMs or if the export was taken during a maintenance window.",
+    "high_unknown_ratio": "Review the VM Review page and manually classify these VMs, or add pattern rules to the classifier for your customer's naming convention.",
+    "large_unknown_vms": "Classify these large VMs on the VM Review page before generating the final report -- their DRR has a major impact on total required capacity.",
+    "iops_budget_exceeded": "These VMs will require a dedicated datastore or a high-performance NVMe-tier datastore; discuss PowerStore T-series options with the customer.",
+    "no_cluster": "These standalone hosts cannot use vMotion; confirm whether they are test/dev hosts or production hosts that should be clustered.",
+    "old_hw_version": "Plan an ESXi upgrade to 7.0 U3 or later for this cluster -- vHW 14-16 cannot use the latest VM features and paravirtual drivers.",
+    "very_old_hw_version": "Schedule an immediate ESXi upgrade to 7.0 U3 or later for this cluster -- vHW below 14 is incompatible with modern vSphere features.",
+    "tools_not_installed": "Install VMware Tools on these VMs before migration -- without Tools, quiesced snapshots and guest OS commands are unavailable.",
+    "tools_not_running": "Start the VMware Tools service on these VMs -- Tools is installed but inactive, which disables quiesced snapshots and in-guest commands.",
+    "small_cluster_ha": "Add at least one more ESXi host to this cluster to achieve N+1 HA; a 2-host cluster loses 50% capacity on a single host failure."
+  }
+}

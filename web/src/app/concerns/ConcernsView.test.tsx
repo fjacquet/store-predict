@@ -1,0 +1,49 @@
+import { act, render, screen, within } from '@testing-library/react'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { useSessionStore } from '@/store/sessionStore'
+import type { VmRow } from '@/types'
+import { ConcernsView } from './ConcernsView'
+
+const vm = (rowIndex: number, o: Partial<VmRow> = {}): VmRow =>
+  ({
+    rowIndex,
+    vmName: `vm${rowIndex}`,
+    osName: '',
+    vmDescription: '',
+    vmFolder: '',
+    provisionedMib: 100,
+    inUseMib: 50,
+    datacenter: 'dc',
+    cluster: 'c1',
+    isPoweredOn: true,
+    isTemplate: false,
+    numCpus: 2,
+    memoryMib: 1024,
+    hwVersion: 0,
+    toolsStatus: '',
+    peakIops: null,
+    ...o,
+  }) as VmRow
+
+describe('ConcernsView', () => {
+  beforeEach(() => useSessionStore.getState().reset())
+
+  it('empty_state_without_rows', () => {
+    render(<ConcernsView />)
+    expect(screen.getByText(/no data/i)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /download csv/i })).toBeNull()
+  })
+
+  it('renders_counts_groups_and_csv_button', () => {
+    act(() => useSessionStore.getState().loadRows([vm(0), vm(1)], ['a.xlsx']))
+    render(<ConcernsView />)
+    // missing_os (warning) + small_cluster_ha (warning) + missing...: at least warning group
+    const warning = screen.getByRole('region', { name: 'Warning' })
+    expect(within(warning).getAllByRole('listitem').length).toBeGreaterThan(0)
+    expect(within(warning).getByText(/VMs Missing OS Information/)).toBeInTheDocument()
+    expect(screen.getByTestId('count-warning').textContent).toBe(
+      String(within(warning).getAllByRole('listitem').length),
+    )
+    expect(screen.getByRole('button', { name: /download csv/i })).toBeInTheDocument()
+  })
+})

@@ -45,9 +45,11 @@ describe('AppShell', () => {
     )
     await userEvent.click(screen.getByRole('button', { name: 'Review' }))
     expect(visited).toEqual(['review'])
-    const concerns = screen.getByRole('button', { name: 'Concerns' })
-    expect(concerns).toBeDisabled()
-    expect(concerns).toHaveAttribute('title', 'Coming in v12')
+    await userEvent.click(screen.getByRole('button', { name: 'Concerns' }))
+    expect(visited).toEqual(['review', 'concerns'])
+    const layout = screen.getByRole('button', { name: 'Layout' })
+    expect(layout).toBeDisabled()
+    expect(layout).toHaveAttribute('title', 'Coming in v12')
   })
 
   it('links compute sizing to PreSizion safely', () => {

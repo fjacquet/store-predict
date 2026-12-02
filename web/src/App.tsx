@@ -8,6 +8,9 @@ import { useSessionStore } from './store/sessionStore'
 const ReviewView = lazy(() =>
   import('./app/review/ReviewView').then((m) => ({ default: m.ReviewView })),
 )
+const ConcernsView = lazy(() =>
+  import('./app/concerns/ConcernsView').then((m) => ({ default: m.ConcernsView })),
+)
 
 export default function App() {
   const { t } = useTranslation('common')
@@ -20,6 +23,11 @@ export default function App() {
       {view === 'review' ? (
         <Suspense fallback={<p role="status">{t('loading')}</p>}>
           <ReviewView />
+        </Suspense>
+      ) : null}
+      {view === 'concerns' ? (
+        <Suspense fallback={<p role="status">{t('loading')}</p>}>
+          <ConcernsView />
         </Suspense>
       ) : null}
     </AppShell>

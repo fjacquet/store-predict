@@ -1,0 +1,100 @@
+{
+  "title": "Criticità",
+  "no_data": "Nessun dato caricato.",
+  "go_upload": "Vai al caricamento",
+  "none": "Nessuna criticità — l'ambiente appare sano.",
+  "download": "Scarica CSV",
+  "checked": "{{count}} VM verificate",
+  "cluster": "Cluster: {{name}}",
+  "sample": "Esempi: {{names}}",
+  "fix": "Rimedio",
+  "severity": {
+    "critical": "Critico",
+    "warning": "Avviso",
+    "info": "Info"
+  },
+  "csv": {
+    "severity": "Gravità",
+    "check": "Controllo",
+    "title": "Titolo",
+    "detail": "Dettaglio",
+    "count": "VM interessate",
+    "cluster": "Cluster",
+    "sample": "VM di esempio",
+    "remediation": "Rimedio"
+  },
+  "health": {
+    "missing_os": {
+      "title": "VM senza informazioni sul sistema operativo",
+      "detail": "{{count}} VM non hanno dati OS — accuratezza della classificazione ridotta."
+    },
+    "zero_provisioned": {
+      "title": "VM senza storage allocato",
+      "detail": "{{count}} VM mostrano 0 MiB allocato — il dimensionamento dello storage sarà incompleto."
+    },
+    "missing_cpu": {
+      "title": "VM senza dati CPU",
+      "detail": "{{count}} VM hanno un numero di vCPU pari a 0 — le stime di dimensionamento del calcolo non sono affidabili."
+    },
+    "missing_ram": {
+      "title": "VM senza dati RAM",
+      "detail": "{{count}} VM hanno RAM di 0 MiB — le stime di dimensionamento del calcolo non sono affidabili."
+    },
+    "high_powered_off_ratio": {
+      "title": "Alto rapporto di VM spente",
+      "detail": "{{count}} VM sono spente — i dati potrebbero provenire da uno snapshot obsoleto dell'ambiente."
+    },
+    "high_unknown_ratio": {
+      "title": "Alto rapporto di VM non classificate",
+      "detail": "{{count}} VM ({{pct}}%) classificate come Sconosciute — le stime DRR sono valori predefiniti conservativi."
+    },
+    "large_unknown_vms": {
+      "title": "Grandi VM non classificate",
+      "detail": "{{count}} VM con più di 1 TiB sono Sconosciute — classificarle per un DRR accurato."
+    },
+    "iops_budget_exceeded": {
+      "title": "VM che superano il budget IOPS del datastore",
+      "detail": "{{count}} VM superano il budget standard di 100.000 IOPS/datastore."
+    },
+    "no_cluster": {
+      "title": "VM senza assegnazione di cluster",
+      "detail": "{{count}} VM non sono assegnate a un cluster — la migrazione vMotion non è possibile."
+    },
+    "old_hw_version": {
+      "title": "VM con versione hardware obsoleta",
+      "detail": "{{count}} VM sono al di sotto di vHW 17 (ESXi 7.0) — aggiornamento hardware consigliato."
+    },
+    "very_old_hw_version": {
+      "title": "VM con versione hardware molto obsoleta (Critico)",
+      "detail": "{{count}} VM sono al di sotto di vHW 14 (ESXi 6.7) — probabilmente incompatibili con vSphere moderno."
+    },
+    "tools_not_installed": {
+      "title": "VM senza VMware Tools",
+      "detail": "{{count}} VM non hanno VMware Tools installato — necessario per la coerenza della migrazione."
+    },
+    "tools_not_running": {
+      "title": "VM con VMware Tools non avviato",
+      "detail": "{{count}} VM hanno VMware Tools installato ma non avviato — verificare il sistema operativo guest."
+    },
+    "small_cluster_ha": {
+      "title": "Cluster con pochi host (rischio HA)",
+      "detail": "{{count}} VM in questo cluster — è consigliato un minimo di 3 host per N+1 HA."
+    }
+  },
+  "remediation": {
+    "missing_os": "Riesportate il file RVTools dopo aver verificato che VMware Tools sia in esecuzione sulle VM interessate -- Tools popola il campo OS.",
+    "zero_provisioned": "Riesportate il file RVTools; uno storage allocato pari a zero indica di solito una VM con solo snapshot o spenta senza dati del disco.",
+    "missing_cpu": "Riesportate dopo aver acceso queste VM -- i dati CPU mancano per le VM spente in alcune versioni di RVTools.",
+    "missing_ram": "Riesportate dopo aver acceso queste VM -- i dati RAM mancano per le VM spente in alcune versioni di RVTools.",
+    "high_powered_off_ratio": "Confermate con il cliente se si tratta davvero di VM dismesse o se l'export è stato eseguito durante una finestra di manutenzione.",
+    "high_unknown_ratio": "Aprite la pagina di revisione delle VM e classificatele manualmente, oppure aggiungete regole di pattern al classificatore per la convenzione di denominazione del cliente.",
+    "large_unknown_vms": "Classificate queste VM di grandi dimensioni nella pagina di revisione prima di generare il report finale -- il loro DRR incide molto sulla capacità totale richiesta.",
+    "iops_budget_exceeded": "Queste VM richiederanno un datastore dedicato o un datastore NVMe ad alte prestazioni; discutete le opzioni PowerStore serie T con il cliente.",
+    "no_cluster": "Questi host standalone non possono usare vMotion; confermate se sono host di test/dev o host di produzione da inserire in un cluster.",
+    "old_hw_version": "Pianificate un upgrade ESXi alla 7.0 U3 o successiva per questo cluster -- vHW 14-16 non può usare le ultime funzioni delle VM e i driver paravirtuali.",
+    "very_old_hw_version": "Pianificate subito un upgrade ESXi alla 7.0 U3 o successiva per questo cluster -- vHW inferiore a 14 è incompatibile con le moderne funzioni vSphere.",
+    "tools_not_installed": "Installate VMware Tools su queste VM prima della migrazione -- senza Tools, gli snapshot quiesced e i comandi del sistema guest non sono disponibili.",
+    "tools_not_running": "Avviate il servizio VMware Tools su queste VM -- Tools è installato ma inattivo, il che disabilita gli snapshot quiesced e i comandi nel guest.",
+    "small_cluster_ha": "Aggiungete almeno un host ESXi a questo cluster per ottenere N+1 HA; un cluster a 2 host perde il 50% della capacità in caso di guasto di un host."
+  }
+}

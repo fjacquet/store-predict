@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { DRR_TABLE, RULES } from '@/data/reference'
 import { classifyAll } from '@/engines/classify/classify'
+import { runHealthChecks } from '@/engines/health/healthChecks'
 import { calculate } from '@/engines/sizing/calculate'
 import { reviewKpis } from '@/engines/sizing/review'
 import { useSessionStore } from '@/store/sessionStore'
@@ -27,7 +28,14 @@ export function useSizingView() {
       )
       .sort((a, b) => b.provisionedMib - a.provisionedMib)
     const summary = calculate(inScope, verdicts, overrides, settings, DRR_TABLE)
+    // Health sees what the sizing sees: in-scope, non-ignored VMs, display categories.
+    const cat = new Map(summary.vms.map((s) => [s.vm.rowIndex, s.category]))
+    const health = runHealthChecks(
+      summary.vms.map((s) => s.vm),
+      (i) => cat.get(i) ?? '',
+    )
     return {
+      health,
       verdicts,
       inScope,
       summary,
