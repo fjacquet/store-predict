@@ -7,6 +7,9 @@ import rulesJson from '@/data/rules.json'
 import { classifyAll } from '@/engines/classify/classify'
 import { loadRules } from '@/engines/classify/rules'
 import { runHealthChecks } from '@/engines/health/healthChecks'
+import { parseIopsCsv } from '@/engines/layout/iops'
+import { generateAllProposals } from '@/engines/layout/layout'
+import { recommendStrategy } from '@/engines/layout/recommend'
 import { ingest } from '@/engines/parser/ingest'
 import { calculate } from '@/engines/sizing/calculate'
 import { parseDrrCsv } from '@/engines/sizing/drrTable'
@@ -53,6 +56,31 @@ interface Golden {
       cluster_h: string
     }>
   }
+  layout: Array<{
+    strategy: string
+    ds_count: number
+    vm_counts: number[]
+    used_mib: number[]
+    metrics: Record<string, number | string>
+  }>
+  recommended: string
+}
+const METRIC_MAP: Record<string, string> = {
+  total_ds_count: 'totalDsCount',
+  total_raw_capacity_mib: 'totalRawCapacityMib',
+  total_usable_capacity_mib: 'totalUsableCapacityMib',
+  total_used_capacity_mib: 'totalUsedCapacityMib',
+  avg_utilization_pct: 'avgUtilizationPct',
+  min_utilization_pct: 'minUtilizationPct',
+  max_utilization_pct: 'maxUtilizationPct',
+  avg_vm_density: 'avgVmDensity',
+  max_vm_density: 'maxVmDensity',
+  total_iops_placed: 'totalIopsPlaced',
+  max_iops_single_ds: 'maxIopsSingleDs',
+  iops_headroom_pct: 'iopsHeadroomPct',
+  isolation_score: 'isolationScore',
+  snapshot_granularity_rating: 'snapshotGranularityRating',
+  oversized_vm_count: 'oversizedVmCount',
 }
 
 const root = resolve(__dirname, '../..')
@@ -122,6 +150,31 @@ const check = (n: string) => {
       expect(f?.affectedCount, `hcnt${i}`).toBe(g.affected_count)
       expect(f?.cluster ? sha(f.cluster) : '', `hcl${i}`).toBe(g.cluster_h)
     })
+  }
+  expect(golden.layout, 'golden missing layout').toBeDefined()
+  {
+    const iops = parseIopsCsv(readFileSync(resolve(__dirname, '../data/IOPS.csv'), 'utf8'))
+    const props = generateAllProposals(sum, iops)
+    expect(props.length, 'layout n').toBe(golden.layout.length)
+    golden.layout.forEach((g, i) => {
+      const p = props[i]
+      const at = `${g.strategy}`
+      expect(p?.strategy, `lstrat${i}`).toBe(g.strategy)
+      expect(p?.datastores.length, `lds ${at}`).toBe(g.ds_count)
+      expect(
+        p?.datastores.map((d) => d.vmCount),
+        `lvm ${at}`,
+      ).toEqual(g.vm_counts)
+      for (const [k, u] of g.used_mib.entries())
+        near(p?.datastores[k]?.usedCapacityMib ?? Number.NaN, u, `lused ${at}[${k}]`)
+      const m = (p?.metrics ?? {}) as unknown as Record<string, number | string>
+      for (const [py, v] of Object.entries(g.metrics)) {
+        const got = m[METRIC_MAP[py] as string]
+        if (typeof v === 'string') expect(got, `lm ${at}.${py}`).toBe(v)
+        else near(got as number, v, `lm ${at}.${py}`)
+      }
+    })
+    expect(recommendStrategy(props), 'recommended').toBe(golden.recommended)
   }
 }
 
