@@ -8,7 +8,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!public", "!**/*.md", "!docs/CONFIGURATION.md"]
+    "includes": ["**", "!public", "!**/*.md", "!docs/CONFIGURATION.md", "!src/data/rules.json"]
   },
   "overrides": [
     {
