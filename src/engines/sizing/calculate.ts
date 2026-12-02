@@ -2,11 +2,12 @@ import type { VmRow } from '@/types'
 import type { Verdict } from '../classify/classify'
 import type { DrrTable } from './drrTable'
 import { effectiveDrr, type SizingSettings, type VmOverride } from './effectiveDrr'
-import { displayCategory } from './review'
+import { displayCategory, displaySubcategory } from './review'
 
 export interface SizedVm {
   vm: VmRow
   category: string
+  subcategory: string
   drr: number
   requiredMib: number
 }
@@ -44,8 +45,9 @@ export function calculate(
     if (o?.ignored) continue
     const drr = effectiveDrr(v, o, settings, table)
     const category = displayCategory(v, o, table)
+    const subcategory = displaySubcategory(v, o, table)
     const requiredMib = vm.provisionedMib / drr
-    sized.push({ vm, category, drr, requiredMib })
+    sized.push({ vm, category, subcategory, drr, requiredMib })
     const k = `${category}\u0000${drr}`
     const g = groups.get(k) ?? {
       category,

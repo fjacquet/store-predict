@@ -22,7 +22,7 @@ All notable changes to StorePredict are documented here.
 
 - Concerns screen (severity counts, findings with remediation, localized CSV export) and Layout screen (constraints panel, three-strategy comparison with a recommended badge, per-strategy datastore detail).
 - Health and layout engines ported from Python with parity tests against golden outputs.
-- Rulings: P3-R2 the default-IOPS lookup mirrors a v11 bug (every VM gets 50 IOPS when there is no performance data); fix pending user decision. P3-R4 the Layout screen shows a visible note when the data has no performance figures (every VM assumed at 50 IOPS, performance strategy and IOPS headroom indicative only). P3-R3 concerns CSV uses localized headers, an extra sample-VMs column and remediation last. The strategy comparison omits v11's total-IOPS-placed and max-IOPS-single-DS rows.
+- Rulings: P3-R2 fixed the v11 default-IOPS bug: without performance data every VM got 50 IOPS because the lookup used the category alone; it now uses `Category/Subcategory` (IOPS.csv keys), so layout numbers change for files without performance data. P3-R4 the Layout screen shows a visible note when the data has no performance figures (IOPS estimated per workload from defaults, performance strategy and IOPS headroom indicative only). P3-R3 concerns CSV uses localized headers, an extra sample-VMs column and remediation last. The strategy comparison omits v11's total-IOPS-placed and max-IOPS-single-DS rows.
 
 #### Plan 4: exports
 

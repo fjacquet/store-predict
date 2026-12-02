@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import iopsCsv from '@/data/IOPS.csv?raw'
 import type { VmRow } from '@/types'
 import type { SizedVm, SizingSummary } from '../sizing/calculate'
 import { parseIopsCsv } from './iops'
@@ -19,6 +20,7 @@ const vm = (
 ): SizedVm => ({
   vm: { rowIndex: i, provisionedMib: requiredMib, inUseMib: 0, peakIops } as VmRow,
   category,
+  subcategory: category,
   drr: 1,
   requiredMib,
 })
@@ -31,7 +33,7 @@ const summary = (vms: SizedVm[]): SizingSummary => ({
   totalRequiredMib: 0,
   weightedAvgDrr: 0,
 })
-const iops = new Map<string, number>([['Database', 800]])
+const iops = new Map<string, number>([['Database/Database', 800]])
 const gen = (vms: SizedVm[], c?: PlacementConstraints) =>
   generateAllProposals(summary(vms), iops, c)
 
@@ -51,6 +53,21 @@ describe('layout engine', () => {
     const some = gen([vm(0, 'Database', 10, 7), vm(1, 'File', 10)])[0]
     expect(some?.datastores[0]?.totalIops).toBe(7)
     expect(gen([vm(0, 'Other', 10)])[0]?.datastores[0]?.totalIops).toBe(50)
+  })
+  it('uses_workload_iops_default_when_no_performance_data', () => {
+    const real = parseIopsCsv(iopsCsv)
+    const sized = (i: number, category: string, subcategory: string): SizedVm => ({
+      ...vm(i, category, 10),
+      subcategory,
+    })
+    const s = summary([
+      sized(0, 'Database', 'Microsoft SQL'),
+      sized(1, 'Unknown (Reducible)', 'Unknown (Reducible)'),
+      sized(2, 'Nope', 'Missing'),
+    ])
+    const ds = generateAllProposals(s, real)[0]?.datastores ?? []
+    // 500 (SQL) + 50 (Unknown) + 50 (not in CSV -> DEFAULT_IOPS_FALLBACK)
+    expect(ds.reduce((a, d) => a + d.totalIops, 0)).toBe(600)
   })
   it('max_vms_per_ds_respected', () => {
     const c = { ...DEFAULT_CONSTRAINTS, maxVmsPerDs: 2 }

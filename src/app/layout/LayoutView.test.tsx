@@ -102,7 +102,9 @@ describe('LayoutView', () => {
   it('shows_no_performance_data_note_only_without_peak_iops', () => {
     load([vm(0, 1024)])
     const { unmount } = render(<LayoutView />)
-    expect(screen.getByRole('note')).toHaveTextContent(/every VM assumed at 50 IOPS/)
+    expect(screen.getByRole('note')).toHaveTextContent(
+      /estimated per workload from the IOPS defaults/,
+    )
     unmount()
     act(() => useSessionStore.getState().reset())
     load([{ ...vm(0, 1024), peakIops: 20 } as VmRow])

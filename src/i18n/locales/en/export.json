@@ -112,7 +112,7 @@
     "ds_count": "Datastores",
     "avg_util": "Average utilization %",
     "iops_headroom": "IOPS headroom %",
-    "no_perf_note": "IOPS assumed (50 per VM) — indicative"
+    "no_perf_note": "IOPS estimated per workload (defaults) — indicative"
   },
   "sheet": {
     "summary": "Summary",

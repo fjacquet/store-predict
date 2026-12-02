@@ -112,7 +112,7 @@
     "ds_count": "Datastores",
     "avg_util": "Utilisation moyenne %",
     "iops_headroom": "Marge d'IOPS %",
-    "no_perf_note": "IOPS supposées (50 par VM) — à titre indicatif"
+    "no_perf_note": "IOPS estimées par charge de travail (valeurs par défaut) — à titre indicatif"
   },
   "sheet": {
     "summary": "Résumé",

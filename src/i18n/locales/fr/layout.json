@@ -54,7 +54,7 @@
     "expand": "Afficher les VMs de {{name}}",
     "collapse": "Masquer les VMs de {{name}}"
   },
-  "no_perf": "Aucune donnée de performance : chaque VM est supposée à 50 IOPS — la stratégie performance et la marge d'IOPS sont indicatives uniquement.",
+  "no_perf": "Aucune donnée de performance : les IOPS sont estimées par charge de travail à partir des valeurs par défaut — la stratégie performance et la marge d'IOPS sont indicatives uniquement.",
   "hint": {
     "max_vms": "Entier de 1 à 500",
     "iops_budget": "Nombre supérieur à 0",

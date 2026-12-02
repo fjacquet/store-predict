@@ -268,13 +268,14 @@ export function generateAllProposals(
   c: PlacementConstraints = DEFAULT_CONSTRAINTS,
 ): LayoutProposal[] {
   const hasPerf = hasPerformanceData(summary)
-  // Python looks the default up by workload_category alone (never "Cat/Sub"), so rows in
-  // IOPS.csv do not match and the 50 fallback applies; mirrored for golden parity.
+  // IOPS.csv keys are the full "Category/Subcategory" string (v11 looked up the category alone: bug).
   const vms: VmRec[] = summary.vms.map((s) => ({
     rowIndex: s.vm.rowIndex,
     category: s.category,
     requiredMib: s.requiredMib,
-    peakIops: hasPerf ? (s.vm.peakIops ?? 0) : (iops.get(s.category) ?? DEFAULT_IOPS_FALLBACK),
+    peakIops: hasPerf
+      ? (s.vm.peakIops ?? 0)
+      : (iops.get(`${s.category}/${s.subcategory}`) ?? DEFAULT_IOPS_FALLBACK),
   }))
   return [
     proposal('consolidation', bfdPlace(vms, c, 'DS_CONSOL')),

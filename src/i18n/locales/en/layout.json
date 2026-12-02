@@ -54,7 +54,7 @@
     "expand": "Show VMs of {{name}}",
     "collapse": "Hide VMs of {{name}}"
   },
-  "no_perf": "No performance data: every VM assumed at 50 IOPS — performance strategy and IOPS headroom are indicative only.",
+  "no_perf": "No performance data: IOPS are estimated per workload from the IOPS defaults — performance strategy and IOPS headroom are indicative only.",
   "hint": {
     "max_vms": "Whole number from 1 to 500",
     "iops_budget": "Number greater than 0",

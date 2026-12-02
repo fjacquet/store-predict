@@ -112,7 +112,7 @@
     "ds_count": "Datastore",
     "avg_util": "Utilizzo medio %",
     "iops_headroom": "Margine IOPS %",
-    "no_perf_note": "IOPS ipotizzate (50 per VM) — indicativo"
+    "no_perf_note": "IOPS stimate per carico di lavoro (valori predefiniti) — indicativo"
   },
   "sheet": {
     "summary": "Riepilogo",
