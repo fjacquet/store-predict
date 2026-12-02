@@ -122,6 +122,16 @@ Pattern matching on VM Name and OS field maps VMs to workload categories from DR
 
 When a VM has multiple workload types selected, use the **lowest (most conservative)** DRR among them. Pre-sales needs defensible sizing numbers.
 
+## v12 rewrite in progress (branch `feat/v12-typescript-rewrite`)
+
+Browser-only TypeScript rewrite in `web/` (Python code under `src/` is untouched until cutover).
+
+- `web/src/engines/` — pure engines: `ingest/` (parsers, merge), `classify/` (rules + Python->JS regex translation), `sizing/` (DRR table, effective DRR, calculate). No React/DOM imports.
+- `web/src/data/rules.json` and `DRR.csv` — generated/copied from Python; regenerate rules with `.venv/bin/python scripts/export_rules.py` (must be deterministic: no git diff).
+- `web/golden/` — Python-produced golden outputs, gitignored; `.venv/bin/python scripts/export_golden.py` (local only, needs `samples/`).
+- Parity suite `web/src/__tests__/parity.test.ts` compares TS vs golden; it skips when `samples/` is absent.
+- Commands: `cd web && npm run dev | npm run typecheck | npm run test:run`; lint with `npx @biomejs/biome check .`.
+
 ## Conventions
 
 - All user-facing strings must go through `t()` from `store_predict.i18n` — French is primary locale (`'fr'`)
