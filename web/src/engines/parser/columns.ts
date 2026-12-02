@@ -42,6 +42,8 @@ export const LIVEOPTICS_ALIASES: Aliases = {
   vm_folder: ['Folder', 'Path', 'VM Folder'],
 }
 
+export const REQUIRED_LIVEOPTICS_COLUMNS = ['vm_name', 'os_name', 'provisioned_mib', 'in_use_mib']
+
 export const LIVEOPTICS_PERFORMANCE_ALIASES: Aliases = {
   vm_name: ['VM Name'],
   peak_iops: ['Peak IOPS', 'Peak Total IOPS'],
