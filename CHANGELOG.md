@@ -6,6 +6,8 @@ All notable changes to StorePredict are documented here.
 
 ## [12.0.0] - 2026-12-03
 
+_Paths under `web/` in the development notes below moved to the repo root at cutover, and the Python parity suite was retired at cutover._
+
 ### BREAKING
 
 - No server and no Docker image: StorePredict is now a static, browser-only app at <https://fjacquet.github.io/store-predict/>. Docs moved to `/store-predict/docs/` (old URLs redirect).

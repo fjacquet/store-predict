@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted, 2026-12-03. Supersedes the Python-specific ADRs marked "Superseded by 089" in the [index](index.md): 001, 007, 008, 010, 020, 022-028, 030-033, 039-041, 044-049, 051, 054, 060, 063, 066, 067, 069-071, 073-075, 080, 082-087.
+Accepted, 2026-12-03. Supersedes the Python-specific ADRs marked "Superseded by 089" in the [index](index.md): 001, 007, 008, 010, 020, 022-028, 030-033, 039-041, 044, 046-049, 051, 054, 060, 063, 066, 067, 069-071, 073-075, 080, 082-085, 087. It amends 045 (ECharts is now used directly, not through NiceGUI), 059 (IOPS defaults are looked up by `Category/Subcategory`) and 086 (PPTX is built with pptxgenjs-plus).
 
 ## Context
 

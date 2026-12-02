@@ -20,7 +20,7 @@ flowchart TD
     Store --> View["useSizingView<br/>(the only useMemo)"]
     View --> Classify["Classification<br/>rules + OS fallback, else Unclassified"]
     Classify --> Sizing["Sizing<br/>Provisioned / DRR"]
-    Sizing --> Screens["Review / Scope / Concerns / Layout"]
+    Sizing --> Screens["Review (with scope filter) / Concerns / Layout"]
     Sizing --> Export["export.worker.ts<br/>PPTX + XLSX"]
 ```
 

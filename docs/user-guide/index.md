@@ -9,8 +9,7 @@ StorePredict helps pre-sales engineers size PowerStore arrays by analyzing VMwar
 ```mermaid
 graph LR
     A[Upload] --> B[Review]
-    B --> C[Scope]
-    C --> D[Concerns]
+    B --> D[Concerns]
     D --> E[Layout]
     E --> F[Export]
 ```
@@ -28,24 +27,26 @@ VMs are listed one by one, sorted by capacity, each row shaded as a bar proporti
 - type a manual DRR, which wins over the workload DRR;
 - ignore it, or confirm it.
 
+Use the datacenter and cluster filters in the settings bar to limit the sizing to a scope.
+
 The KPI strip shows provisioned and required capacity, Unclassified capacity at the agreed DRR, and the share of capacity reviewed. Confirming or editing a VM counts as reviewed.
 
-### 3. Scope
-
-Restrict the sizing to selected datacenters and clusters.
-
-### 4. Concerns
+### 3. Concerns
 
 Health checks (missing data, powered-off ratio, unknown ratio, IOPS budget, HA, hardware versions and more) with severity and remediation hints. Export them as CSV.
 
-### 5. Layout
+### 4. Layout
 
 Compares three datastore strategies (consolidation, performance, uniform) and recommends one. When the export has no performance data, IOPS are estimated per workload from defaults, so the performance figures are indicative only.
 
-### 6. Export
+### 5. Export
 
 - **PPTX deck**: executive summary, DRR story, workload mix, recommendation, breakdown, layout and findings. Choose the deck language; add an optional customer logo (not saved in the session file).
 - **XLSX workbook**: summary, VM detail, layout and findings sheets.
+
+### Compute
+
+The Compute tab links to PreSizion for compute sizing.
 
 ## Session save and restore
 
@@ -59,7 +60,8 @@ The DRR depends on the workload type. Examples:
 |----------|-----|--------|
 | Database (SQL, Oracle) | 5:1 | High compression |
 | VDI Full Clone | 8:1 | Very high dedup |
-| VDI Linked Clone | 1:1 | Already deduped |
+| VDI Linked Clone / PVS | 2:1 | Mostly deduped already |
+| VDI Instant Clone | 1:1 | Already deduped |
 | Virtual Machines (general) | 5:1 | Standard |
 | Unknown (Reducible) | 5:1 | Default for Unclassified, adjustable |
 

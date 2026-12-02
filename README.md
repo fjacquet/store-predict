@@ -14,10 +14,10 @@ StorePredict runs entirely in your browser. Your exports are parsed locally, nev
 ## Features
 
 - **Upload**: RVTools `.xlsx`, LiveOptics `.xlsx`/`.csv`/`.zip`, or both merged.
-- **Review**: VM by VM, sorted by capacity, with rule provenance, per-VM workload and DRR overrides, and a "% reviewed" progress bar.
-- **Scope**: filter by datacenter and cluster.
+- **Review**: VM by VM, sorted by capacity, with rule provenance, per-VM workload and DRR overrides, a datacenter/cluster scope filter, and a "% reviewed" progress bar.
 - **Concerns**: health checks with remediation hints and CSV export.
 - **Layout**: three datastore strategies with a recommendation.
+- **Compute**: link to PreSizion for compute sizing.
 - **Export**: PowerPoint deck and Excel workbook, with an optional customer logo and a deck language.
 - **Session file**: save and restore your work as JSON.
 - **Languages**: French (primary), English, German, Italian.

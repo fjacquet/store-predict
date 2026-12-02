@@ -48,7 +48,7 @@ ADRs document key technical decisions made during StorePredict development.
 | [042](042-web-server-content-included-default.md) | Web servers default to content included (DRR=5) | Accepted | 2026-02-19 |
 | [043](043-i18n-architecture-t-wrapper-yaml.md) | i18n architecture — per-call locale via t() wrapper with YAML files | Accepted | 2026-02-20 |
 | [044](044-language-switch-page-reload.md) | Language switch via full page reload | Superseded by 089 | 2026-02-20 |
-| [045](045-echart-for-web-charts.md) | ECharts (NiceGUI ui.echart) for interactive web charts | Superseded by 089 | 2026-02-20 |
+| [045](045-echart-for-web-charts.md) | ECharts (NiceGUI ui.echart) for interactive web charts | Amended by 089 | 2026-02-20 |
 | [046](046-pdf-charts-page-two.md) | PDF charts on a dedicated second page | Superseded by 089 | 2026-02-20 |
 | [047](047-sankey-reportlab-strategy.md) | matplotlib for Sankey diagram in PDF | Superseded by 089 | 2026-02-20 |
 | [048](048-aggrid-community-detail-bar.md) | AG Grid Community constraint — detail bar instead of master-detail | Superseded by 089 | 2026-02-20 |
@@ -62,7 +62,7 @@ ADRs document key technical decisions made during StorePredict development.
 | [056](056-three-layout-strategies.md) | Three fixed layout strategies with tunable parameters | Accepted | 2026-02-21 |
 | [057](057-vmfs-not-vvol-layout.md) | VMFS datastore layout, not vVol | Accepted | 2026-02-21 |
 | [058](058-isolated-vm-dedicated-datastore.md) | Dedicated datastore for mission-critical VMs | Accepted | 2026-02-21 |
-| [059](059-default-iops-estimates.md) | Workload-based IOPS defaults for RVTools sizing | Accepted | 2026-02-21 |
+| [059](059-default-iops-estimates.md) | Workload-based IOPS defaults for RVTools sizing | Amended by 089 | 2026-02-21 |
 | [060](060-stable-row-identity-via-row-index.md) | Stable AG Grid row identity via row_index integer | Superseded by 089 | 2026-02-22 |
 | [061](061-health-check-pure-pipeline-module.md) | Health checks as a pure pipeline module, not a blocking pipeline stage | Accepted | 2026-02-22 |
 | [062](062-compute-presets-csv.md) | Compute presets from CSV, not hardcoded | Superseded by 076 | 2026-02-22 |
@@ -89,7 +89,7 @@ ADRs document key technical decisions made during StorePredict development.
 | [083](083-fastembed-offline-encoder.md) | FastEmbed (ONNX, BAAI/bge-small-en-v1.5) as offline embedding encoder | Superseded by 089 | 2026-05-23 |
 | [084](084-retire-llm-fallback-dormant.md) | Retire LLM classification from active pipeline; keep module dormant | Superseded by 089 | 2026-05-23 |
 | [085](085-curated-self-learning-exemplars.md) | Curated exemplars + in-memory same-file self-learning for semantic router | Superseded by 089 | 2026-05-23 |
-| [086](086-pptx-export.md) | PowerPoint (PPTX) export | Superseded by 089 | 2026-05-23 |
+| [086](086-pptx-export.md) | PowerPoint (PPTX) export | Amended by 089 | 2026-05-23 |
 | [087](087-remove-llm-tier.md) | Remove the dormant LLM classification tier | Superseded by 089 | 2026-05-24 |
 | [088](088-rvtools-guest-level-capacity.md) | RVTools capacity from the guest-level view (FTT-free, mount-aware) | Accepted | 2026-05-26 |
 | [089](089-browser-only-typescript-rewrite.md) | Browser-only TypeScript rewrite (v12) | Accepted | 2026-12-03 |

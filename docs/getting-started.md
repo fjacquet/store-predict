@@ -17,10 +17,9 @@ You can load one RVTools and one LiveOptics file together; they are merged. Pyth
 ## Workflow
 
 1. **Upload**: drop one or two exports, or a session file.
-2. **Review**: check each VM's workload and DRR, largest capacity first.
-3. **Scope**: limit the sizing to selected datacenters and clusters.
-4. **Concerns** and **Layout**: read the health findings and compare datastore strategies.
-5. **Export**: download the PPTX deck and XLSX workbook.
+2. **Review**: check each VM's workload and DRR, largest capacity first. Filter by datacenter and cluster here.
+3. **Concerns** and **Layout**: read the health findings and compare datastore strategies.
+4. **Export**: download the PPTX deck and XLSX workbook.
 
 See the [User Guide](user-guide/index.md) for each screen.
 

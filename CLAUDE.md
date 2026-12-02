@@ -44,7 +44,7 @@ npm run build
 npm run check:bundle-size
 npm run check:supply-chain
 
-# Docs
+# Docs only (not part of the gate)
 uvx --with-requirements docs/requirements.txt mkdocs build --strict
 ```
 
