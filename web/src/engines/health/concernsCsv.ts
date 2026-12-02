@@ -6,8 +6,10 @@ export type TFn = (key: string, opts?: Record<string, unknown>) => string
 // CWE-1236: spreadsheet apps evaluate cells starting with these as formulas.
 const FORMULA_LEAD = /^[=+\-@\t\r]/
 
+export const guardFormula = (v: string): string => (FORMULA_LEAD.test(v) ? `'${v}` : v)
+
 export const safeCsvCell = (v: string): string => {
-  const s = FORMULA_LEAD.test(v) ? `'${v}` : v
+  const s = guardFormula(v)
   return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s
 }
 
