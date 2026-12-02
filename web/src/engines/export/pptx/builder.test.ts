@@ -4,7 +4,7 @@ import { formatPct, formatRatio, formatTiB } from '@/format'
 
 import type { ExportModel } from '../model'
 import { buildPptx } from './builder'
-import { model } from './model.test-util'
+import { model, TIB } from './model.test-util'
 import { readPptx } from './readPptx.test-util'
 
 const build = async (m: ExportModel) => readPptx(await buildPptx(m, buildExportStrings(m.locale)))
@@ -91,5 +91,55 @@ describe('buildPptx', () => {
     expect(no.slideTexts[6]).toContain(NOTE)
     const yes = await build(m)
     expect(yes.slideTexts[6]).not.toContain(NOTE)
+  })
+})
+
+describe('buildPptx pagination and fit', () => {
+  const group = (i: number) => ({
+    category: `Cat${i}`,
+    drr: 3,
+    vmCount: 2,
+    provisionedMib: TIB,
+    inUseMib: TIB / 2,
+    requiredMib: TIB / 3,
+  })
+
+  it('30_groups_paginate_with_total_only_on_last', async () => {
+    const m = model()
+    const r = await build({ ...m, groups: Array.from({ length: 30 }, (_, i) => group(i)) })
+    const bd = r.slideTexts.filter((t) => t.includes(T('deck.breakdown')))
+    expect(bd.length).toBeGreaterThanOrEqual(2)
+    for (const t of bd) {
+      const cats = t.split('\n').filter((l) => /^Cat\d+$/.test(l))
+      expect(cats.length).toBeLessThanOrEqual(18)
+    }
+    const withTotal = bd.map((t) => t.includes(T('table.total')))
+    expect(withTotal.filter(Boolean).length).toBe(1)
+    expect(withTotal[withTotal.length - 1]).toBe(true)
+    expect(r.slideCount).toBe(9 + bd.length - 1)
+  })
+
+  it('40_findings_paginate', async () => {
+    const m = model()
+    const f = Array.from({ length: 40 }, (_, i) => ({
+      ...m.health.findings[0],
+      checkId: `c${i}`,
+      title: `Finding ${i}`,
+    })) as ExportModel['health']['findings']
+    const r = await build({ ...m, health: { ...m.health, findings: f } })
+    expect(r.slideTexts.filter((t) => t.includes(T('deck.health'))).length).toBeGreaterThanOrEqual(
+      2,
+    )
+  })
+
+  it('long_project_name_shrinks_title', async () => {
+    const short = await build(model())
+    const long = await build(model({ projectName: 'X'.repeat(80) }))
+    const sz = (xml: string, text: string) => {
+      const i = xml.indexOf(text)
+      const all = [...xml.slice(0, i).matchAll(/sz="(\d+)"/g)]
+      return Number(all[all.length - 1]?.[1])
+    }
+    expect(sz(long.slideXml[0] ?? '', 'XXXX')).toBeLessThan(sz(short.slideXml[0] ?? '', 'Acme'))
   })
 })

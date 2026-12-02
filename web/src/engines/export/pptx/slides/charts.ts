@@ -27,7 +27,7 @@ export function chartsSlide(c: Ctx, page: number): void {
         dataLabelFormatCode: '0%',
         dataLabelFontSize: 8,
         dataLabelFontFace: MONO,
-        dataLabelColor: C.white,
+        dataLabelColor: C.ink,
       },
     )
     slide.addChart(

@@ -11,6 +11,7 @@ const decode = (s: string) =>
 export interface ReadPptx {
   slideCount: number
   slideTexts: string[]
+  slideXml: string[]
   parts: string[]
 }
 
@@ -21,9 +22,9 @@ export function readPptx(bytes: ArrayBuffer): ReadPptx {
     .map((p) => /^ppt\/slides\/slide(\d+)\.xml$/.exec(p))
     .filter((m): m is RegExpExecArray => m !== null)
     .sort((a, b) => Number(a[1]) - Number(b[1]))
-  const slideTexts = slides.map((m) => {
-    const xml = strFromU8(files[m[0]] ?? new Uint8Array())
+  const slideXml = slides.map((m) => strFromU8(files[m[0]] ?? new Uint8Array()))
+  const slideTexts = slideXml.map((xml) => {
     return [...xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((t) => decode(t[1] ?? '')).join('\n')
   })
-  return { slideCount: slides.length, slideTexts, parts: Object.keys(files) }
+  return { slideCount: slides.length, slideTexts, slideXml, parts: Object.keys(files) }
 }

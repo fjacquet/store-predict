@@ -225,3 +225,11 @@ export function byCategory(
     }))
     .sort((a, b) => b.provGib - a.provGib)
 }
+
+export const ROWS_PER_SLIDE = 16
+
+export function chunk<T>(items: T[], size = ROWS_PER_SLIDE): T[][] {
+  const out: T[][] = []
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size))
+  return out.length ? out : [[]]
+}

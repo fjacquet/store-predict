@@ -19,8 +19,9 @@ export function titleSlide(c: Ctx, page: number): void {
     bold: true,
     color: C.gold,
   })
-  addText(slide, m.projectName || t('report_title'), G.margin, 1.95, G.contentW, 1.3, {
-    size: 40,
+  const title = m.projectName || t('report_title')
+  addText(slide, title, G.margin, 1.95, G.contentW, 1.3, {
+    size: title.length > 50 ? 22 : title.length > 30 ? 28 : 40,
     bold: true,
     color: C.white,
   })

@@ -16,7 +16,7 @@ export function execSummarySlide(c: Ctx, page: number): void {
   const loc = m.locale
   const slide = newSlide(c)
   addHeader(c, slide, t('deck.exec_summary'))
-  const inUse = m.groups.reduce((t, g) => t + g.inUseMib, 0)
+  const inUse = m.groups.reduce((sum, g) => sum + g.inUseMib, 0)
   const cards: Card[] = [
     { label: t('kpi.total_vms'), value: num(m.kpis.vmCount, loc) },
     { label: t('kpi.total_provisioned'), value: compact(m.kpis.provisionedMib, loc) },

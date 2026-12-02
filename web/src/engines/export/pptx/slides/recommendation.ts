@@ -35,7 +35,7 @@ export function recommendationSlide(c: Ctx, page: number): void {
       { top: 3.65, cols: 3, h: 1.3 },
     )
   }
-  if (m.vms.length > 0 || m.kpis.vmCount > 0) {
+  if (m.kpis.vmCount > 0) {
     cardGrid(
       c,
       slide,

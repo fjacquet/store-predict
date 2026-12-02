@@ -11,8 +11,7 @@ import { recommendationSlide } from './slides/recommendation'
 import { titleSlide } from './slides/title'
 import { workloadMixSlide } from './slides/workloadMix'
 
-type SlideFn = (c: Ctx, page: number) => void
-
+type SlideFn = (c: Ctx, page: number) => unknown
 // Order and conditions follow services/pptx_report.generate_report_pptx.
 export async function buildPptx(model: ExportModel, strings: ExportStrings): Promise<ArrayBuffer> {
   const pptx = new PptxGenJS()
@@ -30,6 +29,10 @@ export async function buildPptx(model: ExportModel, strings: ExportStrings): Pro
     chartsSlide,
   ]
   let page = 0
-  for (const f of plan) if (f) f(c, ++page)
+  for (const f of plan) {
+    if (!f) continue
+    const n = f(c, page + 1)
+    page += typeof n === 'number' ? n : 1
+  }
   return (await pptx.write({ outputType: 'arraybuffer' })) as ArrayBuffer
 }
