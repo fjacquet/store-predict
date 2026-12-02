@@ -34,5 +34,47 @@
   },
   "chart": {
     "title": "Capacité requise par charge de travail"
-  }
+  },
+  "table": {
+    "col": {
+      "select": "Sélection",
+      "confirm": "Confirmer",
+      "vm": "VM",
+      "os": "OS",
+      "cluster": "Cluster",
+      "provisioned": "Provisionné",
+      "workload": "Charge",
+      "source": "Origine",
+      "drr": "DRR",
+      "required": "Requis",
+      "ignore": "Ignorer",
+      "iops": "IOPS crête"
+    },
+    "prov": {
+      "rule": "Règle",
+      "os_fallback": "Repli OS",
+      "manual": "Manuel",
+      "unclassified": "Non classé"
+    },
+    "select_row": "Sélectionner {{name}}",
+    "select_all": "Tout sélectionner",
+    "confirm_row": "Confirmer {{name}}",
+    "ignore_row": "Ignorer {{name}}",
+    "pick_workload": "Changer la charge de {{name}}",
+    "drr_input": "DRR forcé pour {{name}}",
+    "reviewed_filter": "Statut de révision",
+    "reviewed": "Révisé",
+    "unreviewed": "Non révisé",
+    "bulk_workloads": "Définir les charges ({{count}})",
+    "bulk_confirm": "Confirmer la sélection ({{count}})",
+    "bulk_ignore": "Ignorer la sélection ({{count}})",
+    "bulk_unignore": "Ne plus ignorer la sélection ({{count}})"
+  },
+  "picker": {
+    "title": "Choisir les charges",
+    "effective": "DRR effectif {{ratio}} ({{category}})",
+    "none": "Aucune charge sélectionnée",
+    "close": "Terminé"
+  },
+  "go_upload": "Aller au dépôt de fichier"
 }

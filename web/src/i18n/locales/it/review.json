@@ -34,5 +34,47 @@
   },
   "chart": {
     "title": "Capacità richiesta per carico di lavoro"
-  }
+  },
+  "table": {
+    "col": {
+      "select": "Selezione",
+      "confirm": "Conferma",
+      "vm": "VM",
+      "os": "OS",
+      "cluster": "Cluster",
+      "provisioned": "Provisionato",
+      "workload": "Workload",
+      "source": "Origine",
+      "drr": "DRR",
+      "required": "Richiesto",
+      "ignore": "Ignora",
+      "iops": "IOPS di picco"
+    },
+    "prov": {
+      "rule": "Regola",
+      "os_fallback": "Fallback OS",
+      "manual": "Manuale",
+      "unclassified": "Non classificato"
+    },
+    "select_row": "Seleziona {{name}}",
+    "select_all": "Seleziona tutto",
+    "confirm_row": "Conferma {{name}}",
+    "ignore_row": "Ignora {{name}}",
+    "pick_workload": "Cambia workload di {{name}}",
+    "drr_input": "DRR forzato per {{name}}",
+    "reviewed_filter": "Stato di revisione",
+    "reviewed": "Rivisto",
+    "unreviewed": "Non rivisto",
+    "bulk_workloads": "Imposta workload ({{count}})",
+    "bulk_confirm": "Conferma selezione ({{count}})",
+    "bulk_ignore": "Ignora selezione ({{count}})",
+    "bulk_unignore": "Non ignorare più la selezione ({{count}})"
+  },
+  "picker": {
+    "title": "Seleziona i workload",
+    "effective": "DRR effettivo {{ratio}} ({{category}})",
+    "none": "Nessun workload selezionato",
+    "close": "Fatto"
+  },
+  "go_upload": "Vai al caricamento"
 }

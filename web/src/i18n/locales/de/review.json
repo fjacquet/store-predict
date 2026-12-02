@@ -34,5 +34,47 @@
   },
   "chart": {
     "title": "Erforderliche Kapazität pro Workload"
-  }
+  },
+  "table": {
+    "col": {
+      "select": "Auswahl",
+      "confirm": "Bestätigen",
+      "vm": "VM",
+      "os": "OS",
+      "cluster": "Cluster",
+      "provisioned": "Bereitgestellt",
+      "workload": "Workload",
+      "source": "Quelle",
+      "drr": "DRR",
+      "required": "Benötigt",
+      "ignore": "Ignorieren",
+      "iops": "Spitzen-IOPS"
+    },
+    "prov": {
+      "rule": "Regel",
+      "os_fallback": "OS-Fallback",
+      "manual": "Manuell",
+      "unclassified": "Nicht klassifiziert"
+    },
+    "select_row": "{{name}} auswählen",
+    "select_all": "Alle auswählen",
+    "confirm_row": "{{name}} bestätigen",
+    "ignore_row": "{{name}} ignorieren",
+    "pick_workload": "Workload von {{name}} ändern",
+    "drr_input": "DRR-Override für {{name}}",
+    "reviewed_filter": "Prüfstatus",
+    "reviewed": "Geprüft",
+    "unreviewed": "Ungeprüft",
+    "bulk_workloads": "Workloads festlegen ({{count}})",
+    "bulk_confirm": "Auswahl bestätigen ({{count}})",
+    "bulk_ignore": "Auswahl ignorieren ({{count}})",
+    "bulk_unignore": "Auswahl nicht mehr ignorieren ({{count}})"
+  },
+  "picker": {
+    "title": "Workloads auswählen",
+    "effective": "Effektive DRR {{ratio}} ({{category}})",
+    "none": "Kein Workload ausgewählt",
+    "close": "Fertig"
+  },
+  "go_upload": "Zum Upload"
 }

@@ -20,6 +20,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@tanstack/react-virtual": "3.13.24",
     "echarts": "^6.1.0",
     "echarts-for-react": "^3.0.6",
     "fflate": "^0.8.3",

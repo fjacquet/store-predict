@@ -34,5 +34,47 @@
   },
   "chart": {
     "title": "Required capacity by workload"
-  }
+  },
+  "table": {
+    "col": {
+      "select": "Select",
+      "confirm": "Confirm",
+      "vm": "VM",
+      "os": "OS",
+      "cluster": "Cluster",
+      "provisioned": "Provisioned",
+      "workload": "Workload",
+      "source": "Source",
+      "drr": "DRR",
+      "required": "Required",
+      "ignore": "Ignore",
+      "iops": "Peak IOPS"
+    },
+    "prov": {
+      "rule": "Rule",
+      "os_fallback": "OS fallback",
+      "manual": "Manual",
+      "unclassified": "Unclassified"
+    },
+    "select_row": "Select {{name}}",
+    "select_all": "Select all",
+    "confirm_row": "Confirm {{name}}",
+    "ignore_row": "Ignore {{name}}",
+    "pick_workload": "Change workload of {{name}}",
+    "drr_input": "DRR override for {{name}}",
+    "reviewed_filter": "Review status",
+    "reviewed": "Reviewed",
+    "unreviewed": "Unreviewed",
+    "bulk_workloads": "Set workloads ({{count}})",
+    "bulk_confirm": "Confirm selected ({{count}})",
+    "bulk_ignore": "Ignore selected ({{count}})",
+    "bulk_unignore": "Un-ignore selected ({{count}})"
+  },
+  "picker": {
+    "title": "Select workloads",
+    "effective": "Effective DRR {{ratio}} ({{category}})",
+    "none": "No workload selected",
+    "close": "Done"
+  },
+  "go_upload": "Go to Upload"
 }
