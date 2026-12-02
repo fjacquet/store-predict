@@ -124,22 +124,22 @@ When a VM has multiple workload types selected, use the **lowest (most conservat
 
 ## v12 rewrite in progress (branch `feat/v12-typescript-rewrite`)
 
-Browser-only TypeScript rewrite in `web/`. The Python app, Docker and parity oracle are removed; `rules.json`, `DRR.csv` and `IOPS.csv` in `web/src/data/` are now the source of truth, edited by hand.
+Browser-only TypeScript rewrite at the repo root. The Python app, Docker and parity oracle are removed; `rules.json`, `DRR.csv` and `IOPS.csv` in `src/data/` are now the source of truth, edited by hand.
 
-- `web/src/engines/` — pure engines: `parser/` (parsers, merge), `classify/` (rules + Python->JS regex translation), `sizing/` (DRR table, effective DRR, calculate). No React/DOM imports.
-- `web/src/data/rules.json` and `DRR.csv` — generated/copied from Python; regenerate rules with `.venv/bin/python scripts/export_rules.py` (must be deterministic: no git diff).
-- `web/golden/` — Python-produced golden outputs, gitignored; `.venv/bin/python scripts/export_golden.py` (local only, needs `samples/`).
-- Parity suite `web/src/__tests__/parity.test.ts` compares TS vs golden; it skips when `samples/` is absent.
-- Commands: `cd web && npm run dev | npm run typecheck | npm run test:run`; lint with `npx @biomejs/biome check .`.
-- `web/src/store/sessionStore.ts` — Zustand store: rows, overrides, settings, scope, view; `loadRows`/`restoreSession` replace everything (P2-1).
-- `web/src/hooks/useSizingView.ts` — the only `useMemo`: derives verdicts, in-scope rows, summary and KPIs from store inputs.
-- `web/src/worker/` — `parser.worker.ts` (SheetJS importer, with `export.worker.ts`) and pure `handleParse.ts`; `useIngest` posts files to it.
-- `web/src/engines/health/` — health checks (`healthChecks.ts`) and localized concerns CSV (`concernsCsv.ts`); UI in `web/src/app/concerns/`.
-- `web/src/engines/layout/` — datastore placement (`layout.ts`), IOPS defaults, strategy recommendation and constraint validation (`models.ts`); UI in `web/src/app/layout/`.
-- `web/src/engines/session/sessionFile.ts` — `serializeSession`/`parseSession` (zod); UI in `web/src/app/SessionButtons.tsx`.
-- `web/src/engines/export/` — `model.ts` (ExportModel from the same view the screens use), `pptx/` (pptxgenjs-plus, import confined here) and `xlsx/` builders; labels pre-translated via `app/export/exportStrings.ts`.
-- `web/src/worker/export.worker.ts` + pure `handleExport.ts` build the files off-thread; `web/src/hooks/useExport.ts` drives them; UI in `web/src/app/export/`.
-- Full gate: `cd web && npm run typecheck && npx @biomejs/biome check . && npm run test:coverage && npm run build && npm run check:bundle-size && npm run check:supply-chain`.
+- `src/engines/` — pure engines: `parser/` (parsers, merge), `classify/` (rules + Python->JS regex translation), `sizing/` (DRR table, effective DRR, calculate). No React/DOM imports.
+- `src/data/rules.json` and `DRR.csv` — generated/copied from Python; regenerate rules with `.venv/bin/python scripts/export_rules.py` (must be deterministic: no git diff).
+- `web/golden/` (untracked leftover) — Python-produced golden outputs, gitignored; `.venv/bin/python scripts/export_golden.py` (local only, needs `samples/`).
+- Parity suite `src/__tests__/parity.test.ts` compares TS vs golden; it skips when `samples/` is absent.
+- Commands: `npm run dev | npm run typecheck | npm run test:run`; lint with `npx @biomejs/biome check .`.
+- `src/store/sessionStore.ts` — Zustand store: rows, overrides, settings, scope, view; `loadRows`/`restoreSession` replace everything (P2-1).
+- `src/hooks/useSizingView.ts` — the only `useMemo`: derives verdicts, in-scope rows, summary and KPIs from store inputs.
+- `src/worker/` — `parser.worker.ts` (SheetJS importer, with `export.worker.ts`) and pure `handleParse.ts`; `useIngest` posts files to it.
+- `src/engines/health/` — health checks (`healthChecks.ts`) and localized concerns CSV (`concernsCsv.ts`); UI in `src/app/concerns/`.
+- `src/engines/layout/` — datastore placement (`layout.ts`), IOPS defaults, strategy recommendation and constraint validation (`models.ts`); UI in `src/app/layout/`.
+- `src/engines/session/sessionFile.ts` — `serializeSession`/`parseSession` (zod); UI in `src/app/SessionButtons.tsx`.
+- `src/engines/export/` — `model.ts` (ExportModel from the same view the screens use), `pptx/` (pptxgenjs-plus, import confined here) and `xlsx/` builders; labels pre-translated via `app/export/exportStrings.ts`.
+- `src/worker/export.worker.ts` + pure `handleExport.ts` build the files off-thread; `src/hooks/useExport.ts` drives them; UI in `src/app/export/`.
+- Full gate: `npm run typecheck && npx @biomejs/biome check . && npm run test:coverage && npm run build && npm run check:bundle-size && npm run check:supply-chain`.
 
 ## Conventions
 
