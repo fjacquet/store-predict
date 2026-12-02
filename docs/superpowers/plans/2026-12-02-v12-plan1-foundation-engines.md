@@ -100,13 +100,13 @@
                  "groups": [["<category>", 5.0, 0, 0.0, 0.0]] } }
   ```
   `groups` tuples are `[category, drr, vmCount, provisionedMib, requiredMib]`.
-  Cases: `rvtools` (`samples/rvtools.xlsx`), `liveoptics` (`samples/live-optics.xlsx`), `ciges_zip` (`samples/CIGES-IT_02_16_2026.zip`), `swigva` (`samples/SWIGVA01-MGT-02_02_20_2026/LiveOptics_3231048_VMWARE_02_20_2026.xlsx`), `merged` (`rvtools.xlsx` + `live-optics.xlsx` via `ingest_two_files`), `liveoptics_csv` (`main()` first writes the `VMs` sheet of `live-optics.xlsx` to `web/golden/live-optics-vms.csv`, then ingests that CSV — both engines parse the same file).
-  What the samples actually prove (checked 2026-12-02): `rvtools.xlsx` has vPartition + vDisk + vDatastore but no `Total disk capacity MiB` column, so the ADR-088 path is covered via the vDisk fallback; the vInfo-column branch is synthetic-only. `rvtools.xlsx` and `live-optics.xlsx` share **0** VM names, so `merged` proves concatenation and column defaults, not the join — the join is proven by Task 7 unit tests only. `liveoptics` and `ciges_zip` are the same dataset; `ciges_zip` proves extraction only.
+  Cases: `rvtools` (`samples/rvtools.xlsx`), `liveoptics` (`samples/live-optics.xlsx`), `liveoptics_zip` (a LiveOptics export zip), `liveoptics_dir` (a LiveOptics xlsx inside a sample subdirectory); inputs for every case are listed in the gitignored manifest `samples/golden-cases.json` (case id -> sample-relative paths), `merged` (`rvtools.xlsx` + `live-optics.xlsx` via `ingest_two_files`), `liveoptics_csv` (`main()` first writes the `VMs` sheet of `live-optics.xlsx` to `samples/golden-liveoptics.csv`, then ingests that CSV — both engines parse the same file).
+  What the samples actually prove (checked 2026-12-02): `rvtools.xlsx` has vPartition + vDisk + vDatastore but no `Total disk capacity MiB` column, so the ADR-088 path is covered via the vDisk fallback; the vInfo-column branch is synthetic-only. `rvtools.xlsx` and `live-optics.xlsx` share **0** VM names, so `merged` proves concatenation and column defaults, not the join — the join is proven by Task 7 unit tests only. `liveoptics` and `liveoptics_zip` are the same dataset; `liveoptics_zip` proves extraction only.
 
 - [ ] **Step 1: Write failing pytest** `test_golden_case_shape` building one case from a synthetic RVTools workbook written with openpyxl in `tmp_path` (3 VMs: one named `SQL01` with Windows Server, one `web01` Ubuntu, one `zzz` with empty OS). Assert: `conf` values are `rule_match`, `os_fallback`, `default`; `drr` for the `default` VM is 5.0; `h` is 12 hex chars; summary `total_vms == 3`.
 - [ ] **Step 2: Run** `rtk pytest tests/test_export_golden.py` — Expected: FAIL.
 - [ ] **Step 3: Implement `build_case(name, paths) -> dict` and `main()`.** Pipeline: `ingest_file` / `ingest_two_files` (zip: `extract_liveoptics_from_zip` to a temp file first); classify each row with `RuleRegistry(build_default_rules()).classify(vm_name, os_name, description, folder)` (semantic off, no ADR-080 reroute); `drr = DRRTable.from_csv(DRR_CSV_PATH).get_ratio(cat, sub)`; `calculate()` for summary, with `workload_category` = category. `main()` skips missing samples with a printed notice.
-- [ ] **Step 4: Run** `rtk pytest tests/test_export_golden.py && .venv/bin/python scripts/export_golden.py` — Expected: PASS; six JSON files plus `live-optics-vms.csv` in `web/golden/`; `git status` shows none of them.
+- [ ] **Step 4: Run** `rtk pytest tests/test_export_golden.py && .venv/bin/python scripts/export_golden.py` — Expected: PASS; six JSON files plus `samples/golden-liveoptics.csv`; `git status` shows none of them.
 - [ ] **Step 5: Commit** `test: golden oracle export from the Python engine`.
 
 ### Task 4: Workbook reading, column resolution, RVTools parser
@@ -142,7 +142,7 @@
     `numeric_vm_name_becomes_string` (VM cell `1234` → `vmName === '1234'`);
     `powerstate_maps_is_powered_on` (`poweredOn` → true, `poweredOff` → false);
     `missing_vinfo_throws` (`IngestionError` containing `vInfo`).
-  - `parity.test.ts` (`// @vitest-environment node`): golden files read from `web/golden/<case>.json`, raw inputs from `../samples/<input>` relative to `web/` (CSV case: `web/golden/live-optics-vms.csv`); each case is `it.skipIf` when its golden file or any input is missing; helper `loadCase(name)`; case `rvtools`: parsed rows (templates filtered, rowIndex reassigned 0..n-1) have the same length as golden `vms`; for each `i`, sha256(vmName).slice(0,12) === `h`, `|prov − provisionedMib| < 1e-6`, `|inuse − inUseMib| < 1e-6`.
+  - `parity.test.ts` (`// @vitest-environment node`): golden files read from `web/golden/<case>.json`, raw inputs from `../samples/<input>` relative to `web/` (CSV case: `samples/golden-liveoptics.csv`); each case is `it.skipIf` when its golden file or any input is missing; helper `loadCase(name)`; case `rvtools`: parsed rows (templates filtered, rowIndex reassigned 0..n-1) have the same length as golden `vms`; for each `i`, sha256(vmName).slice(0,12) === `h`, `|prov − provisionedMib| < 1e-6`, `|inuse − inUseMib| < 1e-6`.
 - [ ] **Step 2: Run** `cd web && npx vitest run src/engines/parser src/__tests__/parity.test.ts` — Expected: FAIL.
 - [ ] **Step 3: Implement** `columns.ts`, `errors.ts`, `rvtools.ts` per the Python source. Text cells via `String(v ?? '').trim()` only where Python strips (join keys); numeric via `Number(v)` with NaN → 0. A temporary `ingestRows(rows)` helper in `parity.test.ts` filters templates and assigns rowIndex until Task 6 provides `ingest`.
 - [ ] **Step 4: Run** the same command — Expected: PASS (rvtools parity green locally).
@@ -152,13 +152,13 @@
 
 **Files:**
 - Create: `web/src/engines/parser/liveoptics.ts`, test `web/src/engines/parser/liveoptics.test.ts`
-- Modify: `web/src/__tests__/parity.test.ts` (cases `liveoptics`, `swigva`)
+- Modify: `web/src/__tests__/parity.test.ts` (cases `liveoptics`, `liveoptics_dir`)
 
 **Interfaces:**
 - Produces: `export function parseLiveopticsXlsx(wb: ParsedWorkbook): VmRow[]`, `export function parseLiveopticsCsv(text: string): VmRow[]`
 - Behaviour source of truth: `src/store_predict/pipeline/parsers/liveoptics.py` (VMs sheet; VM Disks per-VM sum override joined by MOB ID then name; VM Performance join incl. KB/s → MB/s and `iops_8k_equivalent`).
 
-- [ ] **Step 1: Write failing tests:** `vm_disks_sum_overrides_vms_sheet` (VMs sheet 100 GiB, VM Disks 3 disks summing 300 GiB → 307200 MiB); `missing_vm_disks_keeps_vms_sheet`; `performance_joined_by_name` (Peak IOPS 1200 → `peakIops === 1200`, absent VM → `null`); `missing_performance_sheet_yields_nulls`; `csv_with_bom_parses` (UTF-8 BOM header `﻿VM Name,VM OS,...`); `csv_leading_zero_name_kept` (`0123` → `vmName === '0123'`); `csv_date_like_name_kept` (`2024-01-05` → `vmName === '2024-01-05'`). Byte decoding (UTF-8 / Latin-1) belongs to the caller (Task 6). Parity cases `liveoptics`, `swigva`, `liveoptics_csv`: same assertions as Task 4.
+- [ ] **Step 1: Write failing tests:** `vm_disks_sum_overrides_vms_sheet` (VMs sheet 100 GiB, VM Disks 3 disks summing 300 GiB → 307200 MiB); `missing_vm_disks_keeps_vms_sheet`; `performance_joined_by_name` (Peak IOPS 1200 → `peakIops === 1200`, absent VM → `null`); `missing_performance_sheet_yields_nulls`; `csv_with_bom_parses` (UTF-8 BOM header `﻿VM Name,VM OS,...`); `csv_leading_zero_name_kept` (`0123` → `vmName === '0123'`); `csv_date_like_name_kept` (`2024-01-05` → `vmName === '2024-01-05'`). Byte decoding (UTF-8 / Latin-1) belongs to the caller (Task 6). Parity cases `liveoptics`, `liveoptics_dir`, `liveoptics_csv`: same assertions as Task 4.
 - [ ] **Step 2: Run** `cd web && npx vitest run src/engines/parser/liveoptics.test.ts src/__tests__/parity.test.ts` — Expected: FAIL.
 - [ ] **Step 3: Implement.** CSV: parse with SheetJS in raw mode (no per-cell value inference — verify the exact option, e.g. `raw: true`, against SheetJS docs) into a `ParsedWorkbook` with one sheet named `VMs`; numeric columns converted explicitly with `Number()`; then share the xlsx VMs-sheet path.
 - [ ] **Step 4: Run** same command — Expected: PASS.
@@ -168,7 +168,7 @@
 
 **Files:**
 - Create: `web/src/engines/parser/detect.ts`, `web/src/engines/parser/zip.ts`, `web/src/engines/parser/ingest.ts`, tests alongside
-- Modify: `web/src/__tests__/parity.test.ts` (case `ciges_zip`; replace temporary helper with `ingest`)
+- Modify: `web/src/__tests__/parity.test.ts` (case `liveoptics_zip`; replace temporary helper with `ingest`)
 
 **Interfaces:**
 - Produces:
@@ -182,7 +182,7 @@
 - Behaviour source of truth: `ingestion.py` (`detect_format`, `ingest_file`, `ingest_two_files`), `zip_extraction.py`, `_zip_safety.py`, `validation.py`.
 - Limits copied verbatim from `_zip_safety.py` and `validation.py` (member count, total uncompressed bytes, xlsx magic `PK\x03\x04`).
 
-- [ ] **Step 1: Write failing tests:** `xlsx_with_vinfo_is_rvtools`; `xlsx_with_vms_is_liveoptics`; `csv_with_vm_name_header_is_liveoptics_csv`; `pdf_bytes_rejected` (magic mismatch → `IngestionError`); `zip_member_with_dotdot_rejected`; `zip_over_uncompressed_limit_rejected`; `zip_without_liveoptics_member_rejected`; `two_rvtools_files_rejected` (message contains `same format`); `templates_filtered_and_rowindex_contiguous`; `csv_latin1_fallback` (bytes invalid as UTF-8 decode via `TextDecoder('utf-8', { fatal: true })` failure → `latin1`). Parity case `ciges_zip` via `ingest([{ name, bytes }])`.
+- [ ] **Step 1: Write failing tests:** `xlsx_with_vinfo_is_rvtools`; `xlsx_with_vms_is_liveoptics`; `csv_with_vm_name_header_is_liveoptics_csv`; `pdf_bytes_rejected` (magic mismatch → `IngestionError`); `zip_member_with_dotdot_rejected`; `zip_over_uncompressed_limit_rejected`; `zip_without_liveoptics_member_rejected`; `two_rvtools_files_rejected` (message contains `same format`); `templates_filtered_and_rowindex_contiguous`; `csv_latin1_fallback` (bytes invalid as UTF-8 decode via `TextDecoder('utf-8', { fatal: true })` failure → `latin1`). Parity case `liveoptics_zip` via `ingest([{ name, bytes }])`.
 - [ ] **Step 2: Run** `cd web && npx vitest run src/engines/parser src/__tests__/parity.test.ts` — Expected: FAIL.
 - [ ] **Step 3: Implement** with `fflate.unzipSync` after a central-directory pre-check (`fflate` `unzipSync` `filter` callback sees `originalSize` — reject before inflating). `ingest` dispatches parsers; two files go through `mergeDualSources` (Task 7) — until Task 7 lands, two-file input throws `IngestionError('merge not implemented')`.
 - [ ] **Step 4: Run** same command — Expected: PASS.

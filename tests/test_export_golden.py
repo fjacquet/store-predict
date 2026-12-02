@@ -39,3 +39,19 @@ def test_golden_case_shape(tmp_path):
     assert all(re.fullmatch(r"[0-9a-f]{12}", v["h"]) for v in case["vms"])
     assert case["summary"]["total_vms"] == 3
     assert sum(g[2] for g in case["summary"]["groups"]) == 3
+
+
+def test_inputs_relative_to_base(tmp_path):
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "vInfo"
+    ws.append(["VM", "OS according to the VMware Tools", "Provisioned MiB", "In Use MiB", "Template", "Powerstate"])
+    ws.append(["a", None, 1000, 500, False, "poweredOn"])
+    (tmp_path / "sub").mkdir()
+    wb.save(tmp_path / "sub" / "rv.xlsx")
+    case = _load().build_case("x", [tmp_path / "sub" / "rv.xlsx"], tmp_path)
+    assert case["inputs"] == ["sub/rv.xlsx"]
+
+
+def test_missing_manifest_returns_none(tmp_path):
+    assert _load().load_cases(tmp_path / "nope.json") is None

@@ -49,12 +49,7 @@ const root = resolve(__dirname, '../..')
 const goldenPath = (n: string) => resolve(root, 'golden', `${n}.json`)
 const loadCase = (n: string) => {
   const g = JSON.parse(readFileSync(goldenPath(n), 'utf8')) as Golden
-  const find = (f: string) =>
-    [
-      resolve(root, '../samples', f),
-      resolve(root, '../samples/SWIGVA01-MGT-02_02_20_2026', f),
-      resolve(root, 'golden', f),
-    ].find((p) => existsSync(p)) ?? resolve(root, '../samples', f)
+  const find = (f: string) => resolve(root, '../samples', f)
   return { golden: g, inputs: g.inputs.map(find) }
 }
 const available = (n: string) =>
@@ -103,6 +98,6 @@ const check = (n: string) => {
 }
 
 describe('parity with Python oracle', () => {
-  for (const n of ['rvtools', 'liveoptics', 'swigva', 'liveoptics_csv', 'ciges_zip', 'merged'])
+  for (const n of ['rvtools', 'liveoptics', 'liveoptics_dir', 'liveoptics_csv', 'liveoptics_zip', 'merged'])
     it.skipIf(!available(n))(n, () => check(n))
 })

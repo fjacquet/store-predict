@@ -31,7 +31,7 @@ def _text(row: pd.Series, col: str) -> str:
     return str(row[col]) if col in row.index and pd.notna(row[col]) else ""
 
 
-def build_case(name: str, paths: list[Path]) -> dict:
+def build_case(name: str, paths: list[Path], base: Path | None = None) -> dict:
     if len(paths) == 2:
         df = ingest_two_files(paths[0], paths[1])
     elif paths[0].suffix == ".zip":
@@ -80,7 +80,7 @@ def build_case(name: str, paths: list[Path]) -> dict:
         vm["req"] = calc.required_mib
     return {
         "case": name,
-        "inputs": [p.name for p in paths],
+        "inputs": [p.relative_to(base).as_posix() if base else p.name for p in paths],
         "vms": vms,
         "summary": {
             "total_vms": summary.total_vms,
@@ -96,26 +96,31 @@ def build_case(name: str, paths: list[Path]) -> dict:
     }
 
 
+def load_cases(manifest: Path) -> dict[str, list[Path]] | None:
+    """Case id -> sample paths from the gitignored manifest (sample-relative); None if absent."""
+    if not manifest.exists():
+        return None
+    raw = json.loads(manifest.read_text())
+    cases = {k: [SAMPLES / rel for rel in v] for k, v in raw.items()}
+    if "liveoptics" in cases:  # derived: both engines parse the same CSV
+        csv = SAMPLES / "golden-liveoptics.csv"
+        if cases["liveoptics"][0].exists():
+            pd.read_excel(cases["liveoptics"][0], sheet_name="VMs").to_csv(csv, index=False)
+        cases["liveoptics_csv"] = [csv]
+    return cases
+
+
 def main() -> None:
+    cases = load_cases(SAMPLES / "golden-cases.json")
+    if cases is None:
+        print("skip: samples/golden-cases.json not found (maps case id -> sample-relative paths)")
+        return
     OUT.mkdir(parents=True, exist_ok=True)
-    rv = SAMPLES / "rvtools.xlsx"
-    lo = SAMPLES / "live-optics.xlsx"
-    csv = OUT / "live-optics-vms.csv"
-    if lo.exists():
-        pd.read_excel(lo, sheet_name="VMs").to_csv(csv, index=False)
-    cases = {
-        "rvtools": [rv],
-        "liveoptics": [lo],
-        "ciges_zip": [SAMPLES / "CIGES-IT_02_16_2026.zip"],
-        "swigva": [SAMPLES / "SWIGVA01-MGT-02_02_20_2026" / "LiveOptics_3231048_VMWARE_02_20_2026.xlsx"],
-        "merged": [rv, lo],
-        "liveoptics_csv": [csv],
-    }
     for name, paths in cases.items():
         if not all(p.exists() for p in paths):
             print(f"skip {name}: missing input")
             continue
-        case = build_case(name, paths)
+        case = build_case(name, paths, SAMPLES)
         (OUT / f"{name}.json").write_text(json.dumps(case, indent=1) + "\n")
         print(f"wrote {name}: {case['summary']['total_vms']} VMs")
 
