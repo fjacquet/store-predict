@@ -67,7 +67,7 @@ const check = (n: string) => {
     expect(sha(r.vmName), `h@${g.i}`).toBe(g.h)
     expect(Math.abs(r.provisionedMib - g.prov), `prov@${g.i}`).toBeLessThan(1e-6)
     expect(Math.abs(r.inUseMib - g.inuse), `inuse@${g.i}`).toBeLessThan(1e-6)
-    const v = verdicts[g.i]
+    const v = verdicts.get((rows[g.i] as VmRow).rowIndex)
     expect(v?.ruleName, `rule@${g.i}`).toBe(g.rule)
     expect(v?.category, `cat@${g.i}`).toBe(g.cat)
     expect(v?.subcategory, `sub@${g.i}`).toBe(g.sub)
@@ -98,6 +98,13 @@ const check = (n: string) => {
 }
 
 describe('parity with Python oracle', () => {
-  for (const n of ['rvtools', 'liveoptics', 'liveoptics_dir', 'liveoptics_csv', 'liveoptics_zip', 'merged'])
+  for (const n of [
+    'rvtools',
+    'liveoptics',
+    'liveoptics_dir',
+    'liveoptics_csv',
+    'liveoptics_zip',
+    'merged',
+  ])
     it.skipIf(!available(n))(n, () => check(n))
 })

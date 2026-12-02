@@ -95,7 +95,7 @@ describe('effectiveDrr', () => {
 
 describe('calculate', () => {
   const vms = [vm(0, 100), vm(1, 200), vm(2, 300)]
-  const vs = [vOra, vOra, vOra]
+  const vs = new Map([0, 1, 2].map((i) => [i, vOra]))
   it('ignored_vm_excluded_from_totals', () => {
     const r = calculate(vms, vs, new Map<number, VmOverride>([[1, { ignored: true }]]), s, table)
     expect(r.totalVms).toBe(2)
@@ -110,13 +110,34 @@ describe('calculate', () => {
       ['Database', 5, 2],
     ])
   })
+  it('verdicts follow rowIndex, not position, for sorted/filtered vms', () => {
+    const vOther: Verdict = {
+      category: 'Database',
+      subcategory: 'DB2',
+      ruleName: 'r',
+      provenance: 'rule',
+    }
+    const verdicts = new Map([
+      [0, vOra],
+      [1, vOra],
+      [2, vOther],
+    ])
+    const r = calculate([vm(2, 300), vm(0, 100)], verdicts, new Map(), s, table)
+    expect(r.vms.map((x) => [x.vm.rowIndex, x.drr])).toEqual([
+      [2, table.ratio(db2)],
+      [0, 5],
+    ])
+  })
+  it('throws when a vm has no verdict', () => {
+    expect(() => calculate([vm(7, 1)], new Map(), new Map(), s, table)).toThrow(/row 7/)
+  })
   it('empty input yields zero average', () => {
-    expect(calculate([], [], new Map(), s, table).weightedAvgDrr).toBe(0)
+    expect(calculate([], new Map(), new Map(), s, table).weightedAvgDrr).toBe(0)
   })
   it('category follows first override workload', () => {
     const r = calculate(
       [vm(0, 10)],
-      [vOra],
+      new Map([[0, vOra]]),
       new Map([[0, { workloads: [{ category: 'Zed', subcategory: 'q' }] }]]),
       s,
       table,

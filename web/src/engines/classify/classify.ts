@@ -74,6 +74,7 @@ export function classifyVm(
   return { ...UNCLASSIFIED, ruleName: 'default', provenance: 'unclassified' }
 }
 
-export function classifyAll(rules: CompiledRule[], vms: VmRow[]): Verdict[] {
-  return vms.map((v) => classifyVm(rules, v))
+/** Verdicts keyed by VmRow.rowIndex, so callers can sort/filter VMs without losing the pairing. */
+export function classifyAll(rules: CompiledRule[], vms: VmRow[]): Map<number, Verdict> {
+  return new Map(vms.map((v) => [v.rowIndex, classifyVm(rules, v)]))
 }

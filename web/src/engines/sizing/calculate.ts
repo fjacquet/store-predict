@@ -29,17 +29,18 @@ export interface SizingSummary {
 
 export function calculate(
   vms: VmRow[],
-  verdicts: Verdict[],
+  verdicts: ReadonlyMap<number, Verdict>,
   overrides: ReadonlyMap<number, VmOverride>,
   settings: SizingSettings,
   table: DrrTable,
 ): SizingSummary {
   const sized: SizedVm[] = []
   const groups = new Map<string, WorkloadGroup>()
-  vms.forEach((vm, i) => {
+  for (const vm of vms) {
     const o = overrides.get(vm.rowIndex)
-    const v = verdicts[i] as Verdict
-    if (o?.ignored) return
+    const v = verdicts.get(vm.rowIndex)
+    if (!v) throw new Error(`calculate: no verdict for VM row ${vm.rowIndex}`)
+    if (o?.ignored) continue
     const drr = effectiveDrr(v, o, settings, table)
     const category = o?.workloads?.[0]?.category ?? v.category
     const requiredMib = vm.provisionedMib / drr
@@ -58,7 +59,7 @@ export function calculate(
     g.inUseMib += vm.inUseMib
     g.requiredMib += requiredMib
     groups.set(k, g)
-  })
+  }
   // Python sorted(): code-point string order (not localeCompare), then numeric.
   const sorted = [...groups.values()].sort((a, b) =>
     a.category === b.category ? a.drr - b.drr : a.category < b.category ? -1 : 1,
