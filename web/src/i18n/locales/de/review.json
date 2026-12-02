@@ -70,7 +70,8 @@
     "bulk_workloads": "Workloads festlegen ({{count}})",
     "bulk_confirm": "Auswahl bestätigen ({{count}})",
     "bulk_ignore": "Auswahl ignorieren ({{count}})",
-    "bulk_unignore": "Auswahl nicht mehr ignorieren ({{count}})"
+    "bulk_unignore": "Auswahl nicht mehr ignorieren ({{count}})",
+    "scroller": "VM-Prüftabelle"
   },
   "picker": {
     "title": "Workloads auswählen",

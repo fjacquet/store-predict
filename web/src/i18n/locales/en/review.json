@@ -70,7 +70,8 @@
     "bulk_workloads": "Set workloads ({{count}})",
     "bulk_confirm": "Confirm selected ({{count}})",
     "bulk_ignore": "Ignore selected ({{count}})",
-    "bulk_unignore": "Un-ignore selected ({{count}})"
+    "bulk_unignore": "Un-ignore selected ({{count}})",
+    "scroller": "VM review table"
   },
   "picker": {
     "title": "Select workloads",

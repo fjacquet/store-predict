@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { parseSession, SessionFileError, serializeSession } from '@/engines/session/sessionFile'
@@ -26,7 +26,10 @@ describe('SessionButtons', () => {
       blob = b as Blob
       return 'blob:x'
     }
-    URL.revokeObjectURL = () => {}
+    let revoked = 0
+    URL.revokeObjectURL = () => {
+      revoked++
+    }
     const click = HTMLAnchorElement.prototype.click
     HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
       name = this.download
@@ -37,7 +40,10 @@ describe('SessionButtons', () => {
         s().loadRows([{ rowIndex: 0 } as VmRow], ['a.xlsx'])
       })
       render(<SessionButtons />)
-      await userEvent.click(screen.getByRole('button', { name: /save session/i }))
+      fireEvent.click(screen.getByRole('button', { name: /save session/i }))
+      expect(revoked).toBe(0) // deferred past the click
+      await new Promise((r) => setTimeout(r, 5))
+      expect(revoked).toBe(1)
       expect(name).toMatch(/^storepredict-acme-\d{8}\.json$/)
       expect(JSON.parse(await (blob as Blob).text()).projectName).toBe('Acme')
     } finally {

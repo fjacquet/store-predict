@@ -26,7 +26,7 @@ export function SessionButtons() {
     a.href = url
     a.download = sessionFileName(s.projectName, now)
     a.click()
-    URL.revokeObjectURL(url)
+    setTimeout(() => URL.revokeObjectURL(url), 0) // let the browser start the download first
   }
 
   return (

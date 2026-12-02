@@ -97,6 +97,8 @@ describe('ReviewTable', () => {
     expect(ov(0)?.ignored).toBeUndefined()
     const row = screen.getByText('vm2').closest('tr') as HTMLElement
     expect(row).toHaveAttribute('data-ignored', 'true')
+    expect(row.className).not.toMatch(/opacity-/) // AA: no text fading
+    expect(within(row).getByText('vm2')).toHaveClass('line-through')
     await user.click(screen.getByRole('button', { name: /^un-ignore selected/i }))
     expect(ov(1)?.ignored).toBe(false)
   })
@@ -177,5 +179,25 @@ describe('ReviewTable', () => {
     await user.type(screen.getByRole('searchbox'), 'vm1')
     expect(screen.queryByText('vm0')).toBeNull()
     expect(screen.getByText('vm1')).toBeInTheDocument()
+  })
+
+  it('scroller_is_a_labelled_focusable_region', () => {
+    load([mk(0)])
+    render(<Table />)
+    const region = screen.getByRole('region', { name: /VM review table/i })
+    expect(region).toHaveAttribute('tabindex', '0')
+  })
+
+  it('select_all_is_indeterminate_when_partially_selected', async () => {
+    const user = userEvent.setup()
+    load([mk(0), mk(1)])
+    render(<Table />)
+    const all = screen.getByRole('checkbox', { name: /select all/i }) as HTMLInputElement
+    expect(all.indeterminate).toBe(false)
+    await user.click(screen.getByRole('checkbox', { name: /select vm0/i }))
+    expect(all.indeterminate).toBe(true)
+    await user.click(all)
+    expect(all.indeterminate).toBe(false)
+    expect(all.checked).toBe(true)
   })
 })

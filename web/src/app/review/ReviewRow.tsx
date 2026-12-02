@@ -107,7 +107,7 @@ export function ReviewRow(p: RowProps) {
       role="row"
       aria-rowindex={p.index + 2}
       data-ignored={ignored}
-      className={`absolute flex w-full min-w-[1100px] border-b border-surface-100 text-sm dark:border-surface-800 ${ignored ? 'opacity-40' : ''}`}
+      className={`absolute flex w-full min-w-[1100px] border-b border-surface-100 text-sm dark:border-surface-800 ${ignored ? 'italic text-slate-600 dark:text-slate-300' : ''}`}
       style={{
         height: ROW_HEIGHT,
         transform: `translateY(${p.top}px)`,
@@ -132,7 +132,11 @@ export function ReviewRow(p: RowProps) {
           {o?.confirmed ? '✓' : '○'}
         </button>
       </td>
-      <td role="cell" title={vm.vmName} className={cell('vm', 'truncate')}>
+      <td
+        role="cell"
+        title={vm.vmName}
+        className={cell('vm', ignored ? 'truncate line-through' : 'truncate')}
+      >
         {vm.vmName}
       </td>
       <td role="cell" title={vm.osName} className={cell('os', 'truncate')}>

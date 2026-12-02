@@ -70,7 +70,8 @@
     "bulk_workloads": "Imposta workload ({{count}})",
     "bulk_confirm": "Conferma selezione ({{count}})",
     "bulk_ignore": "Ignora selezione ({{count}})",
-    "bulk_unignore": "Non ignorare più la selezione ({{count}})"
+    "bulk_unignore": "Non ignorare più la selezione ({{count}})",
+    "scroller": "Tabella di revisione delle VM"
   },
   "picker": {
     "title": "Seleziona i workload",

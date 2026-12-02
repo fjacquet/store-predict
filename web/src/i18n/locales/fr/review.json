@@ -70,7 +70,8 @@
     "bulk_workloads": "Définir les charges ({{count}})",
     "bulk_confirm": "Confirmer la sélection ({{count}})",
     "bulk_ignore": "Ignorer la sélection ({{count}})",
-    "bulk_unignore": "Ne plus ignorer la sélection ({{count}})"
+    "bulk_unignore": "Ne plus ignorer la sélection ({{count}})",
+    "scroller": "Tableau de revue des VM"
   },
   "picker": {
     "title": "Choisir les charges",

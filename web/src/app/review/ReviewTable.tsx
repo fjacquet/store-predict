@@ -148,9 +148,11 @@ export function ReviewTable({ view }: { view: SizingView }) {
         </div>
       ) : null}
 
-      <div
+      <section
         ref={scrollRef}
-        tabIndex={-1}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard-reachable (WCAG 2.1.1); also the focus fallback when the opener is virtualized away
+        tabIndex={0}
+        aria-label={t('table.scroller')}
         className="max-h-[60vh] overflow-auto rounded-md border border-surface-200 dark:border-surface-700"
       >
         <table role="table" aria-rowcount={rows.length + 1} className="block">
@@ -171,6 +173,9 @@ export function ReviewTable({ view }: { view: SizingView }) {
                     <input
                       type="checkbox"
                       aria-label={t('table.select_all')}
+                      ref={(el) => {
+                        if (el) el.indeterminate = sel.length > 0 && sel.length < rows.length
+                      }}
                       checked={rows.length > 0 && sel.length === rows.length}
                       onChange={(e) =>
                         setSelected(
@@ -224,7 +229,7 @@ export function ReviewTable({ view }: { view: SizingView }) {
             })}
           </tbody>
         </table>
-      </div>
+      </section>
 
       {picking ? (
         <WorkloadPicker
