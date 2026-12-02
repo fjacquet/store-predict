@@ -17,3 +17,10 @@ site/
 .env.*
 .vscode/
 .idea/
+
+coverage.xml
+sbom*.json
+sbom*.xml
+.nicegui/
+.coverage
+.coverage.*
