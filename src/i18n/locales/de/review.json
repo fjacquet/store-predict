@@ -1,5 +1,6 @@
 {
   "title": "Klassifizierungen überprüfen",
+  "duplicates_ignored": "{{count}} VM(s), die in mehreren RVTools-Dateien vorkommen, wurden nur einmal gezählt.",
   "project_label": "Projekt: {{name}}",
   "no_data": "Keine Daten hochgeladen.",
   "new_analysis": "Neue Analyse",

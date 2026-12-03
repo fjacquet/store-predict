@@ -29,6 +29,16 @@ describe('useIngest session routing', () => {
     expect(s().overrides.get(0)).toEqual({ confirmed: true })
   })
 
+  it('six_files_rejected_before_worker', async () => {
+    const files = [1, 2, 3, 4, 5, 6].map((i) => new File(['x'], `a${i}.xlsx`))
+    const { result } = renderHook(() => useIngest())
+    await act(() => result.current.ingestFiles(files))
+    expect(result.current.error).toBe(
+      'Upload at most five data files (up to four RVTools and one LiveOptics).',
+    )
+    expect(s().sourceNames).toEqual(['old.xlsx'])
+  })
+
   it('json_with_other_files_is_rejected', async () => {
     const { result } = renderHook(() => useIngest())
     await act(() => result.current.ingestFiles([json('{}'), new File(['x'], 'a.csv')]))

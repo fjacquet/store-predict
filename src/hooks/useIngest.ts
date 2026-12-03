@@ -49,7 +49,7 @@ export function useIngest() {
       setError(t('session.single_file'))
       return
     }
-    if (files.length > 2) {
+    if (files.length > 5) {
       setError(t('too_many_files'))
       return
     }
@@ -77,6 +77,7 @@ export function useIngest() {
         loadRows(
           res.rows,
           files.map((f) => f.name),
+          res.duplicatesIgnored,
         )
       else
         setError(

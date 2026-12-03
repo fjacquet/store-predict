@@ -4,6 +4,16 @@ All notable changes to StorePredict are documented here.
 
 ## [Unreleased]
 
+## [12.1.0] - 2026-12-03
+
+### Added
+
+- Several RVTools exports can be loaded together, up to four plus one LiveOptics file. A VM found in more than one RVTools file (same VM UUID) is counted once, keeping the row from the first file in upload order; VMs with the same name but different UUIDs are both kept, and rows without a UUID are never merged. The Review screen shows how many VMs were counted once. The count is not saved in the session file.
+
+### Changed
+
+- When a LiveOptics VM name matches several RVTools VMs with different UUIDs, its performance and in-use data are attached to the first one only. They were copied to each, which inflated IOPS.
+
 ## [12.0.2] - 2026-12-03
 
 ### Fixed

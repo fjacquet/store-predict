@@ -1,5 +1,6 @@
 {
   "title": "Review Classifications",
+  "duplicates_ignored": "{{count}} VM(s) present in several RVTools files were counted once.",
   "project_label": "Project: {{name}}",
   "no_data": "No data uploaded yet.",
   "new_analysis": "New Analysis",
