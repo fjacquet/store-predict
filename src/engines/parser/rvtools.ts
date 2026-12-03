@@ -39,6 +39,7 @@ function sumPerVm(
   aliases: Aliases,
   required: string[],
   cols: string[],
+  dedupCols: string[] = [],
 ): Agg | null {
   if (!sheet) return null
   let map: Record<string, string | null>
@@ -49,10 +50,25 @@ function sumPerVm(
   }
   const byUuid = new Map<string, Map<string, number>>()
   const byName = new Map<string, Map<string, number>>()
+  // A guest reports one filesystem once per mount point (bind mounts, container overlays,
+  // kubelet volume mounts): keep one row per VM and identical dedupCols values.
+  const seen = new Set<string>()
+  const rows = dedupCols.length
+    ? sheet.rows.filter((r) => {
+        const vm = map.vm_uuid ? key(r[map.vm_uuid]) : ''
+        const k = JSON.stringify([
+          vm || (map.vm_name ? key(r[map.vm_name]) : ''),
+          ...dedupCols.map((c) => (map[c] ? key(r[map[c] as string]) : '')),
+        ])
+        if (seen.has(k)) return false
+        seen.add(k)
+        return true
+      })
+    : sheet.rows
   for (const c of cols) {
     const u = new Map<string, number>()
     const n = new Map<string, number>()
-    for (const r of sheet.rows) {
+    for (const r of rows) {
       const val = map[c] ? num(r[map[c] as string]) : 0
       const ku = map.vm_uuid ? key(r[map.vm_uuid]) : ''
       const kn = map.vm_name ? key(r[map.vm_name]) : ''
@@ -87,6 +103,7 @@ export function parseRvtools(wb: ParsedWorkbook): VmRow[] {
     RVTOOLS_VPARTITION_ALIASES,
     REQUIRED_RVTOOLS_VPARTITION_COLUMNS,
     ['capacity_mib', 'consumed_mib'],
+    ['disk_key', 'capacity_mib', 'consumed_mib'],
   )
   const vdisk = sumPerVm(
     wb.sheets.get('vDisk'),
