@@ -254,7 +254,7 @@ Priority 210: Email/Domino/Notes, Exchange, etc.
 
 Priority 220: VDI/Full Clone / MCS (Citrix)
   vm_name_patterns: ["CITRIX", "CIT", "MCS"]
-  NOTE: "CIT" matches many CIGES VMs (CITADM, CITAP, CITAPP, CITCLR, etc.)
+  NOTE: "CIT" matches many customer VMs (CITADM, CITAP, CITAPP, CITCLR, etc.)
   These are genuinely Citrix infrastructure VMs. 26 matches in sample.
 
 Priority 221: VDI/Linked Clone / PVS (Citrix)
@@ -652,7 +652,7 @@ def test_oracle_not_lora() -> None:
 ## Open Questions
 
 1. **Abacus (ABAC) classification**
-   - What we know: ~30 CIGES VMs contain "ABAC" which is Swiss Abacus ERP software
+   - What we know: ~30 customer VMs contain "ABAC" which is Swiss Abacus ERP software
    - What's unclear: Whether customer considers Abacus similar to SAP for DRR purposes
    - Recommendation: Do NOT map ABAC to SAP. Let these fall through to OS-based fallback (Virtual Machines, DRR=5). Users can override in Phase 4's review UI.
 
