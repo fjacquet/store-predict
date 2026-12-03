@@ -25,7 +25,7 @@ const parse = (fmt: DetectedFormat, f: InputFile): VmRow[] =>
       : parseLiveopticsCsv(decodeCsv(f.bytes))
 
 export function ingest(files: InputFile[]): VmRow[] {
-  if (files.length < 1 || files.length > 2) throw new IngestionError('Provide one or two files.')
+  if (files.length < 1 || files.length > 2) throw new IngestionError('file_count')
   const inputs = files.map(unwrap)
   const fmts = inputs.map((f) => detectFormat(f.name, f.bytes))
 
@@ -34,10 +34,7 @@ export function ingest(files: InputFile[]): VmRow[] {
     rows = parse(fmts[0] as DetectedFormat, inputs[0] as InputFile)
   } else {
     const rv = fmts.filter((f) => f === 'rvtools').length
-    if (rv !== 1)
-      throw new IngestionError(
-        'Both files have the same format. Upload one RVTools and one LiveOptics file.',
-      )
+    if (rv !== 1) throw new IngestionError('same_format')
     const [a, b] = inputs as [InputFile, InputFile]
     const [rvf, lof] = fmts[0] === 'rvtools' ? [a, b] : [b, a]
     rows = mergeDualSources(

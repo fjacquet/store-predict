@@ -24,5 +24,23 @@
     "body": "Your review edits (workloads, DRR, confirmations, ignored VMs) will be lost. Save the session first if you want to keep them.",
     "confirm": "Replace",
     "cancel": "Cancel"
+  },
+  "ingest": {
+    "file_count": "Provide one or two files.",
+    "same_format": "Both files have the same format. Upload one RVTools and one LiveOptics file.",
+    "unsupported_type": "Unsupported file type: .{{ext}}. Upload .xlsx (RVTools or LiveOptics) or .csv (LiveOptics).",
+    "csv_not_liveoptics": "This CSV file does not look like a LiveOptics export. Expected columns like 'VM Name' or 'VM OS'.",
+    "csv_read_failed": "Could not read the CSV file.",
+    "xlsx_invalid": "This file is not a valid .xlsx file.",
+    "xlsx_open_failed": "Cannot open the Excel file {{name}}. Is it a valid .xlsx?",
+    "xlsx_unknown": "This Excel file does not look like RVTools or LiveOptics. Expected a 'vInfo' or 'VMs' sheet.",
+    "rvtools_no_vinfo": "Cannot read the RVTools file: no 'vInfo' sheet.",
+    "liveoptics_no_vms": "Cannot read the LiveOptics file: no 'VMs' sheet.",
+    "missing_columns": "Missing required columns: {{missing}}. Available columns (first 15): {{available}}",
+    "zip_invalid": "This file is not a valid .zip file.",
+    "zip_corrupt": "The .zip file is not a valid ZIP archive.",
+    "zip_member_name": "Invalid file name in the archive: {{name}}",
+    "zip_too_large": "The ZIP archive's uncompressed content exceeds the {{limit}} MB limit.",
+    "zip_no_xlsx": "No .xlsx file found in the ZIP. Upload a ZIP containing a LiveOptics or RVTools .xlsx file."
   }
 }

@@ -71,7 +71,7 @@ function aggregateVmDisks(sheet: ParsedSheet | undefined): Map<string, DiskAgg> 
   for (const r of sheet.rows) {
     const k = pstr(r[keyCol])
     const g = out.get(k) ?? {
-      mobId: mobCol ? pstr(r[mobCol]) : '',
+      mobId: byMob ? pstr(r[mobCol]) : '', // grouped by name: join by name too
       vmName: nameCol ? pstr(r[nameCol]) : '',
       prov: 0,
       used: 0,
@@ -176,9 +176,7 @@ function buildRows(
 export function parseLiveopticsXlsx(wb: ParsedWorkbook): VmRow[] {
   const vms = wb.sheets.get('VMs')
   if (!vms) {
-    throw new IngestionError(
-      "Cannot read LiveOptics file. Expected an xlsx file with a 'VMs' sheet.",
-    )
+    throw new IngestionError('liveoptics_no_vms')
   }
   return buildRows(
     vms,
@@ -194,6 +192,6 @@ export function parseLiveopticsCsv(csv: string): VmRow[] {
   const wb = XLSX.read(csv.replace(/^\uFEFF/, ''), { type: 'string', raw: true, dense: true })
   const name = wb.SheetNames[0]
   const ws = name ? wb.Sheets[name] : undefined
-  if (!name || !ws) throw new IngestionError('Failed to read CSV file.')
+  if (!name || !ws) throw new IngestionError('csv_read_failed')
   return buildRows(sheetToParsed('VMs', ws), 'liveoptics_csv', null, null)
 }

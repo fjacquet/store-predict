@@ -30,27 +30,26 @@ export function detectFormat(name: string, bytes: Uint8Array): DetectedFormat {
     const columns = header.split(',').map((c) => c.trim().replace(/^"|"$/g, '').trim())
     if (columns.includes('VM Name') || columns.includes('VM OS')) return 'liveoptics_csv'
     throw new IngestionError(
-      "CSV file does not appear to be a LiveOptics export. Expected columns like 'VM Name' or 'VM OS'.",
+      'csv_not_liveoptics',
+      {},
       `Found: ${JSON.stringify(columns.slice(0, 10))}`,
     )
   }
   if (e === 'xlsx') {
-    if (!hasZipMagic(bytes))
-      throw new IngestionError('File does not appear to be a valid .xlsx file')
+    if (!hasZipMagic(bytes)) throw new IngestionError('xlsx_invalid')
     let sheetNames: string[]
     try {
       sheetNames = XLSX.read(bytes, { type: 'array', bookSheets: true }).SheetNames
     } catch (err) {
-      throw new IngestionError(`Cannot open Excel file: ${name}. Is it a valid .xlsx?`, String(err))
+      throw new IngestionError('xlsx_open_failed', { name }, String(err))
     }
     if (sheetNames.includes('vInfo')) return 'rvtools'
     if (sheetNames.includes('VMs')) return 'liveoptics_xlsx'
     throw new IngestionError(
-      "Excel file does not appear to be RVTools or LiveOptics. Expected a 'vInfo' or 'VMs' sheet.",
+      'xlsx_unknown',
+      {},
       `Found sheets: ${JSON.stringify(sheetNames.slice(0, 5))}`,
     )
   }
-  throw new IngestionError(
-    `Unsupported file type: .${e}. Please upload .xlsx (RVTools or LiveOptics) or .csv (LiveOptics).`,
-  )
+  throw new IngestionError('unsupported_type', { ext: e })
 }

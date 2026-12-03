@@ -1,4 +1,5 @@
 import type { VmRow } from '@/types'
+import { DEFAULT_CONSTRAINTS } from '../layout/models'
 
 export type Severity = 'critical' | 'warning' | 'info'
 export interface HealthFinding {
@@ -16,12 +17,12 @@ export interface HealthResult {
   findings: HealthFinding[]
   totalVmsChecked: number
   hasData: boolean
+  iopsBudget: number
 }
 
 const POWERED_OFF_RATIO = 0.3
 const UNKNOWN_RATIO = 0.25
 const LARGE_VM_MIB = 1024 * 1024
-const IOPS_BUDGET = 100_000
 const OLD_HW = 17
 const VERY_OLD_HW = 14
 export const NO_CLUSTER = '(No Cluster)'
@@ -74,8 +75,9 @@ export function runHealthChecks(
   vms: VmRow[],
   categoryOf: (rowIndex: number) => string,
   peakIopsOf: (rowIndex: number) => number = () => 0,
+  iopsBudget: number = DEFAULT_CONSTRAINTS.iopsBudgetPerDs,
 ): HealthResult {
-  if (vms.length === 0) return { findings: [], totalVmsChecked: 0, hasData: false }
+  if (vms.length === 0) return { findings: [], totalVmsChecked: 0, hasData: false, iopsBudget }
   const active = vms.filter((v) => v.isPoweredOn && !v.isTemplate)
   const out: HealthFinding[] = []
   const add = (id: string, sev: Severity, bad: VmRow[]) => {
@@ -119,7 +121,7 @@ export function runHealthChecks(
   add(
     'sizing_risk.iops_budget_exceeded',
     'warning',
-    active.filter((v) => num(v.peakIops ?? peakIopsOf(v.rowIndex)) > IOPS_BUDGET),
+    active.filter((v) => num(v.peakIops ?? peakIopsOf(v.rowIndex)) > iopsBudget),
   )
 
   add(
@@ -159,5 +161,5 @@ export function runHealthChecks(
     )
   }
 
-  return { findings: out, totalVmsChecked: active.length, hasData: true }
+  return { findings: out, totalVmsChecked: active.length, hasData: true, iopsBudget }
 }

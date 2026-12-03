@@ -78,7 +78,10 @@ export function useIngest() {
           res.rows,
           files.map((f) => f.name),
         )
-      else setError('code' in res ? t('read_failed') : res.message)
+      else
+        setError(
+          res.code === 'read_failed' ? t('read_failed') : t(`ingest.${res.code}`, res.params),
+        )
     } catch (e) {
       setError(e instanceof SessionFileError ? t(`session.${e.code}`) : t('read_failed'))
     } finally {

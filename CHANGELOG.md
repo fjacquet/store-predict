@@ -4,6 +4,23 @@ All notable changes to StorePredict are documented here.
 
 ## [Unreleased]
 
+## [12.0.1] - 2026-12-03
+
+### Fixed
+
+- Concerns CSV download used its own download code that freed the file after 0 ms, which older Safari can cancel; it now uses the shared download helper (1 s delay).
+- The IOPS budget per datastore set in the layout constraints now drives the IOPS headroom metric and the "VMs exceeding datastore IOPS budget" concern. Both were fixed at 100,000. The concern text shows the configured budget.
+- LiveOptics VM Disks: when a disk row has no MOB ID, disks are grouped by VM name and now also joined to VMs by name, so a VM can no longer receive another VM's disk capacity (bug carried over from v11).
+- Upload errors are translated (en/fr/de/it); they were always shown in English.
+- The export's ignored-VM count now covers only the selected datacenter/cluster scope, like every other figure in the report.
+- Picking "Unknown (Reducible)" in the workload picker now uses the configured Unclassified DRR instead of 5:1, and the VM still counts as unclassified in the KPIs.
+- Python rule patterns using `\A`, `\Z`, `(?P<name>…)` or `(?P=name)` are translated to JavaScript instead of failing to compile.
+
+### Changed
+
+- All dependencies upgraded: i18next 27, react-i18next 18, TypeScript 7, jsdom 31, jest-dom 8, Vite 8.4, Vitest 5.1, Zustand 5.1, @tanstack/react-virtual 3.14 (#74).
+- CI uses the shared `fjacquet/ci` workflows (web-ci, web-security with CodeQL, osv-scanner and SBOM, web-release).
+
 ## [12.0.0] - 2026-12-03
 
 _Paths under `web/` in the development notes below moved to the repo root at cutover, and the Python parity suite was retired at cutover._

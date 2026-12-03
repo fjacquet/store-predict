@@ -1,7 +1,7 @@
 import type { Verdict } from '../classify/classify'
 import type { SizingSummary } from './calculate'
 import type { DrrTable } from './drrTable'
-import type { VmOverride } from './effectiveDrr'
+import { isUnknownWorkload, type VmOverride } from './effectiveDrr'
 
 // P2-3: the lowest-DRR override workload (ties: first), else the verdict's.
 function displayWorkload(verdict: Verdict, override: VmOverride | undefined, table: DrrTable) {
@@ -47,7 +47,10 @@ export function reviewKpis(
   for (const s of summary.vms) {
     const o = overrides.get(s.vm.rowIndex)
     if (isReviewed(o)) reviewedMib += s.vm.provisionedMib
-    if (verdicts.get(s.vm.rowIndex)?.provenance === 'unclassified' && !o?.workloads?.length) {
+    if (
+      verdicts.get(s.vm.rowIndex)?.provenance === 'unclassified' &&
+      (o?.workloads ?? []).every(isUnknownWorkload)
+    ) {
       unclassifiedMib += s.vm.provisionedMib
       unclassifiedRequiredMib += s.requiredMib
     }

@@ -17,10 +17,14 @@ export const safeCsvCell = (v: string): string => {
 }
 
 /** Interpolation values for a finding's detail text (pct is of the checked, non-ignored VMs). */
-export function detailParams(f: HealthFinding, r: HealthResult): { count: number; pct: number } {
+export function detailParams(
+  f: HealthFinding,
+  r: HealthResult,
+): { count: number; pct: number; budget: number } {
   return {
     count: f.affectedCount,
     pct: r.totalVmsChecked ? Math.round((f.affectedCount / r.totalVmsChecked) * 100) : 0,
+    budget: r.iopsBudget,
   }
 }
 

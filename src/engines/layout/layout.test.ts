@@ -77,6 +77,11 @@ describe('layout engine', () => {
     )
     expect(p?.datastores.map((d) => d.vmCount)).toEqual([2, 2, 1])
   })
+  it('iops_headroom_uses_configured_budget', () => {
+    const c = { ...DEFAULT_CONSTRAINTS, iopsBudgetPerDs: 20000 }
+    const [p] = gen([vm(0, 'File', 10, 19000)], c)
+    expect(p?.metrics.iopsHeadroomPct).toBeCloseTo(5)
+  })
   it('empty_summary_gives_three_empty_proposals', () => {
     const ps = gen([])
     expect(ps.map((p) => p.strategy)).toEqual(['consolidation', 'performance', 'uniform'])

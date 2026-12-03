@@ -24,5 +24,23 @@
     "body": "Ihre Änderungen (Workloads, DRR, Bestätigungen, ignorierte VMs) gehen verloren. Speichern Sie zuvor die Sitzung, um sie zu behalten.",
     "confirm": "Ersetzen",
     "cancel": "Abbrechen"
+  },
+  "ingest": {
+    "file_count": "Geben Sie eine oder zwei Dateien an.",
+    "same_format": "Beide Dateien haben dasselbe Format. Laden Sie eine RVTools- und eine LiveOptics-Datei hoch.",
+    "unsupported_type": "Nicht unterstützter Dateityp: .{{ext}}. Laden Sie .xlsx (RVTools oder LiveOptics) oder .csv (LiveOptics) hoch.",
+    "csv_not_liveoptics": "Diese CSV-Datei sieht nicht wie ein LiveOptics-Export aus. Erwartet werden Spalten wie 'VM Name' oder 'VM OS'.",
+    "csv_read_failed": "Die CSV-Datei konnte nicht gelesen werden.",
+    "xlsx_invalid": "Diese Datei ist keine gültige .xlsx-Datei.",
+    "xlsx_open_failed": "Die Excel-Datei {{name}} kann nicht geöffnet werden. Ist sie eine gültige .xlsx?",
+    "xlsx_unknown": "Diese Excel-Datei sieht weder wie RVTools noch wie LiveOptics aus. Erwartet wird ein Blatt 'vInfo' oder 'VMs'.",
+    "rvtools_no_vinfo": "RVTools-Datei nicht lesbar: kein Blatt 'vInfo'.",
+    "liveoptics_no_vms": "LiveOptics-Datei nicht lesbar: kein Blatt 'VMs'.",
+    "missing_columns": "Fehlende Pflichtspalten: {{missing}}. Verfügbare Spalten (erste 15): {{available}}",
+    "zip_invalid": "Diese Datei ist keine gültige .zip-Datei.",
+    "zip_corrupt": "Die .zip-Datei ist kein gültiges ZIP-Archiv.",
+    "zip_member_name": "Ungültiger Dateiname im Archiv: {{name}}",
+    "zip_too_large": "Der entpackte Inhalt des ZIP-Archivs überschreitet das Limit von {{limit}} MB.",
+    "zip_no_xlsx": "Keine .xlsx-Datei im ZIP gefunden. Laden Sie ein ZIP mit einer LiveOptics- oder RVTools-.xlsx-Datei hoch."
   }
 }

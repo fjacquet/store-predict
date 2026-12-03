@@ -107,7 +107,7 @@ describe('buildExportModel', () => {
     const src = health.findings[0]
     expect(f?.title).toBe(`T(${src?.titleKey})`)
     expect(f?.detail).toBe(
-      `T(${src?.detailKey}${JSON.stringify({ count: src?.affectedCount, pct: Math.round(((src?.affectedCount ?? 0) / health.totalVmsChecked) * 100) })})`,
+      `T(${src?.detailKey}${JSON.stringify({ count: src?.affectedCount, pct: Math.round(((src?.affectedCount ?? 0) / health.totalVmsChecked) * 100), budget: health.iopsBudget })})`,
     )
     expect(f?.remediation).toBe(`T(${src?.remediationKey})`)
     expect(f).not.toHaveProperty('titleKey')

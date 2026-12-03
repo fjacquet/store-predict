@@ -38,7 +38,7 @@ const ids = (v: VmRow[], c: (i: number) => string = cat) =>
 describe('runHealthChecks', () => {
   it('empty_input_has_no_data', () => {
     const r = runHealthChecks([], cat)
-    expect(r).toEqual({ findings: [], totalVmsChecked: 0, hasData: false })
+    expect(r).toEqual({ findings: [], totalVmsChecked: 0, hasData: false, iopsBudget: 100_000 })
   })
   it('clean data yields nothing and filters inactive VMs', () => {
     const v = [...many(3), vm(3, { isTemplate: true, osName: '' }), vm(4, { isPoweredOn: false })]
@@ -97,6 +97,12 @@ describe('runHealthChecks', () => {
     expect(run(100000)).toEqual([])
     expect(run(null)).toEqual([])
     expect(run(100001)).toEqual(['sizing_risk.iops_budget_exceeded'])
+  })
+  it('iops_budget_uses_configured_budget', () => {
+    const v = many(3, (i) => (i === 0 ? { peakIops: 25000 } : {}))
+    const r = runHealthChecks(v, cat, undefined, 20000)
+    expect(r.findings.map((f) => f.checkId)).toEqual(['sizing_risk.iops_budget_exceeded'])
+    expect(r.iopsBudget).toBe(20000)
   })
   it('peakIopsOf override is used', () => {
     const r = runHealthChecks(many(3), cat, (i) => (i === 1 ? 200000 : 0))

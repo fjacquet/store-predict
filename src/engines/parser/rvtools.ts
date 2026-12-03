@@ -77,9 +77,7 @@ function lookup(agg: Agg | null, col: string, uuid: string, name: string): [numb
 export function parseRvtools(wb: ParsedWorkbook): VmRow[] {
   const vinfo = wb.sheets.get('vInfo')
   if (!vinfo) {
-    throw new IngestionError(
-      "Cannot read RVTools file. Expected an xlsx file with a 'vInfo' sheet.",
-    )
+    throw new IngestionError('rvtools_no_vinfo')
   }
   const cm = resolveColumns(vinfo.headers, RVTOOLS_ALIASES, REQUIRED_RVTOOLS_COLUMNS)
   const get = (r: Row, c: string): unknown => (cm[c] ? r[cm[c] as string] : undefined)

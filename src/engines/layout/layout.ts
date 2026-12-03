@@ -122,7 +122,10 @@ function bfdPlace(
   return bins
 }
 
-export function computeMetrics(ds: DatastoreRec[]): LayoutMetrics {
+export function computeMetrics(
+  ds: DatastoreRec[],
+  iopsBudget: number = DEFAULT_CONSTRAINTS.iopsBudgetPerDs,
+): LayoutMetrics {
   if (ds.length === 0)
     return {
       totalDsCount: 0,
@@ -158,16 +161,20 @@ export function computeMetrics(ds: DatastoreRec[]): LayoutMetrics {
     maxVmDensity: Math.max(...ds.map((d) => d.vmCount)),
     totalIopsPlaced: sum((d) => d.totalIops),
     maxIopsSingleDs: maxIops,
-    iopsHeadroomPct: maxIops < 100_000 ? (1 - maxIops / 100_000) * 100 : 0,
+    iopsHeadroomPct: maxIops < iopsBudget ? (1 - maxIops / iopsBudget) * 100 : 0,
     isolationScore: ds.filter((d) => d.workloadTypes.length <= 1).length / n,
     snapshotGranularityRating: avgDensity <= 3 ? 'fine' : avgDensity <= 10 ? 'medium' : 'coarse',
     oversizedVmCount: ds.filter((d) => d.oversized).reduce((t, d) => t + d.vmCount, 0),
   }
 }
 
-const proposal = (strategy: Strategy, builders: Builder[]): LayoutProposal => {
+const proposal = (
+  strategy: Strategy,
+  builders: Builder[],
+  c: PlacementConstraints,
+): LayoutProposal => {
   const datastores = builders.map((b) => b.freeze())
-  return { strategy, datastores, metrics: computeMetrics(datastores) }
+  return { strategy, datastores, metrics: computeMetrics(datastores, c.iopsBudgetPerDs) }
 }
 
 const ISOLATION_CAPACITY_MIB = 2 * 1024 * 1024
@@ -214,16 +221,20 @@ function performance(vms: VmRec[], c: PlacementConstraints): LayoutProposal {
     b.add(vm)
     isolated.push(b)
   }
-  return proposal('performance', [
-    ...isolated,
-    ...bfdPlace(hot, c, 'DS_HOT', 10),
-    ...bfdPlace(warm, c, 'DS_WARM'),
-    ...bfdPlace(cold, c, 'DS_COLD'),
-  ])
+  return proposal(
+    'performance',
+    [
+      ...isolated,
+      ...bfdPlace(hot, c, 'DS_HOT', 10),
+      ...bfdPlace(warm, c, 'DS_WARM'),
+      ...bfdPlace(cold, c, 'DS_COLD'),
+    ],
+    c,
+  )
 }
 
 function uniform(vms: VmRec[], c: PlacementConstraints): LayoutProposal {
-  if (vms.length === 0) return proposal('uniform', [])
+  if (vms.length === 0) return proposal('uniform', [], c)
   const usable = usableCapacityMib(c)
   const budget = c.iopsBudgetPerDs
   const normal = vms.filter((v) => v.requiredMib <= usable)
@@ -256,7 +267,7 @@ function uniform(vms: VmRec[], c: PlacementConstraints): LayoutProposal {
     }
     bins.push(...ubins)
   }
-  return proposal('uniform', bins)
+  return proposal('uniform', bins, c)
 }
 
 export const hasPerformanceData = (summary: SizingSummary): boolean =>
@@ -278,7 +289,7 @@ export function generateAllProposals(
       : (iops.get(`${s.category}/${s.subcategory}`) ?? DEFAULT_IOPS_FALLBACK),
   }))
   return [
-    proposal('consolidation', bfdPlace(vms, c, 'DS_CONSOL')),
+    proposal('consolidation', bfdPlace(vms, c, 'DS_CONSOL'), c),
     performance(vms, c),
     uniform(vms, c),
   ]
