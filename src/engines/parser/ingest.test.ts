@@ -128,6 +128,36 @@ describe('ingest', () => {
     expect(r.rows).toHaveLength(2)
     expect(r.duplicatesIgnored).toBe(0)
   })
+  it('same_name_different_uuid_with_liveoptics_counts_iops_once', () => {
+    const lo = book({
+      VMs: [
+        ['VM Name', 'VM OS', 'Virtual Disk Size (MiB)', 'Guest VM Disk Used (MiB)'],
+        ['web01', 'Linux', 1024, 10],
+      ],
+      'VM Performance': [
+        ['VM Name', 'Peak IOPS'],
+        ['web01', 500],
+      ],
+    })
+    const r = ingest([
+      f('a.xlsx', rvBook([['web01', 'u1', 1]])),
+      f('b.xlsx', rvBook([['web01', 'u2', 2]])),
+      f('l.xlsx', lo),
+    ])
+    expect(r.rows).toHaveLength(2)
+    expect(r.rows.filter((x) => x.peakIops !== null)).toHaveLength(1)
+    expect(r.rows.reduce((a, x) => a + (x.peakIops ?? 0), 0)).toBe(500)
+  })
+  it('same_rvtools_file_twice_counts_every_vm_once', () => {
+    const bytes = rvBook([
+      ['a', 'u1', 1],
+      ['b', 'u2', 2],
+    ])
+    const single = ingest([f('a.xlsx', bytes)])
+    const twice = ingest([f('a.xlsx', bytes), f('b.xlsx', bytes)])
+    expect(twice.rows).toEqual(single.rows)
+    expect(twice.duplicatesIgnored).toBe(single.rows.length)
+  })
   it('no_uuid_column_keeps_all_rows', () => {
     const r = ingest([f('a.xlsx', book(RV2)), f('b.xlsx', book(RV2))])
     expect(r.rows).toHaveLength(2)

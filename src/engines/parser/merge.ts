@@ -11,7 +11,8 @@ const group = (rows: VmRow[]): Map<string, VmRow[]> => {
 
 /**
  * Port of merger.merge_dual_sources (pandas outer merge on trimmed lower-case name).
- * Row order = join keys sorted ascending; duplicates form a cartesian product (RVTools outer, LiveOptics inner).
+ * Row order = join keys sorted ascending; a LiveOptics row joins only the first same-name RVTools row (the rest stay RVTools-only), so same-name VMs
+ * from several vCenters do not double-count IOPS or in-use.
  * Like Python, vm_folder and peak_latency_ms are not carried through the merge.
  */
 export function mergeDualSources(rv: VmRow[], lo: VmRow[]): VmRow[] {
@@ -23,8 +24,9 @@ export function mergeDualSources(rv: VmRow[], lo: VmRow[]): VmRow[] {
   )
   const out: VmRow[] = []
   for (const k of keys) {
-    for (const r of rg.get(k) ?? [undefined]) {
-      for (const l of lg.get(k) ?? [undefined]) {
+    const rvRows = rg.get(k) ?? [undefined]
+    for (const [i, r] of rvRows.entries()) {
+      for (const l of i === 0 ? (lg.get(k) ?? [undefined]) : [undefined]) {
         const base = (r ?? l) as VmRow
         // LO-only VM with in-use 0: Python yields NaN (falls back to the absent RVTools value) and every
         // Python consumer (_safe_float in calculation) coerces it to 0, so we emit 0 directly.

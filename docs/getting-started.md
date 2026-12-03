@@ -16,7 +16,7 @@ You can load up to four RVTools exports plus one LiveOptics file together; they 
 
 ## Workflow
 
-1. **Upload**: drop one or two exports, or a session file.
+1. **Upload**: drop up to five exports (up to four RVTools and one LiveOptics), or a session file.
 2. **Review**: check each VM's workload and DRR, largest capacity first. Filter by datacenter and cluster here.
 3. **Concerns** and **Layout**: read the health findings and compare datastore strategies.
 4. **Export**: download the PPTX deck and XLSX workbook.

@@ -81,8 +81,8 @@ describe('mergeDualSources', () => {
   })
 
   it('duplicate_name_in_rvtools_follows_python_order', () => {
-    // Hard-coded from merge_dual_sources(rv=[zed,dup(10),dup(20)], lo=[DUP,alpha]) computed once with the removed Python implementation:
-    // keys sorted (alpha, dup, dup, zed); each dup RVTools row is paired with the LO row.
+    // Same ordering as the Python port (keys sorted: alpha, dup, dup, zed), but only the first dup RVTools
+    // row is joined with the LO row; the second is RVTools-only (see liveoptics_row_enriches_only_first...).
     const m = mergeDualSources(
       [
         row({ vmName: 'zed', provisionedMib: 5 }),
@@ -94,11 +94,23 @@ describe('mergeDualSources', () => {
         row({ vmName: 'alpha', provisionedMib: 3, inUseMib: 3, peakIops: 5 }),
       ],
     )
-    expect(m.map((r) => [r.vmName, r.provisionedMib, r.inUseMib])).toEqual([
-      ['alpha', 3, 3],
-      ['dup', 10, 7],
-      ['dup', 20, 7],
-      ['zed', 5, 10],
+    expect(m.map((r) => [r.vmName, r.provisionedMib, r.inUseMib, r.peakIops])).toEqual([
+      ['alpha', 3, 3, 5],
+      ['dup', 10, 7, 5],
+      ['dup', 20, 10, null],
+      ['zed', 5, 10, null],
     ])
+  })
+
+  it('liveoptics_row_enriches_only_first_same_name_rvtools_row', () => {
+    const m = mergeDualSources(
+      [row({ vmName: 'web01', inUseMib: 10 }), row({ vmName: 'web01', inUseMib: 20 })],
+      [row({ vmName: 'web01', inUseMib: 99, peakIops: 500 })],
+    )
+    expect(m[0]?.peakIops).toBe(500)
+    expect(m[0]?.inUseMib).toBe(99)
+    expect(m[1]?.peakIops).toBeNull()
+    expect(m[1]?.inUseMib).toBe(20)
+    expect(m.reduce((a, r) => a + (r.peakIops ?? 0), 0)).toBe(500)
   })
 })
