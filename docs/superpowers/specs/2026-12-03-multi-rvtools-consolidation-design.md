@@ -17,8 +17,8 @@ No per-project breakdown.
 - **De-duplicate** VMs present in several exports: same VMware `VM UUID` = same VM,
   counted once (the row from the first file in upload order is kept). Same name with a
   different UUID = two VMs, both kept. Rows without a UUID are never de-duplicated.
-- Tell the user how many duplicates were dropped after the load
-  (e.g. "500 VM(s) loaded, 12 duplicate(s) ignored"), in the 4 locales.
+- Tell the user how many duplicates were dropped after the load, on the Review screen
+  (the app switches there once loaded), in the 4 locales.
 - Keep every source file name in `sourceNames` (session file, exports), as today.
 
 ## Non-goals
@@ -51,9 +51,10 @@ No per-project breakdown.
 - Upload-order of RVTools files decides which duplicate row is kept.
 - LiveOptics join stays by VM name against the combined RVTools rows
   (`mergeDualSources`, unchanged semantics).
-- Templates are filtered and `rowIndex` reassigned after de-duplication, as today.
-- The duplicate count travels in the worker's `ok` response and is shown once on the
-  upload screen; it is not persisted in the session file.
+- Templates are dropped before de-duplication (so they never count as duplicates);
+  `rowIndex` is reassigned at the end, as today.
+- The duplicate count travels in the worker's `ok` response, is kept in the store until
+  the next load or restore, and is not persisted in the session file.
 - Per-file size limit unchanged (100 MiB per file).
 
 ## Left to the builder
