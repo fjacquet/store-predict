@@ -57,11 +57,16 @@ describe('app integration', () => {
   beforeAll(() => {
     Object.defineProperty(proto, 'offsetHeight', { configurable: true, value: 440 })
     Object.defineProperty(proto, 'offsetWidth', { configurable: true, value: 1200 })
+    // @tanstack/virtual-core >= 3.14 sizes the scroller from clientWidth/clientHeight
+    Object.defineProperty(proto, 'clientHeight', { configurable: true, value: 440 })
+    Object.defineProperty(proto, 'clientWidth', { configurable: true, value: 1200 })
   })
   afterAll(() => {
     if (own) Object.defineProperty(proto, 'offsetHeight', own)
     else Reflect.deleteProperty(proto, 'offsetHeight')
     Reflect.deleteProperty(proto, 'offsetWidth')
+    Reflect.deleteProperty(proto, 'clientHeight')
+    Reflect.deleteProperty(proto, 'clientWidth')
   })
   beforeEach(async () => {
     useSessionStore.getState().reset()
@@ -227,7 +232,7 @@ describe('app integration', () => {
       locale: 'en',
       now: new Date(0),
       logo: null,
-      translate: (key, o) => String(i18n.getFixedT('en')(key, o)),
+      translate: (key, o) => String(i18n.getFixedT('en')(key, o ?? {})),
     })
     const strings = buildExportStrings('en')
 

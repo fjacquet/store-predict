@@ -1,7 +1,10 @@
 import { fileStem } from '../session/sessionFile'
 import { type HealthFinding, type HealthResult, NO_CLUSTER } from './healthChecks'
 
-export type TFn = (key: string, opts?: Record<string, unknown>) => string
+export type TFn = {
+  (key: string): string
+  (key: string, opts: Record<string, unknown>): string
+}
 
 // CWE-1236: spreadsheet apps evaluate cells starting with these as formulas.
 const FORMULA_LEAD = /^[=+\-@\t\r]/
