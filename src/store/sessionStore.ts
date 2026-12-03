@@ -19,12 +19,13 @@ interface SessionState {
   view: View
   projectName: string
   sourceNames: string[]
+  duplicatesIgnored: number // store-only, not in the session file
   rows: VmRow[] | null
   overrides: Map<number, VmOverride>
   settings: SizingSettings
   scope: Scope // empty array = all
   layoutConstraints: PlacementConstraints
-  loadRows(rows: VmRow[], sourceNames: string[]): void
+  loadRows(rows: VmRow[], sourceNames: string[], duplicatesIgnored?: number): void
   setOverride(rowIndex: number, patch: Partial<VmOverride>): void
   applyToMany(rowIndexes: number[], patch: Partial<VmOverride>): void
   setSettings(patch: Partial<SizingSettings>): void
@@ -41,6 +42,7 @@ const initial = () => ({
   view: 'upload' as View,
   projectName: '',
   sourceNames: [] as string[],
+  duplicatesIgnored: 0,
   rows: null as VmRow[] | null,
   overrides: new Map<number, VmOverride>(),
   settings: defaultSettings(DRR_TABLE),
@@ -65,8 +67,15 @@ const put = (m: Map<number, VmOverride>, i: number, patch: Partial<VmOverride>) 
 export const useSessionStore = create<SessionState>()((set) => ({
   ...initial(),
   // P2-1: new rows replace everything derived from the old ones.
-  loadRows: (rows, sourceNames) =>
-    set({ rows, sourceNames, overrides: new Map(), scope: emptyScope(), view: 'review' }),
+  loadRows: (rows, sourceNames, duplicatesIgnored = 0) =>
+    set({
+      rows,
+      sourceNames,
+      duplicatesIgnored,
+      overrides: new Map(),
+      scope: emptyScope(),
+      view: 'review',
+    }),
   setOverride: (i, patch) =>
     set((s) => {
       const overrides = new Map(s.overrides)
@@ -90,6 +99,7 @@ export const useSessionStore = create<SessionState>()((set) => ({
     set({
       rows: f.rows,
       sourceNames: f.sourceNames,
+      duplicatesIgnored: 0,
       projectName: f.projectName,
       overrides: new Map(f.overrides),
       settings: f.settings,

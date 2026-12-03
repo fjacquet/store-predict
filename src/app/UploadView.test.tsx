@@ -50,9 +50,12 @@ describe('UploadView', () => {
     expect(created).toBe(0)
   })
 
-  it('three_data_files_error', async () => {
+  it('six_data_files_error', async () => {
     render(<UploadView />)
-    await userEvent.upload(input(), [file('a.xlsx'), file('b.xlsx'), file('c.csv')])
+    await userEvent.upload(
+      input(),
+      ['a', 'b', 'c', 'd', 'e', 'f'].map((n) => file(`${n}.xlsx`)),
+    )
     expect(await screen.findByRole('alert')).toBeInTheDocument()
     expect(created).toBe(0)
   })

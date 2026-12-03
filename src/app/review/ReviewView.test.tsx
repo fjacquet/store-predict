@@ -32,4 +32,16 @@ describe('ReviewView', () => {
     expect(screen.getByRole('group', { name: /storage model/i })).toBeInTheDocument()
     expect(container.querySelector('svg')).not.toBeNull()
   })
+
+  it('shows_duplicate_count_only_when_positive', () => {
+    act(() => useSessionStore.getState().loadRows([vm], ['a', 'b'], 2))
+    const { unmount } = render(<ReviewView />)
+    expect(screen.getByRole('status')).toHaveTextContent(
+      '2 VM(s) present in several RVTools files were counted once.',
+    )
+    unmount()
+    act(() => useSessionStore.getState().loadRows([vm], ['a'], 0))
+    render(<ReviewView />)
+    expect(screen.queryByRole('status')).toBeNull()
+  })
 })

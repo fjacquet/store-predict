@@ -1,5 +1,6 @@
 {
   "title": "Révision des classifications",
+  "duplicates_ignored": "{{count}} VM présente(s) dans plusieurs fichiers RVTools ont été comptée(s) une seule fois.",
   "project_label": "Projet : {{name}}",
   "no_data": "Aucune donnée chargée.",
   "new_analysis": "Nouvelle analyse",

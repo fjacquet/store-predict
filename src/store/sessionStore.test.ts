@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { DEFAULT_CONSTRAINTS } from '@/engines/layout/models'
+import { parseSession, serializeSession } from '@/engines/session/sessionFile'
 import type { VmRow } from '@/types'
 import { useSessionStore } from './sessionStore'
 
@@ -19,6 +20,27 @@ describe('sessionStore', () => {
     expect(s().view).toBe('review')
     expect(s().rows).toHaveLength(2)
     expect(s().sourceNames).toEqual(['b.xlsx'])
+  })
+
+  it('load_rows_keeps_duplicate_count_restore_resets_it', () => {
+    s().loadRows([row(0)], ['a.xlsx', 'b.xlsx'], 3)
+    expect(s().duplicatesIgnored).toBe(3)
+    const file = parseSession(
+      serializeSession(
+        {
+          projectName: 'P',
+          sourceNames: ['n.xlsx'],
+          rows: [],
+          overrides: [],
+          settings: s().settings,
+          scope: { datacenters: [], clusters: [] },
+          layoutConstraints: DEFAULT_CONSTRAINTS,
+        },
+        new Date(),
+      ),
+    )
+    s().restoreSession(file)
+    expect(s().duplicatesIgnored).toBe(0)
   })
 
   it('apply_to_many_merges', () => {
