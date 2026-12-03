@@ -74,6 +74,7 @@ export const RVTOOLS_VDISK_ALIASES: Aliases = {
 export const RVTOOLS_VPARTITION_ALIASES: Aliases = {
   vm_uuid: ['VM UUID'],
   vm_name: ['VM'],
+  disk_key: ['Disk Key'],
   capacity_mib: ['Capacity MiB', 'Capacity MB'],
   consumed_mib: ['Consumed MiB', 'Consumed MB'],
 }

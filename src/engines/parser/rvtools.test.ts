@@ -46,6 +46,57 @@ describe('parseRvtools', () => {
     expect(r?.inUseMib).toBe(3000)
   })
 
+  it('vpartition_same_filesystem_mounted_twice_counted_once', () => {
+    const [r] = parseRvtools(
+      build({
+        vInfo: vinfo(['a', 'u1', 'poweredOn', false, 'Linux', 1, 1]),
+        vPartition: [
+          ['VM', 'VM UUID', 'Disk Key', 'Disk', 'Capacity MiB', 'Consumed MiB'],
+          ['a', 'u1', 2000, '/', 8192, 1000],
+          ['a', 'u1', 2000, '/sysroot', 8192, 1000],
+          ['a', 'u1', 2000, '/var/lib/containers/x', 8192, 1000],
+          ['a', 'u1', 2000, '/boot', 512, 100],
+        ],
+      }),
+    )
+    expect(r?.provisionedMib).toBe(8704)
+    expect(r?.inUseMib).toBe(1100)
+  })
+
+  it('vpartition_identical_size_on_other_disk_or_vm_kept', () => {
+    const rows = parseRvtools(
+      build({
+        vInfo: vinfo(
+          ['a', 'u1', 'poweredOn', false, 'Linux', 1, 1],
+          ['b', 'u2', 'poweredOn', false, 'Linux', 1, 1],
+        ),
+        vPartition: [
+          ['VM', 'VM UUID', 'Disk Key', 'Disk', 'Capacity MiB', 'Consumed MiB'],
+          ['a', 'u1', 2000, '/', 8192, 1000],
+          ['a', 'u1', 2001, '/data', 8192, 1000],
+          ['b', 'u2', 2000, '/', 8192, 1000],
+        ],
+      }),
+    )
+    expect(rows.map((r) => r.provisionedMib)).toEqual([16384, 8192])
+  })
+
+  it('vpartition_without_disk_key_dedups_on_capacity_and_consumed', () => {
+    const [r] = parseRvtools(
+      build({
+        vInfo: vinfo(['a', 'u1', 'poweredOn', false, 'Linux', 1, 1]),
+        vPartition: [
+          ['VM', 'VM UUID', 'Disk', 'Capacity MiB', 'Consumed MiB'],
+          ['a', 'u1', '/', 8192, 1000],
+          ['a', 'u1', '/etc', 8192, 1000],
+          ['a', 'u1', '/data', 8192, 3000],
+        ],
+      }),
+    )
+    expect(r?.provisionedMib).toBe(16384)
+    expect(r?.inUseMib).toBe(4000)
+  })
+
   it('in_use_capped_at_provisioned', () => {
     const [r] = parseRvtools(
       build({ vInfo: vinfo(['a', 'u1', 'poweredOn', false, 'Linux', 100, 500]) }),
