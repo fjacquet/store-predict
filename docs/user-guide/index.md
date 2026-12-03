@@ -16,7 +16,7 @@ graph LR
 
 ### 1. Upload
 
-Drop an RVTools (`.xlsx`) or LiveOptics (`.xlsx`, `.csv`, `.zip`) export, or one of each to merge them. You can also restore a session file here. Format detection is by content, not extension.
+Drop up to four RVTools (`.xlsx`) exports plus one LiveOptics (`.xlsx`, `.csv`, `.zip`) export, and they are merged. A VM found in several RVTools files (same VM UUID) is counted once, keeping the row from the first file; the Review screen says how many were merged. You can also restore a session file here. Format detection is by content, not extension.
 
 ### 2. Review
 

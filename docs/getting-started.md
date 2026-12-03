@@ -12,7 +12,7 @@ Open <https://fjacquet.github.io/store-predict/>. There is nothing to install: y
 | LiveOptics | `.xlsx`, `.csv`, `.zip` bundle | VMs, VM disks, VM performance |
 | Session file | `.json` | Saved from a previous StorePredict v12 session |
 
-You can load one RVTools and one LiveOptics file together; they are merged. Python session archives from v11 cannot be restored.
+You can load up to four RVTools exports plus one LiveOptics file together; they are merged. A VM found in several RVTools files (same VM UUID) is counted once, keeping the row from the first file; the Review screen says how many were merged. Python session archives from v11 cannot be restored.
 
 ## Workflow
 
