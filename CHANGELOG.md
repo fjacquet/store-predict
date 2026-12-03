@@ -10,6 +10,14 @@ All notable changes to StorePredict are documented here.
 
 - RVTools capacity on container hosts was inflated several times over. VMware Tools lists a filesystem once per mount point, so on OpenShift/Kubernetes nodes the OS disk was counted for `/`, `/sysroot`, `/etc`, `/var` and every container or volume mount. vPartition rows are now counted once per VM and identical Disk Key, capacity and consumed values (ADR-088 amended). On a real container cluster this brought provisioned capacity from 1,144 to 384 TiB, in line with the VMDK total. Analyses of container clusters made with earlier versions over-sized them and should be re-run.
 
+### Changed
+
+- Classification rules, checked against a real customer export (generic product names only):
+  - `ADFS` (AD Federation Services) no longer matches File General Purpose through the `DFS` pattern.
+  - PostgreSQL also matches `PGCLU`, `PATRONI`, `PGBOUNCER`, `PGPOOL`; Microsoft SQL also matches `SSIS`, `SSRS`, `SSAS`.
+  - New rule "SCCM / MECM software distribution" (name or annotation) sized like WSUS; ISO paths such as `SCCM_LiteTouchPE.iso` in annotations are ignored.
+  - VMware Aria Operations / vRealize appliances recognised by annotation, like vCenter.
+
 ## [12.0.1] - 2026-12-03
 
 ### Fixed
