@@ -17,6 +17,28 @@ describe('classifyVm', () => {
   it('srv_prefix_stripped', () => {
     expect(run('SrvSAP02', WIN).ruleName).toBe('SAP Traditional')
   })
+  it('adfs_is_not_a_file_server', () => {
+    expect(run('ADFS-01', WIN).ruleName).toBe('Windows Server (OS fallback)')
+    expect(run('DFS-01', WIN).ruleName).toBe('File General Purpose')
+  })
+  it('postgres_cluster_and_sql_bi_services', () => {
+    expect(run('PGCLU01', 'Red Hat Enterprise Linux 9').ruleName).toBe('PostgreSQL')
+    expect(run('APP-PATRONI-2').ruleName).toBe('PostgreSQL')
+    expect(run('BI-SSIS01', WIN).ruleName).toBe('Microsoft SQL')
+  })
+  it('vmware_aria_appliance_by_description', () => {
+    expect(run('OPS01', 'VMware Photon OS', 'VMware Aria Operations 8.18').ruleName).toBe(
+      'vCenter / vSAN Witness (description)',
+    )
+  })
+  it('sccm_by_name_or_description_not_iso_path', () => {
+    const r = 'SCCM / MECM software distribution'
+    expect(run('SRV-SCCM01', WIN).ruleName).toBe(r)
+    expect(run('CM01', WIN, 'Serveur SCCM primaire').ruleName).toBe(r)
+    expect(run('APP01', WIN, '[ds1] ISO/Windows/SCCM_LiteTouchPE_x64.iso').ruleName).toBe(
+      'Windows Server (OS fallback)',
+    )
+  })
   it('word_boundary_db2', () => {
     expect(run('xDB2', '').provenance).toBe('unclassified')
     expect(run('DB2-01', '').ruleName).toBe('DB2')

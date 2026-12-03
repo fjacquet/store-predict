@@ -198,7 +198,11 @@
       "PGSQL",
       "POSTGRES",
       "POSTGRESQL",
-      "INSIGHTIQ"
+      "INSIGHTIQ",
+      "PGCLU",
+      "PATRONI",
+      "PGBOUNCER",
+      "PGPOOL"
     ]
   },
   {
@@ -213,7 +217,10 @@
     "vmName": [
       "SQL",
       "MSSQL",
-      "SECDB"
+      "SECDB",
+      "SSIS",
+      "SSRS",
+      "SSAS"
     ]
   },
   {
@@ -719,6 +726,22 @@
   {
     "category": "Web Servers",
     "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "SCCM / MECM software distribution",
+    "os": [],
+    "priority": 316,
+    "subcategory": "Content included",
+    "vmName": [
+      "(?<![A-Z])SCCM(?![A-Z_])",
+      "(?<![A-Z])MECM(?![A-Z_])",
+      "CONFIGMGR",
+      "Configuration\\ Manager"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [],
     "matchDescription": false,
     "matchMode": "any",
     "name": "Web Servers",
@@ -749,8 +772,8 @@
       "FILE",
       "^FS\\d",
       "^FS[-_]",
-      "DFS\\d",
-      "DFS[-_]"
+      "(?<!A)DFS\\d",
+      "(?<!A)DFS[-_]"
     ]
   },
   {
@@ -842,7 +865,9 @@
     "subcategory": "VMware / Hyper-V / KVM - No Database, File nor Email",
     "vmName": [
       "vCenter\\ Server\\ Appliance",
-      "vSAN\\ Witness"
+      "vSAN\\ Witness",
+      "VMware\\ Aria",
+      "vRealize"
     ]
   },
   {

@@ -4,6 +4,14 @@ All notable changes to StorePredict are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Classification rules, checked against a real customer export (generic product names only):
+  - `ADFS` (AD Federation Services) no longer matches File General Purpose through the `DFS` pattern.
+  - PostgreSQL also matches `PGCLU`, `PATRONI`, `PGBOUNCER`, `PGPOOL`; Microsoft SQL also matches `SSIS`, `SSRS`, `SSAS`.
+  - New rule "SCCM / MECM software distribution" (name or annotation) sized like WSUS; ISO paths such as `SCCM_LiteTouchPE.iso` in annotations are ignored.
+  - VMware Aria Operations / vRealize appliances recognised by annotation, like vCenter.
+
 ## [12.0.1] - 2026-12-03
 
 ### Fixed
