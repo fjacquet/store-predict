@@ -1,6 +1,7 @@
 // Vitest + RTL bootstrap. Loaded once per worker via `setupFiles` in
 // vitest.config.ts. Side effects only — no exports.
 import '@testing-library/jest-dom/vitest'
+import { configure } from '@testing-library/react'
 import '../i18n' // initialise i18next once for every test file
 
 // Node 22+ exposes a bare `localStorage` global that is `undefined` unless
@@ -50,3 +51,6 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
 if (typeof HTMLCanvasElement !== 'undefined') {
   HTMLCanvasElement.prototype.getContext = () => null
 }
+
+// CI runners under v8 coverage render the app screens slowly; 1 s findBy* timed out there.
+configure({ asyncUtilTimeout: 5000 })

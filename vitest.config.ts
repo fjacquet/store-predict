@@ -14,6 +14,7 @@ export default defineConfig({
       },
     },
     setupFiles: ['./src/test/setup.ts'],
+    testTimeout: 20_000, // integration tests are slow on CI runners under coverage
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     coverage: {
       provider: 'v8',
