@@ -72,7 +72,7 @@ export function useExport() {
         locale: opts.locale,
         now: new Date(),
         logo: opts.logo,
-        translate: (key, o) => String(i18n.getFixedT(opts.locale)(key, o)),
+        translate: (key, o) => String(i18n.getFixedT(opts.locale)(key, o ?? {})),
       })
       const res = await buildInWorker({ kind, model, strings: buildExportStrings(opts.locale) })
       if (res.kind === 'ok') download(res.bytes, res.filename, MIME[kind])
