@@ -47,6 +47,7 @@
 - Produces: `ParseResponse` ok branch becomes `{ kind: 'ok'; rows: VmRow[]; duplicatesIgnored: number }` in `handleParse.ts`.
 
 Rules for `ingest` (in this order):
+
 1. `files.length` outside 1–5 → `IngestionError('file_count')`.
 2. Detect formats (zip unwrapped first, as today). Let `rv` = RVTools count, `lo` = others.
 3. `rv > 4` → `file_count`. `lo > 1`, or `rv === 0 && files.length > 1` → `same_format`.
@@ -55,6 +56,7 @@ Rules for `ingest` (in this order):
 6. Filter templates, reassign `rowIndex` 0..n-1 (unchanged code path).
 
 English messages (`errors.ts`):
+
 - `file_count`: `Provide 1 to 5 files: up to 4 RVTools and at most one LiveOptics.`
 - `same_format`: `Upload at most one LiveOptics file, together with 1 to 4 RVTools files.`
 
