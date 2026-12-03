@@ -20,6 +20,20 @@ export function pyToJsRegexSource(src: string): string {
       continue
     }
     if (c === ']' && inClass) inClass = false
+    if (c === '(' && !inClass && src.startsWith('(?P', i)) {
+      // Python named groups: (?P<name>...) -> (?<name>...), (?P=name) -> \k<name>
+      const ref = /^\(\?P=(\w+)\)/.exec(src.slice(i))
+      if (ref) {
+        out += `\\k<${ref[1]}>`
+        i += ref[0].length - 1
+        continue
+      }
+      if (src[i + 3] === '<') {
+        out += '(?'
+        i += 2
+        continue
+      }
+    }
     if (c !== '\\') {
       out += c
       continue
@@ -28,7 +42,11 @@ export function pyToJsRegexSource(src: string): string {
     if (n === undefined) throw new Error('trailing backslash')
     if (n === 'w') out += inClass ? W : `[${W}]`
     else if (n === 'd') out += '\\p{Nd}'
-    else if (n === 'W' || n === 'D' || n === 'B') {
+    else if (n === 'A' || n === 'Z') {
+      // No `m` flag is used, so ^ and $ anchor to the whole input like Python's \A and \Z.
+      if (inClass) throw new Error(`\\${n} inside a class is not supported`)
+      out += n === 'A' ? '^' : '$'
+    } else if (n === 'W' || n === 'D' || n === 'B') {
       if (inClass) throw new Error(`\\${n} inside a class is not supported`)
       out += n === 'W' ? `[^${W}]` : n === 'D' ? '\\P{Nd}' : NOT_BOUNDARY
     } else if (n === 'b') {

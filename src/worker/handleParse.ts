@@ -1,4 +1,4 @@
-import { IngestionError } from '@/engines/parser/errors'
+import { type IngestionCode, IngestionError, type IngestionParams } from '@/engines/parser/errors'
 import { ingest } from '@/engines/parser/ingest'
 import type { VmRow } from '@/types'
 
@@ -8,17 +8,17 @@ export interface ParseRequest {
 }
 export type ParseResponse =
   | { kind: 'ok'; rows: VmRow[] }
-  | { kind: 'error'; message: string }
-  | { kind: 'error'; code: 'read_failed' } // non-IngestionError: the UI maps it to an i18n string
+  | { kind: 'error'; code: IngestionCode; params: IngestionParams }
+  | { kind: 'error'; code: 'read_failed' } // non-IngestionError
 
-// Pure so it is testable without a Worker. Only IngestionError text (never VM names) is returned.
+// Pure so it is testable without a Worker. Only an error code and its params (never VM data) are returned.
 export function handleParse(req: ParseRequest): ParseResponse {
   try {
     const rows = ingest(req.files.map((f) => ({ name: f.name, bytes: new Uint8Array(f.bytes) })))
     return { kind: 'ok', rows }
   } catch (e) {
     return e instanceof IngestionError
-      ? { kind: 'error', message: e.message }
+      ? { kind: 'error', code: e.code, params: e.params }
       : { kind: 'error', code: 'read_failed' }
   }
 }

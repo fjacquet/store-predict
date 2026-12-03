@@ -218,7 +218,7 @@ describe('app integration', () => {
     const { view, health, layout, constraints } = result.current
     const s = useSessionStore.getState()
     const model = buildExportModel({
-      rows: s.rows ?? [],
+      rows: view.inScope,
       summary: view.summary,
       kpis: view.kpis,
       verdicts: view.verdicts,

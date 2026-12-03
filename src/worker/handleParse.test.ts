@@ -22,11 +22,11 @@ describe('handleParse', () => {
     if (res.kind === 'ok') expect(res.rows).toHaveLength(1)
   })
 
-  it('garbage_bytes_error_with_ingestion_message', () => {
+  it('garbage_bytes_error_with_ingestion_code', () => {
     const bytes = new TextEncoder().encode('%PDF-1.4 nope').buffer as ArrayBuffer
     const res = handleParse({ kind: 'parse', files: [{ name: 'x.xlsx', bytes }] })
     expect(res.kind).toBe('error')
-    expect(res).toHaveProperty('message')
+    expect(res).toEqual({ kind: 'error', code: 'xlsx_invalid', params: {} })
   })
 
   it('non_ingestion_failure_returns_read_failed_code', () => {

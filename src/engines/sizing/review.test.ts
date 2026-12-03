@@ -75,6 +75,11 @@ describe('reviewKpis', () => {
     expect(k.unclassifiedMib).toBe(100)
     expect(k.unclassifiedRequiredMib).toBe(100 / s.unclassifiedDrr)
   })
+  it('kpis_picked_unknown_still_counts_as_unclassified', () => {
+    const unk = { category: 'Unknown (Reducible)', subcategory: 'Unknown (Reducible)' }
+    const k = run([vUnc, vRule], [[0, { workloads: [unk] }]])
+    expect(k.unclassifiedMib).toBe(100)
+  })
   it('kpis_empty_summary', () => {
     expect(run([])).toEqual({
       provisionedMib: 0,

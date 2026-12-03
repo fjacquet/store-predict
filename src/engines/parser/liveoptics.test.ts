@@ -31,6 +31,21 @@ describe('parseLiveopticsXlsx', () => {
     expect(r?.inUseMib).toBe(60)
   })
 
+  it('vm_disks_with_blank_mob_id_join_by_name', () => {
+    const H = ['VM Name', 'MOB ID', 'VM OS', 'Virtual Disk Size (MiB)', 'Guest VM Disk Used (MiB)']
+    const rows = parseLiveopticsXlsx(
+      build({
+        VMs: [H, ['a', 'm1', 'L', 1, 1], ['b', 'm2', 'L', 1, 1], ['c', null, 'L', 7, 1]],
+        'VM Disks': [
+          ['VM Name', 'MOB ID', 'Capacity (MiB)', 'Used (MiB)'],
+          ['a', 'm1', 100, 1],
+          ['b', null, 200, 2],
+        ],
+      }),
+    )
+    expect(rows.map((r) => r.provisionedMib)).toEqual([100, 200, 7])
+  })
+
   it('missing_vm_disks_keeps_vms_sheet', () => {
     const [r] = parseLiveopticsXlsx(build({ VMs: vms(['a', 'Linux', 102400, 50]) }))
     expect(r?.provisionedMib).toBe(102400)

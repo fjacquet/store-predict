@@ -8,6 +8,15 @@ describe('pyToJsRegexSource', () => {
     expect(pyToJsRegexSource('A\\-B\\ C\\#')).toBe('A-B C#')
     expect(re('SAP\\-').test('sap-1')).toBe(true)
   })
+  it('translates \\A and \\Z anchors', () => {
+    expect(re('\\AACME[-_]\\Z').test('acme-')).toBe(true)
+    expect(re('\\AACME[-_]\\Z').test('xacme-')).toBe(false)
+    expect(() => pyToJsRegexSource('[\\Z]')).toThrow(/not supported/)
+  })
+  it('translates Python named groups and backreferences', () => {
+    expect(pyToJsRegexSource('(?P<x>ab)(?P=x)')).toBe('(?<x>ab)\\k<x>')
+    expect(re('(?P<x>ab)-(?P=x)').test('ab-ab')).toBe(true)
+  })
   it('keeps syntax escapes', () => {
     expect(re('a\\.b').test('axb')).toBe(false)
     expect(re('a\\.b').test('a.b')).toBe(true)

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { download } from '@/download'
 import { concernsCsv, concernsFileName, detailParams } from '@/engines/health/concernsCsv'
 import { NO_CLUSTER, type Severity } from '@/engines/health/healthChecks'
 import { useHealthView, useSizingView } from '@/hooks/useSizingView'
@@ -37,16 +38,12 @@ export function ConcernsView() {
       </div>
     )
 
-  const download = () => {
-    const url = URL.createObjectURL(
-      new Blob([concernsCsv(health, t)], { type: 'text/csv;charset=utf-8' }),
+  const downloadCsv = () =>
+    download(
+      concernsCsv(health, t),
+      concernsFileName(projectName, new Date()),
+      'text/csv;charset=utf-8',
     )
-    const a = document.createElement('a')
-    a.href = url
-    a.download = concernsFileName(projectName, new Date())
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 0) // let the browser start the download first
-  }
   const groups = SEVERITIES.map(
     (s) => [s, health.findings.filter((f) => f.severity === s)] as const,
   )
@@ -60,7 +57,7 @@ export function ConcernsView() {
         </span>
         <button
           type="button"
-          onClick={download}
+          onClick={downloadCsv}
           className="ml-auto rounded border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100 dark:border-surface-700 dark:hover:bg-surface-800"
         >
           {t('download')}

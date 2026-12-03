@@ -95,9 +95,10 @@ export function resolveColumns(
   }
   const missing = required.filter((c) => map[c] == null).sort()
   if (missing.length > 0) {
-    throw new IngestionError(
-      `Missing required columns: [${missing.join(', ')}]. Available columns (first 15): [${trimmed.slice(0, 15).join(', ')}]`,
-    )
+    throw new IngestionError('missing_columns', {
+      missing: missing.join(', '),
+      available: trimmed.slice(0, 15).join(', '),
+    })
   }
   return map
 }

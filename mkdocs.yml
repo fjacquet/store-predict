@@ -66,4 +66,4 @@ nav:
   - ADR: adr/index.md
 
 extra:
-  version: v12.0.0
+  version: v12.0.1

@@ -84,6 +84,7 @@ export interface ExportModel {
 }
 
 export function buildExportModel(input: {
+  /** In-scope rows (the sizing view's `inScope`), so every count matches the scoped KPIs. */
   rows: VmRow[]
   summary: SizingSummary
   kpis: ReviewKpis

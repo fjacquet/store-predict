@@ -57,6 +57,14 @@ describe('effectiveDrr', () => {
     expect(effectiveDrr(v, undefined, { ...s, unclassifiedDrr: 2.5 }, table)).toBe(2.5)
     expect(s.unclassifiedDrr).toBe(5)
   })
+  it('picked_unknown_workload_uses_configured_unclassified_drr', () => {
+    const unk = { category: 'Unknown (Reducible)', subcategory: 'Unknown (Reducible)' }
+    const set = { ...s, unclassifiedDrr: 2 }
+    expect(effectiveDrr(vOra, { workloads: [unk] }, set, table)).toBe(2)
+    expect(effectiveDrr(vOra, { workloads: [unk, ora] }, set, table)).toBe(
+      Math.min(2, table.ratio(ora)),
+    )
+  })
   it('override_workloads_beat_unclassified_drr', () => {
     const v: Verdict = {
       category: 'Unknown (Reducible)',

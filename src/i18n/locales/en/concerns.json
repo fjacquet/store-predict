@@ -55,7 +55,7 @@
     },
     "iops_budget_exceeded": {
       "title": "VMs Exceeding Datastore IOPS Budget",
-      "detail": "{{count}} VM(s) peak IOPS exceed the standard 100K/datastore budget."
+      "detail": "{{count}} VM(s) peak IOPS exceed the {{budget, number}} IOPS/datastore budget."
     },
     "no_cluster": {
       "title": "VMs Without Cluster Assignment",

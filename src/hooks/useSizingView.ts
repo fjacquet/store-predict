@@ -54,13 +54,16 @@ export function useSizingView() {
 
 // Health sees what the sizing sees: in-scope, non-ignored VMs, display categories.
 export function useHealthView(summary: SizingSummary) {
+  const iopsBudget = useSessionStore((s) => s.layoutConstraints.iopsBudgetPerDs)
   return useMemo(() => {
     const cat = new Map(summary.vms.map((s) => [s.vm.rowIndex, s.category]))
     return runHealthChecks(
       summary.vms.map((s) => s.vm),
       (i) => cat.get(i) ?? '',
+      undefined,
+      iopsBudget,
     )
-  }, [summary])
+  }, [summary, iopsBudget])
 }
 
 export function useLayoutView(summary: SizingSummary, constraints: PlacementConstraints) {

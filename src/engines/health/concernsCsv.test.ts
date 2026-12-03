@@ -38,6 +38,7 @@ const result = (findings: HealthFinding[]): HealthResult => ({
   findings,
   totalVmsChecked: 10,
   hasData: true,
+  iopsBudget: 100_000,
 })
 
 describe('safeCsvCell', () => {
