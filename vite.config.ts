@@ -9,7 +9,7 @@ export default defineConfig({
   base: '/store-predict/',
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: { '@': resolve(__dirname, './src') },
+    alias: { '@': resolve(import.meta.dirname, './src') },
   },
   build: {
     target: 'esnext',
