@@ -64,7 +64,7 @@ describe('extractLiveopticsFromZip', () => {
       /Invalid archive member/,
     ))
   it('zip_over_uncompressed_limit_rejected', () => {
-    const z = zipSync({ 'big.bin': new Uint8Array(101 * 1024 * 1024) })
+    const z = zipSync({ 'big.bin': [new Uint8Array(101 * 1024 * 1024), { level: 0 }] })
     expect(() => extractLiveopticsFromZip(z)).toThrow(/100 MB limit/)
   })
   it('zip_without_liveoptics_member_rejected', () =>
