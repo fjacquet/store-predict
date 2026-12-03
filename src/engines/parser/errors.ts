@@ -2,8 +2,8 @@ export type IngestionParams = Record<string, string | number>
 
 // English text for Error.message (logs, tests). The UI translates `code` via upload:ingest.<code>.
 const MESSAGES = {
-  file_count: () => 'Provide one or two files.',
-  same_format: () => 'Both files have the same format. Upload one RVTools and one LiveOptics file.',
+  file_count: () => 'Provide 1 to 5 files: up to 4 RVTools and at most one LiveOptics.',
+  same_format: () => 'Upload at most one LiveOptics file, together with 1 to 4 RVTools files.',
   unsupported_type: (p) =>
     `Unsupported file type: .${p.ext}. Please upload .xlsx (RVTools or LiveOptics) or .csv (LiveOptics).`,
   csv_not_liveoptics: () =>

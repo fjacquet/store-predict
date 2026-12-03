@@ -90,7 +90,9 @@ function lookup(agg: Agg | null, col: string, uuid: string, name: string): [numb
   return [0, false]
 }
 
-export function parseRvtools(wb: ParsedWorkbook): VmRow[] {
+export const parseRvtools = (wb: ParsedWorkbook): VmRow[] => parseRvtoolsKeyed(wb).map((k) => k.row)
+
+export function parseRvtoolsKeyed(wb: ParsedWorkbook): { row: VmRow; uuid: string }[] {
   const vinfo = wb.sheets.get('vInfo')
   if (!vinfo) {
     throw new IngestionError('rvtools_no_vinfo')
@@ -112,7 +114,7 @@ export function parseRvtools(wb: ParsedWorkbook): VmRow[] {
     ['capacity_mib'],
   )
 
-  return vinfo.rows.map((r): VmRow => {
+  return vinfo.rows.map((r) => {
     const vmName = text(get(r, 'vm_name'))
     const uuid = key(get(r, 'vm_uuid'))
     const name = vmName.trim()
@@ -126,7 +128,7 @@ export function parseRvtools(wb: ParsedWorkbook): VmRow[] {
     const prov = candidate > 0 ? candidate : num(get(r, 'provisioned_mib'))
     const inUse = Math.min(hasPart ? guestUsed : num(get(r, 'in_use_mib')), prov)
 
-    return {
+    const row: VmRow = {
       rowIndex: 0,
       vmName,
       osName: text(get(r, 'os_name')),
@@ -152,5 +154,6 @@ export function parseRvtools(wb: ParsedWorkbook): VmRow[] {
       avgWriteLatencyMs: null,
       iops8kEquivalent: null,
     }
+    return { row, uuid }
   })
 }

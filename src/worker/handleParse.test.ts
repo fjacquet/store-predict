@@ -19,7 +19,10 @@ describe('handleParse', () => {
   it('rvtools_workbook_ok', () => {
     const res = handleParse({ kind: 'parse', files: [{ name: 'x.xlsx', bytes: rvtools() }] })
     expect(res.kind).toBe('ok')
-    if (res.kind === 'ok') expect(res.rows).toHaveLength(1)
+    if (res.kind === 'ok') {
+      expect(res.rows).toHaveLength(1)
+      expect(res.duplicatesIgnored).toBe(0)
+    }
   })
 
   it('garbage_bytes_error_with_ingestion_code', () => {
