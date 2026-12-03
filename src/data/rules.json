@@ -1,0 +1,1068 @@
+[
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Oracle HCC + TDE",
+    "os": [],
+    "priority": 88,
+    "subcategory": "Oracle - HCC + TDE",
+    "vmName": [
+      "(?=.*(?:ORACLE|ORA))(?=.*HCC)(?=.*TDE)"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Oracle HCC",
+    "os": [],
+    "priority": 89,
+    "subcategory": "Oracle - HCC (App Compressed)",
+    "vmName": [
+      "(?=.*(?:ORACLE|ORA))(?=.*\\bHCC\\b)"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Oracle TDE",
+    "os": [],
+    "priority": 90,
+    "subcategory": "Oracle - TDE (Encrypted)",
+    "vmName": [
+      "ORACLE\\-TDE",
+      "ORA\\-TDE",
+      "ORATDE",
+      "ORACLE\\-ENC",
+      "ORA\\-ENC"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "SQL Page Compressed + TDE",
+    "os": [],
+    "priority": 91,
+    "subcategory": "Microsoft SQL - Page Compressed + TDE",
+    "vmName": [
+      "(?=.*(?:MSSQL|SQL))(?=.*(?:COMPRESS|PAGE))(?=.*TDE)"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "SQL Page Compressed",
+    "os": [],
+    "priority": 92,
+    "subcategory": "Microsoft SQL - Page Compressed",
+    "vmName": [
+      "SQL\\-COMPRESS",
+      "SQL\\-COMP",
+      "SQL\\-PAGE",
+      "MSSQL\\-COMPRESS",
+      "MSSQL\\-PAGE",
+      "DWH"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "SQL TDE",
+    "os": [],
+    "priority": 93,
+    "subcategory": "Microsoft SQL - TDE (Encrypted)",
+    "vmName": [
+      "SQL\\-TDE",
+      "MSSQL\\-TDE",
+      "SQL\\-ENC",
+      "MSSQL\\-ENC"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "MongoDB Encrypted",
+    "os": [],
+    "priority": 94,
+    "subcategory": "MongoDB - Encrypted",
+    "vmName": [
+      "MONGO\\-ENC",
+      "MONGO\\-ENCRYPT",
+      "MONGODB\\-ENC"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "PostgreSQL Encrypted",
+    "os": [],
+    "priority": 95,
+    "subcategory": "PostgreSQL - Encrypted",
+    "vmName": [
+      "PGSQL\\-ENC",
+      "POSTGRES\\-ENC",
+      "PG\\-ENC",
+      "POSTGRESQL\\-ENC"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "MySQL / NoSQL Encrypted",
+    "os": [],
+    "priority": 96,
+    "subcategory": "My SQL / NoSQL - Encrypted",
+    "vmName": [
+      "MYSQL\\-ENC",
+      "MYSQL\\-ENCRYPT",
+      "NOSQL\\-ENC",
+      "MARIADB\\-ENC"
+    ]
+  },
+  {
+    "category": "Containers",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Kubernetes Encrypted PVs",
+    "os": [],
+    "priority": 97,
+    "subcategory": "Kubernetes - Encrypted PVs",
+    "vmName": [
+      "K8S\\-ENC",
+      "K8S\\-LUKS",
+      "KUBE\\-ENC",
+      "KUBE\\-LUKS",
+      "K8S\\-ENCRYPT"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Oracle Database",
+    "os": [],
+    "priority": 100,
+    "subcategory": "Oracle",
+    "vmName": [
+      "ORACLE"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "MySQL / NoSQL",
+    "os": [],
+    "priority": 101,
+    "subcategory": "My SQL / NoSQL",
+    "vmName": [
+      "MYSQL",
+      "NOSQL",
+      "MARIADB",
+      "FILEMAKER",
+      "CLARIS",
+      "SQLITE",
+      "REDIS"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "PostgreSQL",
+    "os": [],
+    "priority": 102,
+    "subcategory": "PostgreSQL",
+    "vmName": [
+      "PGSQL",
+      "POSTGRES",
+      "POSTGRESQL",
+      "INSIGHTIQ"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Microsoft SQL",
+    "os": [],
+    "priority": 103,
+    "subcategory": "Microsoft SQL",
+    "vmName": [
+      "SQL",
+      "MSSQL",
+      "SECDB"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "DB2",
+    "os": [],
+    "priority": 104,
+    "subcategory": "DB2",
+    "vmName": [
+      "\\bDB2\\b"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "MongoDB",
+    "os": [],
+    "priority": 105,
+    "subcategory": "MongoDB",
+    "vmName": [
+      "MONGODB",
+      "MONGO"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Prometheus",
+    "os": [],
+    "priority": 106,
+    "subcategory": "Prometheus",
+    "vmName": [
+      "PROMETHEUS"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "SAP HANA",
+    "os": [],
+    "priority": 107,
+    "subcategory": "SAP HANA(S4)",
+    "vmName": [
+      "HANA",
+      "S4HANA",
+      "S4[A-Z]\\d"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "SAP Traditional",
+    "os": [],
+    "priority": 108,
+    "subcategory": "SAP Traditional (R/3 / ECC)",
+    "vmName": [
+      "SAP\\-",
+      "SAP_",
+      "\\bSAP\\b",
+      "^SAP(?![a-z])",
+      "^SAP(?:ERP|NWG|BOBI|BODS|BPC|ADS|CCM|SOM|CUA|BCOM|ENOW|COCKPIT|LICENSE|FRONT)"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [
+      "HanaDB|HANA[-_ ]?DB"
+    ],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "SAP HANA HDB",
+    "os": [],
+    "priority": 109,
+    "subcategory": "SAP HANA(S4)",
+    "vmName": [
+      "SAPHDB",
+      "\\bHDB\\d+\\b"
+    ]
+  },
+  {
+    "category": "Database",
+    "folder": [
+      "/SAP[_ -]|/SAP$"
+    ],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "SAP general (folder)",
+    "os": [],
+    "priority": 175,
+    "subcategory": "SAP Traditional (R/3 / ECC)",
+    "vmName": []
+  },
+  {
+    "category": "HealthCare",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "HealthCare EMR/EHR",
+    "os": [],
+    "priority": 200,
+    "subcategory": "EMR/EHR (Epic, McKesson)",
+    "vmName": [
+      "EPIC",
+      "MCKESSON",
+      "EMR",
+      "EHR",
+      "PACS",
+      "INTELLISPACE",
+      "GLEAMER",
+      "AZMED",
+      "RAYVOLVE",
+      "TRAUMACAD",
+      "OPALE",
+      "CARIATIDE",
+      "HANDYLIFE",
+      "POLYPOINT",
+      "PLAISIR",
+      "MEDIDATA",
+      "DATABICS",
+      "PROCAMED",
+      "SEDIA",
+      "DGLAB",
+      "DGLIM",
+      "STERIGEST",
+      "WINSCRIBE",
+      "SYNLAB",
+      "EXOLIS",
+      "SCENARA",
+      "MIRTH",
+      "KODIP",
+      "CARDIO",
+      "ORAMED",
+      "EMEDISTA",
+      "EASYDOSE",
+      "CODMED",
+      "DCIMED",
+      "HEMA",
+      "\\bRIS\\b",
+      "\\bSIEMS\\b",
+      "\\bHESTIA\\b",
+      "Bloc-?Op|BLOCOP"
+    ]
+  },
+  {
+    "category": "Email",
+    "folder": [
+      "/EXCH(?:ANGE)?(?:/|$)"
+    ],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Microsoft Exchange (folder)",
+    "os": [],
+    "priority": 215,
+    "subcategory": "Domino/Notes, Exchange, Sendmail, Zimbra, etc",
+    "vmName": []
+  },
+  {
+    "category": "Web Servers",
+    "folder": [
+      "/UC(?:M)?(?:/|$)"
+    ],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "Cisco Unified Communications",
+    "os": [],
+    "priority": 250,
+    "subcategory": "Content included",
+    "vmName": [
+      "\\b(?:CUCM|UCCX|CUIC|FINESSE|IPCC|CCX|CUIM|CUC|CER|PCD)\\b",
+      "Cisco\\ Unity\\ Connection"
+    ]
+  },
+  {
+    "category": "Email",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Email",
+    "os": [],
+    "priority": 210,
+    "subcategory": "Domino/Notes, Exchange, Sendmail, Zimbra, etc",
+    "vmName": [
+      "EXCHANGE",
+      "DOMINO",
+      "ZIMBRA",
+      "SENDMAIL",
+      "MSG",
+      "EXCHG",
+      "EXCH",
+      "[-_]EX\\d",
+      "EXC\\d",
+      "\\bMAIL\\b"
+    ]
+  },
+  {
+    "category": "VDI",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "VDI Full Clone / MCS",
+    "os": [],
+    "priority": 220,
+    "subcategory": "Full Clone / MCS (Citrix)",
+    "vmName": [
+      "CITRIX",
+      "CIT",
+      "MCS"
+    ]
+  },
+  {
+    "category": "VDI",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "VDI Linked Clone / PVS",
+    "os": [],
+    "priority": 221,
+    "subcategory": "Linked Clone / PVS (Citrix)",
+    "vmName": [
+      "PVS",
+      "CP\\-REPLICA",
+      "CP\\-TEMPLATE",
+      "MST\\-W10"
+    ]
+  },
+  {
+    "category": "VDI",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "VDI Instant Clone",
+    "os": [],
+    "priority": 222,
+    "subcategory": "Instant Clone",
+    "vmName": [
+      "HORIZON"
+    ]
+  },
+  {
+    "category": "VDI",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "VDI Profiles",
+    "os": [],
+    "priority": 223,
+    "subcategory": "VDI Profiles",
+    "vmName": [
+      "APPVOL",
+      "APP\\ VOLUMES",
+      "APP\\-VOL",
+      "VDI.*PROFIL|PROFIL.*VDI"
+    ]
+  },
+  {
+    "category": "VDI",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "VDI Generic",
+    "os": [],
+    "priority": 224,
+    "subcategory": "Linked Clone / PVS (Citrix)",
+    "vmName": [
+      "VDI",
+      "DESKTOP",
+      "LOGINVSI",
+      "LOGINENTERPRISE",
+      "UAG",
+      "RDS"
+    ]
+  },
+  {
+    "category": "VM Replication",
+    "folder": [
+      "/NTNX[ _-]?CVMs?(?:/|$)"
+    ],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "Nutanix CVM",
+    "os": [],
+    "priority": 294,
+    "subcategory": "Data Domain Virtual Edition (DDVE)",
+    "vmName": [
+      "NTNX\\-",
+      "NTNX_",
+      "[-_]CVM(?:[-_]|$)",
+      "Nutanix\\ Controller\\ VM"
+    ]
+  },
+  {
+    "category": "VM Replication",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "DDVE",
+    "os": [],
+    "priority": 293,
+    "subcategory": "Data Domain Virtual Edition (DDVE)",
+    "vmName": [
+      "DDVE",
+      "DATADOMAIN",
+      "DATA\\-DOMAIN"
+    ]
+  },
+  {
+    "category": "VM Replication",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Veeam Compressed + Dedup",
+    "os": [],
+    "priority": 295,
+    "subcategory": "Veeam - Compressed + Dedup",
+    "vmName": [
+      "VEEAM\\-DD",
+      "VBR\\-DD"
+    ]
+  },
+  {
+    "category": "VM Replication",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Commvault Compressed + Dedup",
+    "os": [],
+    "priority": 296,
+    "subcategory": "Commvault - Compressed + Dedup",
+    "vmName": [
+      "COMMVAULT\\-DD",
+      "CVD\\-DD"
+    ]
+  },
+  {
+    "category": "VM Replication",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Commvault",
+    "os": [],
+    "priority": 297,
+    "subcategory": "Commvault",
+    "vmName": [
+      "COMMVAULT",
+      "CVD"
+    ]
+  },
+  {
+    "category": "VM Replication",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Veritas / NetBackup",
+    "os": [],
+    "priority": 298,
+    "subcategory": "Veeam, Zerto, RP4VM",
+    "vmName": [
+      "VERITAS",
+      "NETBACKUP",
+      "NBU"
+    ]
+  },
+  {
+    "category": "VM Replication",
+    "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "Dell PowerProtect (description)",
+    "os": [],
+    "priority": 299,
+    "subcategory": "Veeam, Zerto, RP4VM",
+    "vmName": [
+      "PowerProtect"
+    ]
+  },
+  {
+    "category": "VM Replication",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "VM Replication",
+    "os": [],
+    "priority": 300,
+    "subcategory": "Veeam, Zerto, RP4VM",
+    "vmName": [
+      "VEEAM",
+      "VBR",
+      "ZERTO",
+      "RP4VM"
+    ]
+  },
+  {
+    "category": "Containers",
+    "folder": [
+      "/PowerFlex(?:/|$)"
+    ],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Dell PowerFlex SDS",
+    "os": [],
+    "priority": 311,
+    "subcategory": "Kubernetes, OpenShift, Docker, Tanzu, etc",
+    "vmName": [
+      "\\bpflex\\w*"
+    ]
+  },
+  {
+    "category": "Virtual Machines",
+    "folder": [
+      "/AD$|/AADC|/Domain Controllers"
+    ],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Domain Controller / AAD",
+    "os": [],
+    "priority": 320,
+    "subcategory": "VMware / Hyper-V / KVM - No Database, File nor Email",
+    "vmName": [
+      "\\bDC\\d+\\b",
+      "\\bAADC?\\d*\\b",
+      "\\bADDS\\b",
+      "\\b(?:INFRA|JUS|INFRAPOL|EXPLOIT)DC\\b"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [
+      "/IPAM(?:/|$)"
+    ],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "IPAM",
+    "os": [],
+    "priority": 325,
+    "subcategory": "Content included",
+    "vmName": [
+      "\\bIPAM\\b",
+      "\\bphpipam\\b"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [
+      "/IAM|/EID|/NEVIS"
+    ],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Identity / Auth (Nevis)",
+    "os": [],
+    "priority": 330,
+    "subcategory": "Content included",
+    "vmName": [
+      "\\bnevis\\b"
+    ]
+  },
+  {
+    "category": "Containers",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Containers",
+    "os": [],
+    "priority": 310,
+    "subcategory": "Kubernetes, OpenShift, Docker, Tanzu, etc",
+    "vmName": [
+      "DOCKER",
+      "KUBERNETES",
+      "K8S",
+      "OPENSHIFT",
+      "TANZU",
+      "TKG",
+      "HARBOR",
+      "photon-.*-kube",
+      "^worker\\d",
+      "^master\\d",
+      "^bootstrap\\b"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "WSUS",
+    "os": [],
+    "priority": 315,
+    "subcategory": "Content included",
+    "vmName": [
+      "WSUS"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Web Servers",
+    "os": [],
+    "priority": 320,
+    "subcategory": "Content included",
+    "vmName": [
+      "WEB",
+      "WWW",
+      "APACHE",
+      "NGINX",
+      "IIS",
+      "TOMCAT",
+      "FORTIWEB",
+      "INTRANET"
+    ]
+  },
+  {
+    "category": "File",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "File General Purpose",
+    "os": [],
+    "priority": 330,
+    "subcategory": "General Purpose",
+    "vmName": [
+      "FILE",
+      "^FS\\d",
+      "^FS[-_]",
+      "DFS\\d",
+      "DFS[-_]"
+    ]
+  },
+  {
+    "category": "File",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "File Content Servers",
+    "os": [],
+    "priority": 340,
+    "subcategory": "Content Servers (Git, Sharepoint)",
+    "vmName": [
+      "GIT",
+      "GITLAB",
+      "BITBUCKET",
+      "SHAREPOINT",
+      "ALFRESCO",
+      "SPBE",
+      "SPFE",
+      "SPOWA",
+      "SPOFFICE",
+      "SPAPP",
+      "SPWFE",
+      "KENDOX",
+      "AUTOSTORE",
+      "AUSTORE",
+      "YOUDOC",
+      "OTRECM",
+      "DOCPRO",
+      "^ECM"
+    ]
+  },
+  {
+    "category": "File",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "File Developer Workspaces",
+    "os": [],
+    "priority": 350,
+    "subcategory": "Developer Workspaces (DevOps)",
+    "vmName": [
+      "DEVOPS",
+      "JENKINS",
+      "ANSIBLE",
+      "DEPLOY",
+      "ARTIFACT",
+      "CICD"
+    ]
+  },
+  {
+    "category": "File",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "File Archive",
+    "os": [],
+    "priority": 360,
+    "subcategory": "Archive / Backup / Compressed / Encrypted / Rich Media / ISO / PACS / CAD",
+    "vmName": [
+      "ARCHIVE",
+      "BACKUP",
+      "MAILARCH",
+      "VIDEOMGMT"
+    ]
+  },
+  {
+    "category": "Virtual Machines",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "VMware Infrastructure VMs",
+    "os": [],
+    "priority": 395,
+    "subcategory": "VMware / Hyper-V / KVM - No Database, File nor Email",
+    "vmName": [
+      "VCLS",
+      "VXRAIL"
+    ]
+  },
+  {
+    "category": "Virtual Machines",
+    "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "vCenter / vSAN Witness (description)",
+    "os": [],
+    "priority": 396,
+    "subcategory": "VMware / Hyper-V / KVM - No Database, File nor Email",
+    "vmName": [
+      "vCenter\\ Server\\ Appliance",
+      "vSAN\\ Witness"
+    ]
+  },
+  {
+    "category": "Virtual Machines",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Application servers (identified)",
+    "os": [],
+    "priority": 397,
+    "subcategory": "VMware / Hyper-V / KVM - No Database, File nor Email",
+    "vmName": [
+      "ABACUS",
+      "MIDPOINT",
+      "METADIR",
+      "MESSERLI",
+      "TALEND",
+      "EYEGLASS"
+    ]
+  },
+  {
+    "category": "Logging - Analytics",
+    "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "FortiDeceptor (description)",
+    "os": [],
+    "priority": 401,
+    "subcategory": "FortiNet, Elastic Search, Splunk, ELK, etc",
+    "vmName": [
+      "FortiDeceptor"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "BeyondTrust / Bomgar (description)",
+    "os": [],
+    "priority": 430,
+    "subcategory": "Content included",
+    "vmName": [
+      "BeyondTrust",
+      "Bomgar"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "Tenable Nessus (description)",
+    "os": [],
+    "priority": 435,
+    "subcategory": "Content included",
+    "vmName": [
+      "Tenable",
+      "Nessus"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "NetApp OnCommand UM (description)",
+    "os": [],
+    "priority": 450,
+    "subcategory": "Content included",
+    "vmName": [
+      "OnCommand\\ Unified\\ Manager"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "Horizon3.ai NodeZero (description)",
+    "os": [],
+    "priority": 460,
+    "subcategory": "Content included",
+    "vmName": [
+      "Horizon3\\.ai",
+      "Nodezero"
+    ]
+  },
+  {
+    "category": "Web Servers",
+    "folder": [],
+    "matchDescription": true,
+    "matchMode": "any",
+    "name": "exotrack (description)",
+    "os": [],
+    "priority": 465,
+    "subcategory": "Content included",
+    "vmName": [
+      "exotrack"
+    ]
+  },
+  {
+    "category": "Logging - Analytics",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Logging Analytics",
+    "os": [
+      "FORTI"
+    ],
+    "priority": 400,
+    "subcategory": "FortiNet, Elastic Search, Splunk, ELK, etc",
+    "vmName": [
+      "ELASTIC",
+      "ELK",
+      "SPLUNK",
+      "FORTIANALYZER",
+      "FORTIMANAGER",
+      "FORTIADC",
+      "FAZ",
+      "FMG",
+      "ZABBIX",
+      "CENTREON",
+      "OBSERVIUM",
+      "GRAFANA",
+      "RSYSLOG",
+      "SYSLOG",
+      "POLLER",
+      "PRTG",
+      "LOGSTASH",
+      "KIBANA",
+      "LOGINSIGHT",
+      "NAGIOS",
+      "ICINGA",
+      "SOLARWINDS",
+      "LIBRENMS",
+      "OPENNMS",
+      "LOG(?:\\d|[-_.]|$)",
+      "LOGDMZ",
+      "FORTIA\\d",
+      "^MONITOR"
+    ]
+  },
+  {
+    "category": "Boot from SAN",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Boot from SAN",
+    "os": [],
+    "priority": 500,
+    "subcategory": "Linux, VMware, Windows - OS Boot",
+    "vmName": [
+      "BOOTSAN",
+      "SANBOOT"
+    ]
+  },
+  {
+    "category": "Virtual Machines",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Windows Server (OS fallback)",
+    "os": [
+      "windows server"
+    ],
+    "priority": 900,
+    "subcategory": "VMware / Hyper-V / KVM - No Database, File nor Email",
+    "vmName": []
+  },
+  {
+    "category": "VDI",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Windows Desktop (OS fallback)",
+    "os": [
+      "windows 10|windows 11|windows 7"
+    ],
+    "priority": 905,
+    "subcategory": "Linked Clone / PVS (Citrix)",
+    "vmName": []
+  },
+  {
+    "category": "Virtual Machines",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "Linux (OS fallback)",
+    "os": [
+      "linux|ubuntu|centos|debian|red hat|suse|alma|rocky|oracle linux|freebsd|solaris"
+    ],
+    "priority": 910,
+    "subcategory": "VMware / Hyper-V / KVM - No Database, File nor Email",
+    "vmName": []
+  },
+  {
+    "category": "Virtual Machines",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "VMware/ESXi (OS fallback)",
+    "os": [
+      "vmware|esxi|photon"
+    ],
+    "priority": 920,
+    "subcategory": "VMware / Hyper-V / KVM - No Database, File nor Email",
+    "vmName": []
+  },
+  {
+    "category": "Unknown (Reducible)",
+    "folder": [],
+    "matchDescription": false,
+    "matchMode": "any",
+    "name": "default",
+    "os": [],
+    "priority": 999,
+    "subcategory": "Unknown (Reducible)",
+    "vmName": [
+      ".*"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "title": "Carica dati del carico di lavoro",
+  "project_label": "Nome del progetto",
+  "project_placeholder": "es. Cliente-DC-Migrazione-2026",
+  "drop_label": "Trascina qui file RVTools o LiveOptics (.xlsx, .csv, .zip) o una sessione salvata (.json)",
+  "supported_formats": "Formati supportati: RVTools (.xlsx), LiveOptics (.xlsx, .csv, .zip), sessione salvata (.json)",
+  "processing": "Elaborazione del file in corso, attendere prego...",
+  "loaded": "{{count}} VM caricate",
+  "format_conflict": "Entrambi i file hanno lo stesso formato. Caricare un file RVTools e un file LiveOptics.",
+  "file_too_large": "Il file supera {{limit}} MiB.",
+  "too_many_files": "Caricare al massimo due file di dati (uno RVTools e uno LiveOptics).",
+  "unsupported": "Questo tipo di file non è ancora supportato.",
+  "read_failed": "Impossibile leggere il file.",
+  "unsupported_type": "Tipo di file non supportato. Usa .xlsx, .csv, .zip o .json.",
+  "session": {
+    "invalid_json": "Questo file non è un JSON valido.",
+    "not_store_predict": "Questo file JSON non è una sessione StorePredict.",
+    "unsupported_version": "Questa versione del file di sessione non è supportata.",
+    "invalid_content": "Questo file di sessione è danneggiato o ha un contenuto non valido.",
+    "single_file": "Carica un file di sessione da solo, senza altri file."
+  },
+  "replace": {
+    "title": "Sostituire l'analisi corrente?",
+    "body": "Le modifiche di revisione (workload, DRR, conferme, VM ignorate) andranno perse. Salva prima la sessione per conservarle.",
+    "confirm": "Sostituisci",
+    "cancel": "Annulla"
+  }
+}

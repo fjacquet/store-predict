@@ -1,0 +1,65 @@
+{
+  "title": "Disposition",
+  "no_data": "Aucune donnée chargée.",
+  "go_upload": "Aller au chargement",
+  "no_datastores": "Aucun datastore généré pour cette stratégie.",
+  "no_scope": "Aucune VM dans le périmètre — rien à répartir.",
+  "settings": "Contraintes",
+  "ds_size": "Capacité max. par datastore",
+  "tib": "{{n}} Tio",
+  "current": "Actuel : {{value}}",
+  "max_vms": "VMs max. par datastore (1–500)",
+  "iops_budget": "Budget IOPS par datastore",
+  "snapshot": "Réserve snapshots % (0–<100)",
+  "growth": "Marge de croissance % (0–<100)",
+  "comparison": "Comparaison des stratégies",
+  "metric": "Indicateur",
+  "recommended": "Recommandé",
+  "detail": "Détail de la stratégie",
+  "strategy": {
+    "consolidation": "Consolidation",
+    "performance": "Performance",
+    "uniform": "Uniforme",
+    "consolidation_desc": "Minimiser le nombre de datastores",
+    "performance_desc": "Maximiser l'isolation des charges",
+    "uniform_desc": "Utilisation équilibrée"
+  },
+  "metrics": {
+    "ds_count": "Nombre de datastores",
+    "raw_capacity": "Capacité brute",
+    "usable_capacity": "Capacité utilisable",
+    "used_capacity": "Capacité utilisée",
+    "avg_utilization": "Utilisation moy.",
+    "min_utilization": "Utilisation min.",
+    "max_utilization": "Utilisation max.",
+    "avg_vm_density": "VMs/datastore moy.",
+    "max_vm_density": "VMs/datastore max.",
+    "iops_headroom": "Marge IOPS",
+    "isolation_score": "Score d'isolation",
+    "snapshot_rating": "Granularité des snapshots",
+    "oversized_vms": "VMs surdimensionnées"
+  },
+  "rating": {
+    "fine": "Fine",
+    "medium": "Moyenne",
+    "coarse": "Grossière"
+  },
+  "ds": {
+    "name": "Datastore",
+    "vms": "VMs",
+    "used": "Utilisé / utilisable",
+    "util": "Utilisation",
+    "iops": "IOPS",
+    "workloads": "Types de charge",
+    "expand": "Afficher les VMs de {{name}}",
+    "collapse": "Masquer les VMs de {{name}}"
+  },
+  "no_perf": "Aucune donnée de performance : les IOPS sont estimées par charge de travail à partir des valeurs par défaut — la stratégie performance et la marge d'IOPS sont indicatives uniquement.",
+  "hint": {
+    "max_vms": "Entier de 1 à 500",
+    "iops_budget": "Nombre supérieur à 0",
+    "snapshot": "Nombre de 0 à moins de 100",
+    "growth": "Nombre de 0 à moins de 100"
+  },
+  "invalid": "Invalide : {{hint}}"
+}

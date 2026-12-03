@@ -1,5 +1,6 @@
 site_name: StorePredict
 site_description: Pre-sales sizing tool for PowerStore DRR prediction
+site_url: https://fjacquet.github.io/store-predict/docs/
 repo_url: https://github.com/fjacquet/store-predict
 repo_name: fjacquet/store-predict
 
@@ -65,4 +66,4 @@ nav:
   - ADR: adr/index.md
 
 extra:
-  version: v11.3.3
+  version: v12.0.0

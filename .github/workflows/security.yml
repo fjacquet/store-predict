@@ -3,11 +3,11 @@ on:
   push: { branches: [main] }
   pull_request: { branches: [main] }
   schedule:
-    - cron: "0 7 * * 1"  # Mondays, catch newly-disclosed CVEs while the repo is quiet
-  workflow_dispatch:
+    - cron: "0 7 * * 1" # Mondays, catch newly-disclosed CVEs while the repo is quiet
 permissions:
   contents: read
+  security-events: write
+  actions: read
 jobs:
   security:
-    uses: fjacquet/ci/.github/workflows/python-security.yml@v1
-    with: { python-version: "3.13" }
+    uses: fjacquet/ci/.github/workflows/web-security.yml@v1

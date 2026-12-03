@@ -1,0 +1,65 @@
+{
+  "title": "Layout",
+  "no_data": "Noch keine Daten hochgeladen.",
+  "go_upload": "Zum Hochladen",
+  "no_datastores": "Für diese Strategie wurden keine Datastores erzeugt.",
+  "no_scope": "Keine VMs im Umfang — nichts zu verteilen.",
+  "settings": "Randbedingungen",
+  "ds_size": "Max. Datastore-Kapazität",
+  "tib": "{{n}} TiB",
+  "current": "Aktuell: {{value}}",
+  "max_vms": "Max. VMs pro Datastore (1–500)",
+  "iops_budget": "IOPS-Budget pro Datastore",
+  "snapshot": "Snapshot-Reserve % (0–<100)",
+  "growth": "Wachstumspuffer % (0–<100)",
+  "comparison": "Strategievergleich",
+  "metric": "Kennzahl",
+  "recommended": "Empfohlen",
+  "detail": "Strategiedetails",
+  "strategy": {
+    "consolidation": "Konsolidierung",
+    "performance": "Performance",
+    "uniform": "Gleichmäßig",
+    "consolidation_desc": "Anzahl der Datastores minimieren",
+    "performance_desc": "Workload-Isolation maximieren",
+    "uniform_desc": "Ausgewogene Auslastung"
+  },
+  "metrics": {
+    "ds_count": "Anzahl Datastores",
+    "raw_capacity": "Rohkapazität",
+    "usable_capacity": "Nutzbare Kapazität",
+    "used_capacity": "Belegte Kapazität",
+    "avg_utilization": "Ø Auslastung",
+    "min_utilization": "Min. Auslastung",
+    "max_utilization": "Max. Auslastung",
+    "avg_vm_density": "Ø VMs/Datastore",
+    "max_vm_density": "Max. VMs/Datastore",
+    "iops_headroom": "IOPS-Reserve",
+    "isolation_score": "Isolationswert",
+    "snapshot_rating": "Snapshot-Granularität",
+    "oversized_vms": "Überdimensionierte VMs"
+  },
+  "rating": {
+    "fine": "Fein",
+    "medium": "Mittel",
+    "coarse": "Grob"
+  },
+  "ds": {
+    "name": "Datastore",
+    "vms": "VMs",
+    "used": "Belegt / nutzbar",
+    "util": "Auslastung",
+    "iops": "IOPS",
+    "workloads": "Workload-Typen",
+    "expand": "VMs von {{name}} anzeigen",
+    "collapse": "VMs von {{name}} ausblenden"
+  },
+  "no_perf": "Keine Leistungsdaten: IOPS werden je Workload aus den IOPS-Standardwerten geschätzt — Performance-Strategie und IOPS-Reserve sind nur Richtwerte.",
+  "hint": {
+    "max_vms": "Ganzzahl von 1 bis 500",
+    "iops_budget": "Zahl größer als 0",
+    "snapshot": "Zahl von 0 bis unter 100",
+    "growth": "Zahl von 0 bis unter 100"
+  },
+  "invalid": "Ungültig: {{hint}}"
+}

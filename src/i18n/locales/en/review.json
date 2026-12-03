@@ -1,0 +1,84 @@
+{
+  "title": "Review Classifications",
+  "project_label": "Project: {{name}}",
+  "no_data": "No data uploaded yet.",
+  "new_analysis": "New Analysis",
+  "search_placeholder": "Search VMs...",
+  "filter_label": "Confidence",
+  "filter_all": "All",
+  "distribution_title": "Workload distribution",
+  "total_vms": "Total VMs",
+  "total_provisioned": "Total Provisioned",
+  "avg_drr": "Avg DRR",
+  "required_capacity": "Required Capacity",
+  "kpi": {
+    "provisioned": "Provisioned",
+    "required": "Required",
+    "unclassified": "Unclassified",
+    "reviewed": "Reviewed",
+    "vms_one": "{{count}} VM",
+    "vms_other": "{{count}} VMs",
+    "effective": "effective {{ratio}}",
+    "at": "@ {{ratio}} assumed",
+    "of_capacity": "of capacity",
+    "reviewed_hint": "Reviewed = confirmed or edited; ignored VMs are excluded."
+  },
+  "settings": {
+    "storage_model": "Storage model",
+    "model_powerstore": "PowerStore",
+    "model_powerflex": "PowerFlex",
+    "model_powervault": "PowerVault",
+    "unclassified_drr": "Unclassified DRR",
+    "datacenters": "Datacenters",
+    "clusters": "Clusters",
+    "scope_hint": "No selection means all.",
+    "unclassified_drr_unused": "Only used with PowerStore sizing."
+  },
+  "chart": {
+    "title": "Required capacity by workload"
+  },
+  "table": {
+    "col": {
+      "select": "Select",
+      "confirm": "Confirm",
+      "vm": "VM",
+      "os": "OS",
+      "cluster": "Cluster",
+      "provisioned": "Provisioned",
+      "workload": "Workload",
+      "source": "Source",
+      "drr": "DRR",
+      "required": "Required",
+      "ignore": "Ignore",
+      "iops": "Peak IOPS"
+    },
+    "prov": {
+      "rule": "Rule",
+      "os_fallback": "OS fallback",
+      "manual": "Manual",
+      "unclassified": "Unclassified"
+    },
+    "select_row": "Select {{name}}",
+    "select_all": "Select all",
+    "confirm_row": "Confirm {{name}}",
+    "ignore_row": "Ignore {{name}}",
+    "pick_workload": "Change workload of {{name}}",
+    "drr_input": "DRR override for {{name}}",
+    "reviewed_filter": "Review status",
+    "reviewed": "Reviewed",
+    "unreviewed": "Unreviewed",
+    "bulk_workloads": "Set workloads ({{count}})",
+    "bulk_confirm": "Confirm selected ({{count}})",
+    "bulk_ignore": "Ignore selected ({{count}})",
+    "bulk_unignore": "Un-ignore selected ({{count}})",
+    "scroller": "VM review table"
+  },
+  "picker": {
+    "title": "Select workloads",
+    "effective": "Effective DRR {{ratio}} ({{category}})",
+    "none": "No workload selected",
+    "apply": "Apply",
+    "cancel": "Cancel"
+  },
+  "go_upload": "Go to Upload"
+}

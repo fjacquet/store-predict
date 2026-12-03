@@ -1,0 +1,20 @@
+# OSV-Scanner ignore list. Same waivers as the vAtlas sibling project.
+# Review before ignoreUntil: re-check cdn.sheetjs.com for a newer xlsx tarball.
+
+[[IgnoredVulns]]
+id = "GHSA-4r6h-8v6p-xvw6"
+ignoreUntil = 2027-02-13
+reason = """
+SheetJS prototype pollution, fixed in 0.19.3. We ship xlsx 0.20.3 from the
+CDN tarball, past the fix. The OSV record has {introduced: 0, no fixed event}
+because SheetJS is not published on npm, so every version is flagged.
+cdn.sheetjs.com xlsx-latest is still 0.20.3 (checked 2026-11-20 in vAtlas).
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-5pgg-2g8v-p4x9"
+ignoreUntil = 2027-02-13
+reason = """
+SheetJS ReDoS, fixed in 0.20.2. We ship xlsx 0.20.3 from the CDN tarball.
+Same OSV range gap as GHSA-4r6h-8v6p-xvw6. Not vulnerable on 0.20.3.
+"""

@@ -1,0 +1,28 @@
+{
+  "title": "Upload Workload Data",
+  "project_label": "Project Name",
+  "project_placeholder": "e.g., Customer-DC-Migration-2026",
+  "drop_label": "Drop RVTools or LiveOptics files here (.xlsx, .csv, .zip) or a saved session (.json)",
+  "supported_formats": "Supported formats: RVTools (.xlsx), LiveOptics (.xlsx, .csv, .zip), saved session (.json)",
+  "processing": "Processing file, please wait...",
+  "loaded": "Loaded {{count}} VM(s)",
+  "format_conflict": "Both files have the same format. Upload one RVTools and one LiveOptics file.",
+  "file_too_large": "File is larger than {{limit}} MiB.",
+  "too_many_files": "Upload at most two data files (one RVTools and one LiveOptics).",
+  "unsupported": "This file type is not supported yet.",
+  "read_failed": "Could not read the file.",
+  "unsupported_type": "Unsupported file type. Use .xlsx, .csv, .zip or .json.",
+  "session": {
+    "invalid_json": "This file is not valid JSON.",
+    "not_store_predict": "This JSON file is not a StorePredict session.",
+    "unsupported_version": "This session file version is not supported.",
+    "invalid_content": "This session file is corrupted or has invalid content.",
+    "single_file": "Load a session file on its own, without other files."
+  },
+  "replace": {
+    "title": "Replace current analysis?",
+    "body": "Your review edits (workloads, DRR, confirmations, ignored VMs) will be lost. Save the session first if you want to keep them.",
+    "confirm": "Replace",
+    "cancel": "Cancel"
+  }
+}

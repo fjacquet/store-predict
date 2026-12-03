@@ -1,0 +1,36 @@
+{
+  "app": {
+    "title": "StorePredict"
+  },
+  "project": {
+    "label": "Projet"
+  },
+  "nav": {
+    "label": "Étapes",
+    "upload": "Télécharger",
+    "review": "Révision",
+    "concerns": "Alertes",
+    "layout": "Disposition",
+    "compute": "Dimensionnement calcul",
+    "export": "Export",
+    "comingSoon": "Bientôt disponible dans la v12"
+  },
+  "theme": {
+    "label": "Thème",
+    "auto": "Auto",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "lang": {
+    "label": "Langue",
+    "fr": "FR",
+    "en": "EN",
+    "de": "DE",
+    "it": "IT"
+  },
+  "loading": "Chargement...",
+  "session": {
+    "save": "Enregistrer la session"
+  },
+  "export_failed": "Échec de l’export"
+}

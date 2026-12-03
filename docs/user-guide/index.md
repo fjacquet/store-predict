@@ -2,61 +2,71 @@
 
 ## Overview
 
-StorePredict helps pre-sales engineers size PowerStore arrays by analyzing VMware workload exports and predicting Data Reduction Ratios (DRR).
+StorePredict helps pre-sales engineers size PowerStore arrays by analyzing VMware workload exports and predicting Data Reduction Ratios (DRR). It runs entirely in your browser: no file is uploaded anywhere.
 
 ## Workflow
 
 ```mermaid
 graph LR
-    A[Upload File] --> B[Review Classifications]
-    B --> C[Generate Report]
-    C --> D[Download PDF]
+    A[Upload] --> B[Review]
+    B --> D[Concerns]
+    D --> E[Layout]
+    E --> F[Export]
 ```
 
 ### 1. Upload
 
-Upload an RVTools (.xlsx) or LiveOptics (.xlsx/.csv) export file. StorePredict auto-detects the format and extracts VM information.
+Drop an RVTools (`.xlsx`) or LiveOptics (`.xlsx`, `.csv`, `.zip`) export, or one of each to merge them. You can also restore a session file here. Format detection is by content, not extension.
 
-**Supported formats:**
+### 2. Review
 
-| Format | Extension | Source |
-|--------|-----------|--------|
-| RVTools | .xlsx | vInfo tab |
-| LiveOptics | .xlsx | VMs tab |
-| LiveOptics | .csv | VMs export |
+VMs are listed one by one, sorted by capacity, each row shaded as a bar proportional to its size. For every VM you can:
 
-### 2. Review Classifications
+- see the rule that classified it (or Unclassified, shown in gold);
+- change its workload, or assign several (the lowest, most conservative DRR applies);
+- type a manual DRR, which wins over the workload DRR;
+- ignore it, or confirm it.
 
-Each VM is automatically classified into a workload category (Database, VDI, Virtual Machines, etc.) with an associated DRR. You can:
+Use the datacenter and cluster filters in the settings bar to limit the sizing to a scope.
 
-- Review auto-detected workload types
-- Override workload classification per VM
-- Assign multiple workload types (lowest/most conservative DRR applies)
-- Sort and filter the VM table
+The KPI strip shows provisioned and required capacity, Unclassified capacity at the agreed DRR, and the share of capacity reviewed. Confirming or editing a VM counts as reviewed.
 
-### 3. Generate Report
+### 3. Concerns
 
-View sizing summary with:
+Health checks (missing data, powered-off ratio, unknown ratio, IOPS budget, HA, hardware versions and more) with severity and remediation hints. Export them as CSV.
 
-- Total VMs, total provisioned capacity
-- Weighted average DRR
-- Required capacity after data reduction
-- Breakdown by workload category
+### 4. Layout
 
-### 4. Download PDF
+Compares three datastore strategies (consolidation, performance, uniform) and recommends one. When the export has no performance data, IOPS are estimated per workload from defaults, so the performance figures are indicative only.
 
-Export a one-page PDF sizing report suitable for customer presentations.
+### 5. Export
 
-## DRR Categories
+- **PPTX deck**: executive summary, DRR story, workload mix, recommendation, breakdown, layout and findings. Choose the deck language; add an optional customer logo (not saved in the session file).
+- **XLSX workbook**: summary, VM detail, layout and findings sheets.
 
-The Data Reduction Ratio depends on workload type. Common examples:
+### Compute
+
+The Compute tab links to PreSizion for compute sizing.
+
+## Session save and restore
+
+Use the session buttons to download your work as a JSON file and restore it later, for example between customer meetings. The file contains customer data and lives only where you save it. Nothing is stored in the browser.
+
+## DRR categories
+
+The DRR depends on the workload type. Examples:
 
 | Workload | DRR | Effect |
 |----------|-----|--------|
 | Database (SQL, Oracle) | 5:1 | High compression |
 | VDI Full Clone | 8:1 | Very high dedup |
-| VDI Linked Clone | 1:1 | Already deduped |
+| VDI Linked Clone / PVS | 2:1 | Mostly deduped already |
+| VDI Instant Clone | 1:1 | Already deduped |
 | Virtual Machines (general) | 5:1 | Standard |
-| Unknown (Reducible) | 5:1 | Conservative default |
+| Unknown (Reducible) | 5:1 | Default for Unclassified, adjustable |
 
-See `samples/DRR.csv` for the complete reference table.
+The complete reference table is `src/data/DRR.csv`. Other storage models use a flat DRR: PowerFlex 2.0, PowerVault 1.0.
+
+## Privacy
+
+Parsing and export run in Web Workers. The page's Content Security Policy only allows connections to its own origin and network calls are blocked in code. Only the `storepredict-theme` and `storepredict-lang` preferences are kept in the browser.

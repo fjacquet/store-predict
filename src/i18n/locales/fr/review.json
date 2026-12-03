@@ -1,0 +1,84 @@
+{
+  "title": "Révision des classifications",
+  "project_label": "Projet : {{name}}",
+  "no_data": "Aucune donnée chargée.",
+  "new_analysis": "Nouvelle analyse",
+  "search_placeholder": "Rechercher des VMs...",
+  "filter_label": "Confiance",
+  "filter_all": "Tout",
+  "distribution_title": "Répartition des charges",
+  "total_vms": "Total VMs",
+  "total_provisioned": "Total provisionné",
+  "avg_drr": "DRR moyen",
+  "required_capacity": "Capacité requise",
+  "kpi": {
+    "provisioned": "Provisionné",
+    "required": "Requis",
+    "unclassified": "Non classé",
+    "reviewed": "Revu",
+    "vms_one": "{{count}} VM",
+    "vms_other": "{{count}} VM",
+    "effective": "effectif {{ratio}}",
+    "at": "@ {{ratio}} supposé",
+    "of_capacity": "de la capacité",
+    "reviewed_hint": "Revu = confirmé ou modifié ; les VM ignorées sont exclues."
+  },
+  "settings": {
+    "storage_model": "Modèle de stockage",
+    "model_powerstore": "PowerStore",
+    "model_powerflex": "PowerFlex",
+    "model_powervault": "PowerVault",
+    "unclassified_drr": "DRR non classé",
+    "datacenters": "Datacenters",
+    "clusters": "Clusters",
+    "scope_hint": "Aucune sélection = tout.",
+    "unclassified_drr_unused": "Utilisé uniquement avec le dimensionnement PowerStore."
+  },
+  "chart": {
+    "title": "Capacité requise par charge de travail"
+  },
+  "table": {
+    "col": {
+      "select": "Sélection",
+      "confirm": "Confirmer",
+      "vm": "VM",
+      "os": "OS",
+      "cluster": "Cluster",
+      "provisioned": "Provisionné",
+      "workload": "Charge",
+      "source": "Origine",
+      "drr": "DRR",
+      "required": "Requis",
+      "ignore": "Ignorer",
+      "iops": "IOPS crête"
+    },
+    "prov": {
+      "rule": "Règle",
+      "os_fallback": "Repli OS",
+      "manual": "Manuel",
+      "unclassified": "Non classé"
+    },
+    "select_row": "Sélectionner {{name}}",
+    "select_all": "Tout sélectionner",
+    "confirm_row": "Confirmer {{name}}",
+    "ignore_row": "Ignorer {{name}}",
+    "pick_workload": "Changer la charge de {{name}}",
+    "drr_input": "DRR forcé pour {{name}}",
+    "reviewed_filter": "Statut de révision",
+    "reviewed": "Révisé",
+    "unreviewed": "Non révisé",
+    "bulk_workloads": "Définir les charges ({{count}})",
+    "bulk_confirm": "Confirmer la sélection ({{count}})",
+    "bulk_ignore": "Ignorer la sélection ({{count}})",
+    "bulk_unignore": "Ne plus ignorer la sélection ({{count}})",
+    "scroller": "Tableau de revue des VM"
+  },
+  "picker": {
+    "title": "Choisir les charges",
+    "effective": "DRR effectif {{ratio}} ({{category}})",
+    "none": "Aucune charge sélectionnée",
+    "apply": "Appliquer",
+    "cancel": "Annuler"
+  },
+  "go_upload": "Aller au dépôt de fichier"
+}
