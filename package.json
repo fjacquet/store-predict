@@ -29,7 +29,7 @@
     "fflate": "^0.8.3",
     "i18next": "^27.2.10",
     "i18next-browser-languagedetector": "^8.3.1",
-    "pptxgenjs-plus": "4.3.9",
+    "pptxgenjs-plus": "4.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",
