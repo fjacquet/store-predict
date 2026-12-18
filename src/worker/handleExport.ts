@@ -9,8 +9,7 @@ export interface ExportRequest {
   strings: ExportStrings
 }
 export type ExportResponse =
-  | { kind: 'ok'; bytes: ArrayBuffer; filename: string }
-  | { kind: 'error'; code: 'build_failed' }
+  { kind: 'ok'; bytes: ArrayBuffer; filename: string } | { kind: 'error'; code: 'build_failed' }
 
 // generatedAt is a local YYYY-MM-DD: rebuild it as a local date (new Date(iso) would read it as UTC).
 function localDate(iso: string): Date {

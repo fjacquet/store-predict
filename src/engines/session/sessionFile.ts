@@ -23,10 +23,7 @@ export interface SessionFileV1 {
 }
 
 export type SessionErrorCode =
-  | 'invalid_json'
-  | 'not_store_predict'
-  | 'unsupported_version'
-  | 'invalid_content'
+  'invalid_json' | 'not_store_predict' | 'unsupported_version' | 'invalid_content'
 
 export class SessionFileError extends Error {
   readonly code: SessionErrorCode
