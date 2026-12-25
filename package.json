@@ -39,9 +39,7 @@
     "zustand": "^5.1.0"
   },
   "overrides": {
-    "size-sensor": "1.0.3",
-    "fast-uri": "^3.1.9",
-    "image-size": "^2.0.4"
+    "size-sensor": "1.0.3"
   },
   "devDependencies": {
     "@biomejs/biome": "~2.6.9",
