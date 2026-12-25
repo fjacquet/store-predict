@@ -1,7 +1,7 @@
 {
   "name": "store-predict",
   "private": true,
-  "version": "12.1.0",
+  "version": "12.1.2",
   "engines": {
     "node": ">=24"
   },
