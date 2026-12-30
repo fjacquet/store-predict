@@ -4,6 +4,12 @@ All notable changes to StorePredict are documented here.
 
 ## [Unreleased]
 
+## [12.2.0] - 2026-12-30
+
+### Changed
+
+- Dropped the `size-sensor` override: npm has unpublished the malicious versions (MAL-2026-4153).
+
 ## [12.1.0] - 2026-12-03
 
 ### Added
